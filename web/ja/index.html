@@ -34,7 +34,7 @@
   <!-- Open Graph (WeChat / Facebook / LinkedIn / Slack / Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BatchWatermark" />
-          <meta property="og:locale" content="ja_JP" />
+              <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="zh_Hant" />
@@ -101,7 +101,7 @@
         "applicationSubCategory": "Image and Video Watermarking Tool",
         "operatingSystem": "Web Browser (Chrome, Edge, Safari, Firefox, iOS, Android), Windows 10/11",
         "browserRequirements": "Requires HTML5 Canvas 2D and MediaRecorder support",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.1.1",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "screenshot": "https://watermark.zak-cloud.top/og-image.png",
@@ -117,12 +117,12 @@
           "url": "https://github.com/drank5090"
         },
         "featureList": [
+          "公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線で安定・高速配信（GitHub Pages グローバルミラーも併用）",
           "100% ブラウザ内ローカル処理・画像および動画のサーバーアップロードゼロ",
-          "上部タブで完全独立する2モード：ワークモード（一括処理）とクリエイティブモード（アート透かし）",
-          "クリエイティブモード：画像＆文字ライブラリ、人物・主体回避アルゴリズム、大小ランダム自動配置、自由ドラッグ・拡縮・回転",
-          "ワークモード：複数画像・動画のリアルタイム同期プレビュー、斜めレンガ状タイル、9点アンカー、縦横分離書き出し",
-          "ローカル保存プリセット＆透かし素材パック（Windows デスクトップ版 EXE と JSON 完全互換）",
-          "単体保存・ZIP書き出し・ローカルフォルダ直接保存・PCおよびスマホ操作に最適化"
+          "初回4ステップ操作ガイド・サンプル体験・ワンクリックシーン別テンプレートを搭載",
+          "ブラウザ互換性の自動診断バナーと対処ガイドを内蔵し、非対応ブラウザや長尺動画には Windows 独立 EXE を案内",
+          "上部タブで完全独立する2モード：ワークモード（一括処理）とクリエイティブモード（人物回避アート透かし＆自由ドラッグ）",
+          "ローカル保存プリセット＆透かし素材パック（Windows デスクトップ版 EXE と JSON 完全互換）"
         ]
       },
       {
@@ -172,6 +172,30 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "watermark.zak-cloud.top の接続速度や安定性は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線でホストされており、外部 CDN 依存なしで高速・安定して読み込めます。海外向けバックアップとして GitHub Pages ミラーも提供しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Safari やスマホ・アプリ内ブラウザで非対応機能がある場合は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "画面上部の自動互換性チェックバナーが Canvas 2D・MediaRecorder・ZIP 保存の可否を自動検出し、制限がある場合は対処法と内蔵診断パネル、さらに FFmpeg 内蔵 Windows 独立 EXE への導線を表示します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "初心者向けの初回ガイドやプリセットテンプレートはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。初回アクセス時に 4 ステップの対話ガイドとサンプル写真体験を用意しており、全面盗用防止タイル・本人確認書類向け・写真コピーライト・中央サンプル・下部帯・クリエイティブ顔回避などのワンクリックテンプレートを元画質のまま利用できます。"
+            }
+          },
+          {
+            "@type": "Question",
             "name": "BatchWatermark は無料ですか？アカウント登録は必要ですか？",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -192,30 +216,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "ワークモードは大量の写真・動画に斜めタイルやロゴ透かしを素早く一括適用する用途向けです。クリエイティブモードはイラスト・同人作品・写真向けに、複数の透過PNGスタンプや文字を人物の顔を避けつつ大小バランスよく自動配置し、そのまま自由ドラッグで微調整できます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "スマートフォン（iPhone / Android）でも使えますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。スマホ画面ではプレビュー・編集キャンバスを上部に固定し、下部タブで直感的にパラメータや素材ライブラリを切り替えられ、1枚だけの直接保存にも対応しています。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "対応している画像・動画フォーマットは？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "画像は JPG / JPEG / PNG / WebP / BMP / GIF / AVIF に対応し、元形式維持または JPEG / PNG / WebP 書き出しが可能。動画は MP4 / WebM / MOV に対応し、音声を保持してローカル書き出しできます。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "横向き画像と縦向き画像で別々の透かし設定・別フォルダ書き出しはできますか？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "はい。ワークモード上部の「縦横分離」をオンにすると横向き（幅 ≥ 高さ）と縦向き（高さ > 幅）を自動分類し、個別設定と別サブフォルダ出力が行えます。"
             }
           },
           {
@@ -278,7 +278,9 @@
         </div>
       </div>
       <div class="mode-bar-right">
+        <span class="line-pill desktop-only-inline" title="公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線で高速・安定接続し、GitHub Pages ミラーも併用可能">⚡ Aliyun 中国専用線</span>
         <span class="privacy-pill" title="すべての画像・動画はブラウザ内でローカル処理され、サーバーへ一切アップロードされません">🔒 完全ローカル処理</span>
+        <button id="btnOpenGuide" class="btn btn-ghost guide-trigger-btn" type="button" title="初回ガイド、テンプレート紹介、サンプル画像の体験を開く">❔ 使い方ガイド</button>
         <select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language / 语言 / 言語">
           <option value="zh-CN">🌐 简体中文</option>
           <option value="en">🌐 English</option>
@@ -288,6 +290,19 @@
         <a class="btn btn-ghost repo-link" href="https://github.com/drank5090/BatchWatermark" target="_blank" rel="noopener noreferrer" title="GitHub オープンソースリポジトリと Windows デスクトップ版 EXE を見る">GitHub</a>
       </div>
     </nav>
+
+    <!-- Browser Compatibility Auto-Detection Banner (shown automatically when browser capabilities are limited) -->
+    <div id="compatBanner" class="compat-banner hidden" role="alert" aria-live="polite">
+      <div class="compat-banner-main">
+        <span class="compat-banner-icon" aria-hidden="true">⚠️</span>
+        <span id="compatBannerText" class="compat-banner-text">現在のブラウザでは一部の高度な機能が制限されます。最新版の Chrome / Edge または Windows 版 EXE の利用をおすすめします。</span>
+      </div>
+      <div class="compat-banner-actions">
+        <button id="btnOpenCompatModal" class="btn btn-compat-detail" type="button">📋 互換性診断・対処法</button>
+        <a class="btn btn-compat-exe" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 Windows EXE</a>
+        <button id="btnDismissCompatBanner" class="btn-compat-close" type="button" aria-label="互換性通知を閉じる" title="このセッション中は非表示">✕</button>
+      </div>
+    </div>
 
     <!-- ==================== WORK MODE (Original Classic Batch Mode) ==================== -->
     <div id="workModeView" class="mode-view">
@@ -341,10 +356,17 @@
           <div id="dropZone" class="drop-zone">
             <div class="drop-icons" aria-hidden="true">🖼️ 🎬</div>
             <h2>画像・動画を選択またはドラッグ＆ドロップして一括透かし</h2>
-            <p class="drop-sub">画像：JPG / PNG / WebP / BMP / GIF · 動画：MP4 / WebM / MOV · 完全ローカル処理</p>
+            <p class="drop-sub">画像：JPG / PNG / WebP / BMP / GIF · 動画：MP4 / WebM / MOV · Aliyun 専用回線 · 完全ローカル送信ゼロ</p>
             <div class="drop-actions">
               <button id="btnEmptyAddFiles" class="btn btn-primary" type="button">＋ 画像 / 動画を選択</button>
               <button id="btnEmptyAddFolder" class="btn desktop-only-inline" type="button">📂 フォルダを選択</button>
+              <button id="btnEmptyLoadDemo" class="btn btn-demo-sample" type="button" title="手元の画像なしでサンプル写真を読み込み、テンプレートとリアルタイムプレビューをすぐ体験">🎁 サンプル画像で試す</button>
+            </div>
+            <div class="empty-quick-strip" aria-label="快捷场景入口">
+              <button class="quick-pill-btn" data-scenario-template="anti_theft_tile" type="button">🛡️ 全面盗用防止タイル</button>
+              <button class="quick-pill-btn" data-scenario-template="id_card" type="button">📄 書類盗用防止</button>
+              <button class="quick-pill-btn" data-scenario-template="photo_sign" type="button">📷 写真コピーライト</button>
+              <button class="quick-pill-btn" data-scenario-template="creative_oc" type="button">✨ イラスト顔回避モード</button>
             </div>
           </div>
         </div>
@@ -376,7 +398,8 @@
         <footer class="status-bar">
           <span id="statusText">準備完了 · 画像・動画を追加するかフォルダをドロップしてください</span>
           <span class="status-right">
-            <span class="muted-text desktop-only-inline">デスクトップ版 EXE と JSON プリセット完全互換</span>
+            <button id="btnStatusCompatCheck" class="btn-inline-link" type="button" title="ブラウザ互換性診断とよくある対処法を見る">🩺 環境チェック</button>
+            <span class="muted-text desktop-only-inline">Aliyun 中国専用回線 · デスクトップ EXE と JSON 互換</span>
             <a class="guide-link" href="#guide">使い方・FAQ ↓</a>
           </span>
         </footer>
@@ -407,6 +430,19 @@
                 <button id="btnEditPortrait" class="btn-segmented" type="button">縦向きを編集</button>
               </div>
               <button id="btnSyncOtherOrient" class="btn btn-ghost full-width" type="button">現在の設定をもう一方の向きへコピー</button>
+            </div>
+          </section>
+
+          <!-- Quick Scenario Preset Templates Card (pure original watermark presets) -->
+          <section id="quickTemplatesCard" class="section-card quick-templates-card" data-tab-group="preset">
+            <div class="section-title accent-title">🎯 ワンクリック・シーンテンプレート</div>
+            <div class="scenario-grid" role="group" aria-label="快捷场景预设模板">
+              <button class="scenario-chip" data-scenario-template="anti_theft_tile" type="button" title="全图斜向砖墙平铺防盗水印，保持原图尺寸">🛡️ 全面盗用防止タイル</button>
+              <button class="scenario-chip" data-scenario-template="id_card" type="button" title="高密度红白斜向平铺，严防证件/合同复印他用">📄 本人確認/契約書</button>
+              <button class="scenario-chip" data-scenario-template="photo_sign" type="button" title="右下角精致阴影版权落款，保持原图画质">📷 写真コピーライト</button>
+              <button class="scenario-chip" data-scenario-template="center_sample" type="button" title="正中心醒目半透明样图水印，适合交付选片">🔖 中央サンプル透かし</button>
+              <button class="scenario-chip" data-scenario-template="bottom_bar" type="button" title="底部居中清晰版权栏声明">📌 下部コピーライト帯</button>
+              <button class="scenario-chip scenario-chip-creative" data-scenario-template="creative_oc" type="button" title="直达创作模式，使用避脸算法给 OC / 插画打艺术水印">✨ アート顔回避</button>
             </div>
           </section>
 
@@ -737,6 +773,7 @@
                 <p class="drop-sub">透過PNGスタンプ＆文字を登録 · 人物を自動回避して大小バランス配置 · 自由に移動・拡縮・回転</p>
                 <div class="drop-actions">
                   <button id="btnCreativeEmptyAdd" class="btn btn-primary" type="button">＋ 画像を選んで開始</button>
+                  <button id="btnCreativeLoadDemo" class="btn btn-demo-sample" type="button" title="内蔵サンプルを読み込み、主体回避自動配置と自由ドラッグをすぐ体験">🎁 サンプル画像で試す</button>
                 </div>
               </div>
             </div>
@@ -887,9 +924,9 @@
   <div class="site-guide-wrap">
     <article id="guide" class="site-guide" aria-labelledby="guideTitle">
       <header class="guide-hero">
-        <p class="guide-eyebrow">無料 · MIT オープンソース · インストール不要 · 完全ローカル処理</p>
-        <h2 id="guideTitle">BatchWatermark：画像・動画の一括透かし＆イラスト向けアート透かし作成</h2>
-        <p class="guide-lead"><strong>BatchWatermark</strong>（公式サイト <a href="https://watermark.zak-cloud.top/ja/">watermark.zak-cloud.top</a>）はブラウザ内で完結する無料の<strong>画像・動画一括透かしツール</strong>です。サーバーへのファイル送信は<strong>一切ゼロ</strong>。高速な一括処理の<strong>ワークモード</strong>と、透過スタンプ＆文字を人物回避しながら大小ランダム配置できる<strong>クリエイティブモード</strong>を上部タブで自在に切り替えられます。</p>
+        <p class="guide-eyebrow">⚡ Aliyun 中国専用回線 · 無料 · MIT オープンソース · 完全ローカル処理</p>
+        <h2 id="guideTitle">BatchWatermark：画像・動画の一括透かし＆イラストアート透かし作成</h2>
+        <p class="guide-lead"><strong>BatchWatermark</strong>（公式サイト <a href="https://watermark.zak-cloud.top/ja/">watermark.zak-cloud.top</a> は <strong>Alibaba Cloud 中国国内専用回線</strong>で安定高速配信、GitHub Pages ミラーも併用可能）はブラウザ内完結・<strong>サーバー送信ゼロ</strong>の無料一括透かしツールです。初回 4 ステップガイド、ワンクリックシーン別テンプレート、自動ブラウザ互換性バナーと内蔵診断パネルを備えています。</p>
         <a class="btn btn-primary guide-cta" href="#top">↑ ツールに戻って透かしを作成</a>
       </header>
 
@@ -897,28 +934,28 @@
         <h2 id="tldrTitle">主な仕様（TL;DR）</h2>
         <dl class="facts-grid">
           <div class="fact-card">
+            <dt>配信回線と安定性</dt>
+            <dd>公式 <code>watermark.zak-cloud.top</code> は <strong>Alibaba Cloud 中国国内専用回線</strong> ＋ GitHub Pages ミラー</dd>
+          </div>
+          <div class="fact-card">
             <dt>プライバシー保護</dt>
             <dd><strong>アップロード 0 回</strong> · 100% ブラウザ内 HTML5 Canvas + MediaRecorder 処理</dd>
           </div>
           <div class="fact-card">
+            <dt>初回ガイド＆テンプレート</dt>
+            <dd><strong>4ステップガイド</strong>・サンプル体験・防盗/書類/写真向けワンクリックテンプレート</dd>
+          </div>
+          <div class="fact-card">
+            <dt>互換性チェック＆対処法</dt>
+            <dd><strong>非対応時の自動バナー通知</strong>＆内蔵診断パネル・オフライン Windows EXE 対応</dd>
+          </div>
+          <div class="fact-card">
             <dt>独立した2つのモード</dt>
-            <dd><strong>ワークモード</strong>（写真・動画一括）＋ <strong>クリエイティブモード</strong>（素材庫・自動配置・自由ドラッグ）</dd>
-          </div>
-          <div class="fact-card">
-            <dt>対応フォーマット</dt>
-            <dd>画像 <strong>JPG / PNG / WebP / BMP / GIF / AVIF</strong> · 動画 <strong>MP4 / WebM / MOV</strong></dd>
-          </div>
-          <div class="fact-card">
-            <dt>縦横分離書き出し</dt>
-            <dd>横向き（幅 ≥ 高さ）と縦向き（高さ &gt; 幅）を自動分類し、個別設定・別フォルダ出力</dd>
-          </div>
-          <div class="fact-card">
-            <dt>デスクトップ版と完全互換</dt>
-            <dd>ローカル自動保存 ＋ UTF-8 JSON パックで <strong>Windows EXE 版と100%互換</strong></dd>
+            <dd><strong>ワークモード</strong>（写真・動画一括）＋ <strong>クリエイティブモード</strong>（素材庫・顔回避配置・自由ドラッグ）</dd>
           </div>
           <div class="fact-card">
             <dt>料金・ライセンス</dt>
-            <dd><strong>完全無料</strong> · 枚数制限なし · ログイン不要 · MIT オープンソース</dd>
+            <dd><strong>完全無料</strong> · 枚数制限なし · ログイン不要 · MIT オープンソース · EXE と JSON 互換</dd>
           </div>
         </dl>
       </section>
@@ -988,8 +1025,8 @@
             <p>クリエイティブモードで雪の結晶・スタンプ・詩的な署名テキストを人物の顔を避けて美しく自動配置し、無断転載やAI学習対策に活用できます。</p>
           </li>
           <li class="feature-item">
-            <h3>EC 商品画像・写真納品の一括処理</h3>
-            <p>ワークモードで数十〜数百枚の商品写真やサンプル画像を同時プレビューし、横向き・縦向き別フォルダで一気に納品準備。</p>
+            <h3>写真納品・サンプル画像の一括処理</h3>
+            <p>ワークモードで数十〜数百枚の写真やサンプル画像を同時プレビューし、横向き・縦向き別フォルダで一気に納品準備。</p>
           </li>
           <li class="feature-item">
             <h3>本人確認書類・社内資料の保護</h3>
@@ -1002,6 +1039,18 @@
         <h2 id="faqTitle">よくある質問（FAQ）</h2>
         <div class="faq-list">
           <details class="faq-item">
+            <summary>watermark.zak-cloud.top の接続速度や安定性は？</summary>
+            <p>公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線でホストされており、外部 CDN 依存なしで高速・安定して読み込めます。海外向けバックアップとして GitHub Pages ミラーも提供しています。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Safari やスマホ・アプリ内ブラウザで非対応機能がある場合は？</summary>
+            <p>画面上部の自動互換性チェックバナーが Canvas 2D・MediaRecorder・ZIP 保存の可否を自動検出し、制限がある場合は対処法と内蔵診断パネル、さらに FFmpeg 内蔵 Windows 独立 EXE への導線を表示します。</p>
+          </details>
+          <details class="faq-item">
+            <summary>初心者向けの初回ガイドやプリセットテンプレートはありますか？</summary>
+            <p>はい。初回アクセス時に 4 ステップの対話ガイドとサンプル写真体験を用意しており、全面盗用防止タイル・本人確認書類向け・写真コピーライト・中央サンプル・下部帯・クリエイティブ顔回避などのワンクリックテンプレートを元画質のまま利用できます。</p>
+          </details>
+          <details class="faq-item">
             <summary>BatchWatermark は無料ですか？アカウント登録は必要ですか？</summary>
             <p>完全無料・MIT ライセンスのオープンソースです。登録やログインは不要で、処理枚数の上限や強制ロゴもありません。</p>
           </details>
@@ -1012,18 +1061,6 @@
           <details class="faq-item">
             <summary>ワークモードとクリエイティブモードの違いは何ですか？</summary>
             <p>ワークモードは大量の写真・動画に斜めタイルやロゴ透かしを素早く一括適用する用途向けです。クリエイティブモードはイラスト・同人作品・写真向けに、複数の透過PNGスタンプや文字を人物の顔を避けつつ大小バランスよく自動配置し、そのまま自由ドラッグで微調整できます。</p>
-          </details>
-          <details class="faq-item">
-            <summary>スマートフォン（iPhone / Android）でも使えますか？</summary>
-            <p>はい。スマホ画面ではプレビュー・編集キャンバスを上部に固定し、下部タブで直感的にパラメータや素材ライブラリを切り替えられ、1枚だけの直接保存にも対応しています。</p>
-          </details>
-          <details class="faq-item">
-            <summary>対応している画像・動画フォーマットは？</summary>
-            <p>画像は JPG / JPEG / PNG / WebP / BMP / GIF / AVIF に対応し、元形式維持または JPEG / PNG / WebP 書き出しが可能。動画は MP4 / WebM / MOV に対応し、音声を保持してローカル書き出しできます。</p>
-          </details>
-          <details class="faq-item">
-            <summary>横向き画像と縦向き画像で別々の透かし設定・別フォルダ書き出しはできますか？</summary>
-            <p>はい。ワークモード上部の「縦横分離」をオンにすると横向き（幅 ≥ 高さ）と縦向き（高さ &gt; 幅）を自動分類し、個別設定と別サブフォルダ出力が行えます。</p>
           </details>
           <details class="faq-item">
             <summary>作成した透かしライブラリやプリセットはデスクトップ版と共有できますか？</summary>
@@ -1167,6 +1204,126 @@
       </div>
       <div class="modal-footer">
         <button id="btnCancelExport" class="btn btn-danger" type="button">書き出しを中止</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Interactive Onboarding Guide Modal -->
+  <div id="onboardingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="首次使用新手引导">
+    <div class="modal-card onboarding-modal-card">
+      <div class="modal-header">
+        <div class="onboarding-head-left">
+          <span class="modal-title">✨ BatchWatermark 2.0 へようこそ</span>
+          <span id="tourStepIndicator" class="group-badge">1 / 4</span>
+        </div>
+        <button id="btnCloseOnboarding" class="btn btn-ghost" type="button">スキップ</button>
+      </div>
+
+      <div class="onboarding-body">
+        <!-- Step 1 -->
+        <div class="tour-step-pane" data-tour-step="0">
+          <div class="tour-hero-badges">
+            <span class="line-pill">⚡ Aliyun 中国専用回線 · 高速安定接続</span>
+            <span class="privacy-pill">🔒 完全ローカル · 送信ゼロ</span>
+          </div>
+          <h3>1. 独立した2つのモード、軽快＆完全ローカル</h3>
+          <p>主站 <code>watermark.zak-cloud.top</code> 部署在<strong>阿里云国内专线</strong>，所有图片与视频仅在浏览器内存中本地处理，不上传任何服务器：</p>
+          <ul class="tour-list">
+            <li><strong>🛠️ ワークモード</strong>：高效批量给图片、照片、证件与视频打平铺/角标水印，保持原图画质并支持横竖隔离分目录导出。</li>
+            <li><strong>✨ クリエイティブ</strong>：面向原创圈/画师/摄影，上传图文水印库，算法自动避开人脸并自由拖拽精修。</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="tour-step-pane hidden" data-tour-step="1">
+          <div class="tour-hero-badges">
+            <span class="badge-preset-pill">🎯 内蔵シーン別テンプレート</span>
+          </div>
+          <h3>2. 内蔵シーン別テンプレートでワンクリック適用</h3>
+          <p>无需从零调参！右侧「🎯 快捷场景预设模板」点一下即可立即套用成熟水印方案，且完整保留原图尺寸：</p>
+          <ul class="tour-list">
+            <li><strong>防盗平铺 &amp; 证件合同</strong>：一键套用斜向砖墙防盗平铺或「仅供本次业务审核使用」红白高防模板。</li>
+            <li><strong>摄影角标 &amp; 样图版权</strong>：右下角精致签名、正中心醒目样图、底部版权栏一键切换，支持保存为本机预设或导出 JSON。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourTryDemo" class="btn btn-primary" type="button">🎁 サンプル写真で今すぐ体験</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="tour-step-pane hidden" data-tour-step="2">
+          <div class="tour-hero-badges">
+            <span class="badge-creative-pill">✨ 创作模式 · 48×48 显著度避脸</span>
+          </div>
+          <h3>3. クリエイティブモード：顔回避自動配置＋自由ドラッグ</h3>
+          <p>点击顶部「✨ 创作模式」标签页，即可进入艺术水印工作室：</p>
+          <ul class="tour-list">
+            <li><strong>自建图文水印库</strong>：支持上传透明 PNG 贴纸、印章与多行文字，本机持久保存并支持 JSON 跨端同步。</li>
+            <li><strong>一键智能排版 &amp; 换一版</strong>：算法避开人物五官与眼睛，按大小错落排布并自带外发光；任意水印可点击拖拽、拉角缩放、旋转或锁定。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourTryCreative" class="btn btn-primary" type="button">✨ サンプルでクリエイティブを試す</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="tour-step-pane hidden" data-tour-step="3">
+          <div class="tour-hero-badges">
+            <span class="privacy-pill">🩺 自动兼容检测 &amp; 离线 EXE 兜底</span>
+          </div>
+          <h3>4. ローカル一括書き出し＆ブラウザ互換性診断</h3>
+          <p>确认预览效果后，右下角即可一键导出：</p>
+          <ul class="tour-list">
+            <li><strong>多图批量打包 ZIP</strong>：单图直接保存，多图零依赖打包 UTF-8 ZIP；Chrome / Edge 更支持直写本地文件夹。</li>
+            <li><strong>兼容提示 &amp; 离线桌面版</strong>：如遇 Safari/移动端视频录制或微信下载受限，顶部横幅会自动提醒，也可随时查看「🩺 环境检测」或免费下载内置 FFmpeg 的 Windows 独立 EXE。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourOpenCompat" class="btn" type="button">🩺 現在のブラウザ互換性を診断</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboarding-footer">
+        <div class="tour-dots" role="tablist" aria-label="引导步骤">
+          <button class="tour-dot active" data-tour-dot="0" type="button" aria-label="第 1 步"></button>
+          <button class="tour-dot" data-tour-dot="1" type="button" aria-label="第 2 步"></button>
+          <button class="tour-dot" data-tour-dot="2" type="button" aria-label="第 3 步"></button>
+          <button class="tour-dot" data-tour-dot="3" type="button" aria-label="第 4 步"></button>
+        </div>
+        <div class="onboarding-nav-actions">
+          <button id="btnTourSkip" class="btn btn-ghost" type="button">次回から表示しない</button>
+          <button id="btnTourPrev" class="btn" type="button" disabled>← 戻る</button>
+          <button id="btnTourNext" class="btn btn-primary" type="button">次へ →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser Compatibility Diagnostics & Built-in Self-Troubleshooting Modal -->
+  <div id="compatHelpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="浏览器兼容性自检与异常排障">
+    <div class="modal-card compat-modal-card">
+      <div class="modal-header">
+        <span class="modal-title">🩺 ブラウザ互換性診断＆よくあるトラブル対処</span>
+        <button id="btnCloseCompatModal" class="btn btn-ghost" type="button">閉じる</button>
+      </div>
+      <div class="compat-modal-body">
+        <div class="compat-line-callout">
+          <strong>⚡ 阿里云国内专线主站：</strong><code>watermark.zak-cloud.top</code> 国内三网直连稳定高速；若企业内网或海外访问受限，可切换 <a href="https://drank5090.github.io/BatchWatermark/" rel="noopener">GitHub Pages 备用镜像</a>。
+        </div>
+        <div id="compatCheckList" class="compat-check-list"></div>
+        <div class="troubleshoot-box">
+          <div class="section-title">🔧 よくあるトラブルと解決方法</div>
+          <ul class="troubleshoot-list">
+            <li><strong>微信 / QQ / 钉钉内点导出没反应：</strong>请点击右上角 <code>···</code> 选择「在默认浏览器中打开」（Safari / Chrome / Edge）。</li>
+            <li><strong>Safari / iOS 视频加水印失败或无声：</strong>部分 iOS/Safari 版本限制 MediaRecorder 编码，建议图片直接使用本页，视频批量处理使用桌面 Chrome / Edge 或免费下载 Windows 离线 EXE。</li>
+            <li><strong>一次导入上百张超清原图内存吃紧：</strong>建议分批导出（每批 30–50 张）或使用原生多线程 Windows 独立 EXE。</li>
+            <li><strong>找不到已保存的水印库 / 预设：</strong>请确认未开启浏览器无痕模式，并建议点击「导出库 / 导出预设 (.json)」做一份本地备份。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 Windows 独立 EXE を入手</a>
+        <button id="btnCompatModalOk" class="btn btn-primary" type="button">了解</button>
       </div>
     </div>
   </div>

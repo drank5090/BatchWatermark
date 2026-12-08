@@ -894,6 +894,353 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
     "主标题 · 初雪犹如初見": {"en": "Hero · First Snow Title", "ja": "メイン · 初雪タイトル", "zh-Hant": "主標題 · 初雪猶如初見"},
     "诗意配文 · 双语落款": {"en": "Poetic Bilingual Quote", "ja": "詩的バイリンガル短文", "zh-Hant": "詩意配文 · 雙語落款"},
     "微防盗签 · 禁止二改": {"en": "Micro Anti-Theft Tag", "ja": "微細サイン · 転載禁止", "zh-Hant": "微防盜簽 · 禁止二改"},
+    # ---- Aliyun Domestic Line, Browser Compat Banner, Onboarding & E-Commerce Tools ----
+    "⚡ 阿里云国内专线": {
+        "en": "⚡ Aliyun CN Line",
+        "ja": "⚡ Aliyun 中国専用線",
+        "zh-Hant": "⚡ 阿里雲內地專線",
+    },
+    "主站 watermark.zak-cloud.top 部署于阿里云国内专线，三网直连稳定高速；同时提供 GitHub Pages 备用镜像": {
+        "en": "Primary domain watermark.zak-cloud.top runs on Alibaba Cloud China Mainland dedicated line for fast, stable access, with a global GitHub Pages mirror",
+        "ja": "公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線で高速・安定接続し、GitHub Pages ミラーも併用可能",
+        "zh-Hant": "主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，高速穩定直連；同時提供 GitHub Pages 全球備用鏡像",
+    },
+    "❔ 新手引导": {
+        "en": "❔ Quick Guide",
+        "ja": "❔ 使い方ガイド",
+        "zh-Hant": "❔ 新手引導",
+    },
+    "打开首次新手引导、预设模板说明与示例图试玩": {
+        "en": "Open first-time quick guide, preset templates, and demo sample",
+        "ja": "初回ガイド、テンプレート紹介、サンプル画像の体験を開く",
+        "zh-Hant": "開啟首次新手引導、預設模板說明與範例圖試玩",
+    },
+    "当前浏览器部分高级功能受限，建议使用最新版 Chrome / Edge 或下载 Windows 独立 EXE。": {
+        "en": "Some advanced features are limited in this browser. For full video & batch support, use Chrome / Edge or the Windows standalone EXE.",
+        "ja": "現在のブラウザでは一部の高度な機能が制限されます。最新版の Chrome / Edge または Windows 版 EXE の利用をおすすめします。",
+        "zh-Hant": "目前瀏覽器部分進階功能受限，建議使用最新版 Chrome / Edge 或下載 Windows 獨立 EXE。",
+    },
+    "当前浏览器缺少核心画布或本地导出能力，建议更换最新版 Chrome / Edge，或直接下载 Windows 独立 EXE 离线使用。": {
+        "en": "This browser lacks required Canvas 2D or Blob download APIs. Please switch to Chrome / Edge or download the offline Windows EXE.",
+        "ja": "このブラウザは必須の Canvas 2D またはローカル保存 API に非対応です。最新の Chrome / Edge またはオフライン Windows EXE をご利用ください。",
+        "zh-Hant": "目前瀏覽器缺少核心畫布或本機匯出能力，建議更換最新版 Chrome / Edge，或直接下載 Windows 獨立 EXE 離線使用。",
+    },
+    "检测到微信 / App 内置浏览器：批量 ZIP 下载与视频水印可能被拦截，建议点右上角「在默认浏览器打开」或换 Chrome / Edge。": {
+        "en": "In-app WebView detected (e.g. WeChat/QQ): ZIP download & video recording may be blocked. Open in your default browser (Chrome / Safari / Edge).",
+        "ja": "アプリ内ブラウザを検出しました：ZIP 一括保存や動画透かしが制限される場合があります。右上のメニューから標準ブラウザで開いてください。",
+        "zh-Hant": "偵測到微信 / App 內建瀏覽器：批次 ZIP 下載與影片浮水印可能受限，建議點右上角「在預設瀏覽器開啟」或換用 Chrome / Edge。",
+    },
+    "当前 Safari / 移动端浏览器可流畅处理批量图片与创作模式；如需高清视频批量加水印或直写本地目录，建议使用桌面 Chrome / Edge 或 Windows 离线 EXE。": {
+        "en": "Batch photo watermarking and Creative Mode work smoothly on Safari/mobile. For HD video watermarking or direct folder writing, use desktop Chrome / Edge or the Windows EXE.",
+        "ja": "Safari / モバイルでも画像一括透かしとクリエイティブモードは快適に使えます。動画一括処理やフォルダ直接保存にはデスクトップ版 Chrome / Edge または Windows EXE を推奨します。",
+        "zh-Hant": "目前 Safari / 行動端瀏覽器可流暢處理批次圖片與創作模式；如需高畫質影片批次加浮水印或直寫本機資料夾，建議使用桌面 Chrome / Edge 或 Windows 離線 EXE。",
+    },
+    "检测到浏览器版本偏旧，部分视频水印与大批量打包功能可能受限，建议升级 Chrome / Edge 或下载 Windows 独立 EXE。": {
+        "en": "Older browser version detected — video watermarking and large batch export may be limited. Please update Chrome / Edge or use the Windows EXE.",
+        "ja": "古いブラウザバージョンを検出しました。動画透かしや大量一括書き出しが制限される場合があります。Chrome / Edge の更新または Windows EXE をご検討ください。",
+        "zh-Hant": "偵測到瀏覽器版本偏舊，部分影片浮水印與大批量打包功能可能受限，建議升級 Chrome / Edge 或下載 Windows 獨立 EXE。",
+    },
+    "当前浏览器暂不支持视频水印录制（MediaRecorder / captureStream），批量图片水印与 ZIP 导出可正常使用；处理视频请换用 Chrome / Edge 或 Windows EXE。": {
+        "en": "Video recording (MediaRecorder / captureStream) is unavailable in this browser, while batch photo watermarking & ZIP export work normally. Use Chrome / Edge or Windows EXE for videos.",
+        "ja": "このブラウザでは動画透かし録画（MediaRecorder / captureStream）が利用できませんが、画像一括透かしと ZIP 保存は正常に使えます。動画処理は Chrome / Edge または Windows EXE をご利用ください。",
+        "zh-Hant": "目前瀏覽器暫不支援影片浮水印錄製（MediaRecorder / captureStream），批次圖片浮水印與 ZIP 匯出可正常使用；處理影片請換用 Chrome / Edge 或 Windows EXE。",
+    },
+    "📋 兼容详情与排障": {
+        "en": "📋 Diagnostics & Help",
+        "ja": "📋 互換性診断・対処法",
+        "zh-Hant": "📋 相容詳情與排障",
+    },
+    "💻 下载 Windows EXE": {
+        "en": "💻 Windows EXE",
+        "ja": "💻 Windows EXE",
+        "zh-Hant": "💻 下載 Windows EXE",
+    },
+    "关闭兼容性提示": {
+        "en": "Dismiss compatibility alert",
+        "ja": "互換性通知を閉じる",
+        "zh-Hant": "關閉相容性提示",
+    },
+    "本次会话不再提示": {
+        "en": "Hide for this session",
+        "ja": "このセッション中は非表示",
+        "zh-Hant": "本次工作階段不再提示",
+    },
+    "无需本地找图，一键载入示例照片立即体验预设模板与实时预览": {
+        "en": "Load a built-in sample photo in one click to test preset templates & live preview",
+        "ja": "手元の画像なしでサンプル写真を読み込み、テンプレートとリアルタイムプレビューをすぐ体験",
+        "zh-Hant": "無需本機找圖，一鍵載入範例照片立即體驗預設模板與即時預覽",
+    },
+    "载入内置示例图，立刻体验避脸智能排版与自由拖拽": {
+        "en": "Load a built-in sample image to try subject-avoiding auto-layout & free drag",
+        "ja": "内蔵サンプルを読み込み、主体回避自動配置と自由ドラッグをすぐ体験",
+        "zh-Hant": "載入內建範例圖，立刻體驗避臉智慧排版與自由拖曳",
+    },
+    "🛡️ 全图防盗平铺": {
+        "en": "🛡️ Anti-Theft Tile",
+        "ja": "🛡️ 全面盗用防止タイル",
+        "zh-Hant": "🛡️ 全圖防盜平鋪",
+    },
+    "📄 证件防盗用": {
+        "en": "📄 ID Anti-Theft",
+        "ja": "📄 書類盗用防止",
+        "zh-Hant": "📄 證件防盜用",
+    },
+    "✨ 原创圈避脸排版": {
+        "en": "✨ Art Face-Safe Mode",
+        "ja": "✨ イラスト顔回避モード",
+        "zh-Hant": "✨ 原創圈避臉排版",
+    },
+    "🩺 环境检测": {
+        "en": "🩺 Browser Check",
+        "ja": "🩺 環境チェック",
+        "zh-Hant": "🩺 環境檢測",
+    },
+    "查看当前浏览器兼容性自检与常见异常排障": {
+        "en": "Check browser compatibility & troubleshooting guide",
+        "ja": "ブラウザ互換性診断とよくある対処法を見る",
+        "zh-Hant": "檢視目前瀏覽器相容性自檢與常見異常排障",
+    },
+    "阿里云国内专线 · 与桌面端 EXE 互通 JSON": {
+        "en": "Aliyun CN Dedicated Line · JSON Compatible with Desktop EXE",
+        "ja": "Aliyun 中国専用回線 · デスクトップ EXE と JSON 互換",
+        "zh-Hant": "阿里雲內地專線 · 與桌面端 EXE 互通 JSON",
+    },
+    "🎯 快捷场景预设模板（一键套用）": {
+        "en": "🎯 Quick Scenario Preset Templates",
+        "ja": "🎯 ワンクリック・シーンテンプレート",
+        "zh-Hant": "🎯 快捷場景預設模板（一鍵套用）",
+    },
+    "🎯 内置快捷场景预设模板": {
+        "en": "🎯 Built-in Scenario Preset Templates",
+        "ja": "🎯 内蔵シーン別テンプレート",
+        "zh-Hant": "🎯 內建快捷場景預設模板",
+    },
+    "📄 证件/合同防盗": {
+        "en": "📄 ID / Contract",
+        "ja": "📄 本人確認/契約書",
+        "zh-Hant": "📄 證件/合約防盜",
+    },
+    "📷 摄影版权角标": {
+        "en": "📷 Photo Copyright",
+        "ja": "📷 写真コピーライト",
+        "zh-Hant": "📷 攝影版權角標",
+    },
+    "🔖 正中心样图": {
+        "en": "🔖 Center Sample",
+        "ja": "🔖 中央サンプル透かし",
+        "zh-Hant": "🔖 正中心樣圖",
+    },
+    "📌 底部版权栏": {
+        "en": "📌 Bottom Copyright",
+        "ja": "📌 下部コピーライト帯",
+        "zh-Hant": "📌 底部版權欄",
+    },
+    "✨ 原创圈避脸": {
+        "en": "✨ Creative Face-Safe",
+        "ja": "✨ アート顔回避",
+        "zh-Hant": "✨ 原創圈避臉",
+    },
+    "📄 证件/合同敏感件专用": {
+        "en": "📄 ID / Contract Verification Only",
+        "ja": "📄 本人確認書類・契約書専用",
+        "zh-Hant": "📄 證件/合約敏感件專用",
+    },
+    "已套用「全图防盗平铺」模板，所有预览已同步更新！": {
+        "en": "Applied Anti-Theft Diagonal Tile template — all previews updated!",
+        "ja": "全面盗用防止タイルテンプレートを適用しました！",
+        "zh-Hant": "已套用「全圖防盜平鋪」模板，所有預覽已同步更新！",
+    },
+    "已套用「证件/合同防盗用」高防斜铺模板（100% 本地零上传）！": {
+        "en": "Applied ID / Contract high-security diagonal template (100% local, zero uploads)!",
+        "ja": "本人確認書類・契約書向けの盗用防止斜めタイルを適用しました（完全ローカル）！",
+        "zh-Hant": "已套用「證件/合約防盜用」高防斜鋪模板（100% 本機零上傳）！",
+    },
+    "已套用「摄影/样图版权角标」模板，可直接修改文字或换为透明 Logo！": {
+        "en": "Applied Photo Copyright corner template — customize text or swap in a PNG logo!",
+        "ja": "写真コピーライト角印テンプレートを適用しました。文字変更や透過ロゴ切替も可能です！",
+        "zh-Hant": "已套用「攝影/樣圖版權角標」模板，可直接修改文字或換為透明 Logo！",
+    },
+    "已套用「正中心醒目样图」模板，适合交付选片样图！": {
+        "en": "Applied Center Sample watermark template for proof previews!",
+        "ja": "中央サンプル透かしテンプレートを適用しました！",
+        "zh-Hant": "已套用「正中心醒目樣圖」模板，適合交付選片樣圖！",
+    },
+    "已套用「底部居中版权栏」模板，清晰展示版权声明！": {
+        "en": "Applied Bottom Copyright Bar template!",
+        "ja": "下部コピーライト帯テンプレートを適用しました！",
+        "zh-Hant": "已套用「底部居中版權欄」模板，清晰展示版權聲明！",
+    },
+    "已切换到「✨ 创作模式」：支持图文水印库、避脸智能排版与自由拖拽！": {
+        "en": "Switched to ✨ Creative Mode: sticker/text library, face-safe auto-layout & free drag!",
+        "ja": "✨ クリエイティブモードに切替えました：素材ライブラリ・顔回避自動配置・自由ドラッグ対応！",
+        "zh-Hant": "已切換至「✨ 創作模式」：支援圖文浮水印庫、避臉智慧排版與自由拖曳！",
+    },
+    "已载入示例照片！点击右侧「一键场景预设模板」或调整参数即可实时预览": {
+        "en": "Demo photo loaded! Try the Quick Scenario Presets or adjust parameters on the right.",
+        "ja": "サンプル写真を読み込みました！右パネルのテンプレートや各種設定で即座にプレビューできます。",
+        "zh-Hant": "已載入範例照片！點擊右側「一鍵場景預設模板」或調整參數即可即時預覽",
+    },
+    "已载入示例图并自动生成避脸艺术排版，可点击任意水印自由拖拽！": {
+        "en": "Demo artwork loaded with face-safe auto-layout! Click any watermark to drag, resize, or rotate.",
+        "ja": "サンプル画像に顔回避アート配置を生成しました！任意の透かしをクリックして移動・拡縮できます。",
+        "zh-Hant": "已載入範例圖並自動產生避臉藝術排版，可點擊任意浮水印自由拖曳！",
+    },
+    # Onboarding modal & Compat Diagnostics modal
+    "✨ 欢迎使用 BatchWatermark 2.0": {
+        "en": "✨ Welcome to BatchWatermark 2.0",
+        "ja": "✨ BatchWatermark 2.0 へようこそ",
+        "zh-Hant": "✨ 歡迎使用 BatchWatermark 2.0",
+    },
+    "跳过引导": {"en": "Skip", "ja": "スキップ", "zh-Hant": "略過引導"},
+    "不再提示": {"en": "Don't show again", "ja": "次回から表示しない", "zh-Hant": "不再提示"},
+    "← 上一步": {"en": "← Previous", "ja": "← 戻る", "zh-Hant": "← 上一步"},
+    "下一步 →": {"en": "Next →", "ja": "次へ →", "zh-Hant": "下一步 →"},
+    "完成并开始使用": {"en": "Finish & Start", "ja": "完了して開始", "zh-Hant": "完成並開始使用"},
+    "⚡ 阿里云国内专线 · 三网高速直连": {
+        "en": "⚡ Aliyun CN Dedicated Line · Fast Access",
+        "ja": "⚡ Aliyun 中国専用回線 · 高速安定接続",
+        "zh-Hant": "⚡ 阿里雲內地專線 · 高速穩定直連",
+    },
+    "🔒 100% 本地零上传": {
+        "en": "🔒 100% Local · Zero Uploads",
+        "ja": "🔒 完全ローカル · 送信ゼロ",
+        "zh-Hant": "🔒 100% 本機零上傳",
+    },
+    "1. 双模式独立工作台，打开即用不卡顿": {
+        "en": "1. Dual Independent Workspaces, Fast & Private",
+        "ja": "1. 独立した2つのモード、軽快＆完全ローカル",
+        "zh-Hant": "1. 雙模式獨立工作台，開啟即用不卡頓",
+    },
+    "图片支持 JPG / PNG / WebP / BMP / GIF · 视频支持 MP4 / WebM / MOV · 阿里云国内专线直连 · 100% 本地零上传": {
+        "en": "Images: JPG / PNG / WebP / BMP / GIF · Videos: MP4 / WebM / MOV · Aliyun Dedicated Line · 100% Local Zero Upload",
+        "ja": "画像：JPG / PNG / WebP / BMP / GIF · 動画：MP4 / WebM / MOV · Aliyun 専用回線 · 完全ローカル送信ゼロ",
+        "zh-Hant": "圖片支援 JPG / PNG / WebP / BMP / GIF · 影片支援 MP4 / WebM / MOV · 阿里雲內地專線直連 · 100% 本機零上傳",
+    },
+    "🎁 载入示例图试玩": {
+        "en": "🎁 Try Demo Sample",
+        "ja": "🎁 サンプル画像で試す",
+        "zh-Hant": "🎁 載入範例圖試玩",
+    },
+    "2. 内置快捷场景模板，一键套用免折腾": {
+        "en": "2. Built-in Scenario Preset Templates (One-Click Apply)",
+        "ja": "2. 内蔵シーン別テンプレートでワンクリック適用",
+        "zh-Hant": "2. 內建快捷場景模板，一鍵套用免折騰",
+    },
+    "3. 原创圈 / 插画防盗：智能避脸 + 自由拖拽": {
+        "en": "3. Creative Mode: Face-Safe Auto-Layout + Free Drag",
+        "ja": "3. クリエイティブモード：顔回避自動配置＋自由ドラッグ",
+        "zh-Hant": "3. 原創圈 / 插畫防盜：智慧避臉 + 自由拖曳",
+    },
+    "4. 一键本地导出与浏览器兼容保障": {
+        "en": "4. Local Batch Export & Browser Compatibility Guard",
+        "ja": "4. ローカル一括書き出し＆ブラウザ互換性診断",
+        "zh-Hant": "4. 一鍵本機匯出與瀏覽器相容保障",
+    },
+    "🎁 载入示例图立即体验": {
+        "en": "🎁 Load Demo Sample Photo",
+        "ja": "🎁 サンプル写真で今すぐ体験",
+        "zh-Hant": "🎁 載入範例圖立即體驗",
+    },
+    "✨ 载入示例图试玩创作模式": {
+        "en": "✨ Try Creative Mode with Sample",
+        "ja": "✨ サンプルでクリエイティブを試す",
+        "zh-Hant": "✨ 載入範例圖試玩創作模式",
+    },
+    "🩺 立即检测当前浏览器兼容性": {
+        "en": "🩺 Run Browser Compatibility Check",
+        "ja": "🩺 現在のブラウザ互換性を診断",
+        "zh-Hant": "🩺 立即檢測目前瀏覽器相容性",
+    },
+    "🩺 浏览器兼容性自检 & 常见异常排障": {
+        "en": "🩺 Browser Compatibility Diagnostics & Troubleshooting",
+        "ja": "🩺 ブラウザ互換性診断＆よくあるトラブル対処",
+        "zh-Hant": "🩺 瀏覽器相容性自檢 & 常見異常排障",
+    },
+    "🔧 常见异常自助排障（无需翻项目文档）": {
+        "en": "🔧 Built-in Self-Troubleshooting Guide",
+        "ja": "🔧 よくあるトラブルと解決方法",
+        "zh-Hant": "🔧 常見異常自助排障（無需翻專案文件）",
+    },
+    "💻 下载 Windows 独立 EXE": {
+        "en": "💻 Download Windows EXE",
+        "ja": "💻 Windows 独立 EXE を入手",
+        "zh-Hant": "💻 下載 Windows 獨立 EXE",
+    },
+    "我知道了": {"en": "Got It", "ja": "了解", "zh-Hant": "我知道了"},
+    "✅ 正常支持": {"en": "✅ Supported", "ja": "✅ 対応", "zh-Hant": "✅ 正常支援"},
+    "⚠️ 受限": {"en": "⚠️ Limited", "ja": "⚠️ 一部制限", "zh-Hant": "⚠️ 受限"},
+    "❌ 不支持": {"en": "❌ Unsupported", "ja": "❌ 非対応", "zh-Hant": "❌ 不支援"},
+    "ℹ️ 可选增强": {"en": "ℹ️ Optional", "ja": "ℹ️ 任意機能", "zh-Hant": "ℹ️ 可選增強"},
+    "访问线路（阿里云国内专线）": {
+        "en": "Network Route (Aliyun CN Dedicated Line)",
+        "ja": "アクセス回線（Aliyun 中国専用回線）",
+        "zh-Hant": "連線線路（阿里雲內地專線）",
+    },
+    "主站 watermark.zak-cloud.top 采用阿里云国内专线直连，同时提供 GitHub Pages 备用镜像": {
+        "en": "Primary watermark.zak-cloud.top runs on Aliyun CN dedicated line, with a global GitHub Pages mirror",
+        "ja": "公式サイト watermark.zak-cloud.top は Aliyun 中国専用回線で直結し、GitHub Pages ミラーも利用可能",
+        "zh-Hant": "主站 watermark.zak-cloud.top 採用阿里雲內地專線直連，同時提供 GitHub Pages 備用鏡像",
+    },
+    "批量图片加水印与高清导出 (Canvas 2D)": {
+        "en": "Batch Photo Watermarking & HD Export (Canvas 2D)",
+        "ja": "画像一括透かし＆高画質書き出し (Canvas 2D)",
+        "zh-Hant": "批次圖片加浮水印與高畫質匯出 (Canvas 2D)",
+    },
+    "完全支持 · 100% 浏览器本地内存渲染，零上传": {
+        "en": "Fully supported · 100% local browser memory rendering, zero uploads",
+        "ja": "完全対応 · ブラウザ内ローカル描画・アップロードゼロ",
+        "zh-Hant": "完全支援 · 100% 瀏覽器本機記憶體渲染，零上傳",
+    },
+    "多图批量打包导出 (UTF-8 ZIP)": {
+        "en": "Batch Multi-File Export (UTF-8 ZIP)",
+        "ja": "複数ファイル一括書き出し (UTF-8 ZIP)",
+        "zh-Hant": "多圖批次打包匯出 (UTF-8 ZIP)",
+    },
+    "完全支持 · 零外部依赖本地打包": {
+        "en": "Fully supported · Zero-dependency local ZIP packaging",
+        "ja": "完全対応 · 外部依存なしのローカル ZIP 生成",
+        "zh-Hant": "完全支援 · 零外部相依本機打包",
+    },
+    "创作模式水印库本机持久存储 (IndexedDB)": {
+        "en": "Creative Mode Local Persistence (IndexedDB)",
+        "ja": "クリエイティブ素材庫ローカル保存 (IndexedDB)",
+        "zh-Hant": "創作模式浮水印庫本機持久儲存 (IndexedDB)",
+    },
+    "完全支持 · 图片贴纸与文字水印自动保存在本机，支持 JSON 跨端导出": {
+        "en": "Fully supported · Stickers & text auto-saved locally with cross-platform JSON export",
+        "ja": "完全対応 · 素材をローカル自動保存し JSON でデスクトップ版と共有可能",
+        "zh-Hant": "完全支援 · 圖片貼紙與文字浮水印自動儲存在本機，支援 JSON 跨端匯出",
+    },
+    "视频水印本地合成 (MediaRecorder + captureStream)": {
+        "en": "Local Video Watermarking (MediaRecorder + captureStream)",
+        "ja": "動画透かしローカル合成 (MediaRecorder + captureStream)",
+        "zh-Hant": "影片浮水印本機合成 (MediaRecorder + captureStream)",
+    },
+    "完全支持 · 支持浏览器本地录制并保留原声": {
+        "en": "Fully supported · Browser-local video recording with original audio preserved",
+        "ja": "完全対応 · 元音声を保ったままブラウザ内でローカル書き出し可能",
+        "zh-Hant": "完全支援 · 支援瀏覽器本機錄製並保留原聲",
+    },
+    "当前浏览器暂不支持或兼容性受限；批量高清长视频推荐使用 Chrome / Edge 或下载内置 FFmpeg 的 Windows EXE": {
+        "en": "Limited or unsupported in this browser; for HD/long videos use Chrome / Edge or the Windows EXE with bundled FFmpeg",
+        "ja": "現在のブラウザでは制限があります。高画質・長時間動画には Chrome / Edge または FFmpeg 内蔵 Windows EXE を推奨します",
+        "zh-Hant": "目前瀏覽器暫不支援或相容性受限；批次高畫質長影片建議使用 Chrome / Edge 或下載內建 FFmpeg 的 Windows EXE",
+    },
+    "直接导出到本地文件夹 (File System Access)": {
+        "en": "Direct Write to Local Folder (File System Access)",
+        "ja": "ローカルフォルダ直接書き出し (File System Access)",
+        "zh-Hant": "直接匯出至本機資料夾 (File System Access)",
+    },
+    "已支持 · 可直接写入本机目录并按横竖版分文件夹": {
+        "en": "Supported · Write directly into local folders with landscape/portrait subfolders",
+        "ja": "対応済み · ローカルフォルダへ横向き/縦向き別に直接保存できます",
+        "zh-Hant": "已支援 · 可直接寫入本機目錄並依橫豎版分資料夾",
+    },
+    "仅桌面端 Chrome / Edge 支持；其他浏览器自动使用「打包导出 ZIP」或单图直下": {
+        "en": "Available on desktop Chrome / Edge; other browsers use ZIP export or single-file download",
+        "ja": "デスクトップ版 Chrome / Edge 限定機能です。他のブラウザでは ZIP 一括保存・単体保存を使用します",
+        "zh-Hant": "僅桌面端 Chrome / Edge 支援；其他瀏覽器自動使用「打包匯出 ZIP」或單圖直下",
+    },
 }
 
 # Dynamic regex translation rules: (pattern, { "en": repl, "ja": repl, "zh-Hant": repl })

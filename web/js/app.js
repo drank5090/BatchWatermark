@@ -2,6 +2,7 @@
  * Main interactive controller for BatchWatermark Web Edition.
  */
 
+import { CompatAndGuideController } from "./compat-and-guide.js";
 import { CreativeModeApp } from "./creative-app.js";
 import {
   applyDomTranslations,
@@ -203,11 +204,18 @@ class BatchWatermarkApp {
       this._toast("已将当前参数同步复制到另一方向");
     });
 
-    // Presets
+    // Presets & quick scenario templates (pure original watermark presets)
+    document.querySelectorAll("[data-scenario-template]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.applyScenarioTemplate(btn.dataset.scenarioTemplate);
+      });
+    });
+
     $("presetSelect").addEventListener("change", () => this._onPresetSelected());
     $("btnResetParams").addEventListener("click", () => {
       $("presetSelect").value = "";
       this._updateDeletePresetState();
+      document.querySelectorAll("[data-scenario-template]").forEach((b) => b.classList.remove("active"));
       this._applyConfigToUI(defaultWatermarkConfig());
       this._onControlChanged();
       this._toast("已重置为默认水印参数");
@@ -787,6 +795,58 @@ class BatchWatermarkApp {
       logoImage: this.logoImage,
       customFontFamily: this.customFontFamily,
     };
+  }
+
+  // ---- Quick Scenario Preset Templates (uses exact original watermarking parameters) ----
+
+  applyScenarioTemplate(templateId) {
+    if (templateId === "creative_oc") {
+      window.__switchAppMode?.("creative");
+      this._toast("已切换到「✨ 创作模式」：支持图文水印库、避脸智能排版与自由拖拽！");
+      this._trackEvent("scenario_template_applied", { template: templateId });
+      return;
+    }
+
+    const mapping = {
+      anti_theft_tile: {
+        preset: "全图斜向平铺 (防盗)",
+        msg: "已套用「全图防盗平铺」模板，所有预览已同步更新！",
+      },
+      id_card: {
+        preset: "📄 证件/合同敏感件专用",
+        msg: "已套用「证件/合同防盗用」高防斜铺模板（100% 本地零上传）！",
+      },
+      photo_sign: {
+        preset: "右下角精致签名",
+        msg: "已套用「摄影/样图版权角标」模板，可直接修改文字或换为透明 Logo！",
+      },
+      center_sample: {
+        preset: "正中心醒目样图",
+        msg: "已套用「正中心醒目样图」模板，适合交付选片样图！",
+      },
+      bottom_bar: {
+        preset: "底部居中版权栏",
+        msg: "已套用「底部居中版权栏」模板，清晰展示版权声明！",
+      },
+    };
+
+    const plan = mapping[templateId];
+    if (!plan) return;
+    const cfg = this.builtinPresets[plan.preset];
+    if (cfg) {
+      this._applyConfigToUI(cfg);
+      const sel = $("presetSelect");
+      if (sel) sel.value = `builtin:${plan.preset}`;
+      this._updateDeletePresetState();
+    }
+    this._onControlChanged();
+
+    document.querySelectorAll("[data-scenario-template]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.scenarioTemplate === templateId);
+    });
+
+    this._toast(plan.msg);
+    this._trackEvent("scenario_template_applied", { template: templateId });
   }
 
   _renderSingleCard(item) {
@@ -1516,42 +1576,11 @@ window.addEventListener("DOMContentLoaded", () => {
   const applyAllUiTranslations = (loc) => {
     const shell = document.getElementById("top");
     if (shell) applyDomTranslations(shell, loc);
-    for (const modalId of ["creativeTextModal", "lightboxModal", "exportModal"]) {
+    for (const modalId of ["creativeTextModal", "lightboxModal", "exportModal", "onboardingModal", "compatHelpModal"]) {
       const el = document.getElementById(modalId);
       if (el) applyDomTranslations(el, loc);
     }
   };
-
-  if (initialLocale !== "zh-CN") {
-    applyAllUiTranslations(initialLocale);
-  }
-
-  // Language switcher: navigate cleanly to SEO localized URL if no active work,
-  // or translate losslessly in-place if the user already imported media!
-  const langSelect = $("langSelect");
-  if (langSelect) {
-    langSelect.value = initialLocale;
-    langSelect.addEventListener("change", () => {
-      const nextLoc = langSelect.value;
-      const hasActiveWork = workApp.itemOrder.length > 0 || creativeApp.docOrder.length > 0;
-      setLocale(nextLoc, { persist: true });
-      workApp._trackEvent("language_changed", { locale: nextLoc, in_place: hasActiveWork });
-
-      if (!hasActiveWork) {
-        window.location.href = buildLocaleNavigationUrl(nextLoc);
-        return;
-      }
-
-      // Lossless in-place re-translation preserving all imported images/videos/layers
-      applyAllUiTranslations(nextLoc);
-      creativeApp._renderLibraryList();
-      creativeApp._renderFilmstrip();
-      creativeApp._refreshInspector();
-      creativeApp._updateControlsState();
-      creativeApp.renderCanvas();
-      workApp._updateCountsAndButtons();
-    });
-  }
 
   // Top Dual-Mode Tab Switcher (Work Mode vs Creative Mode — completely independent)
   const switchMode = (mode) => {
@@ -1573,13 +1602,55 @@ window.addEventListener("DOMContentLoaded", () => {
   $("tabModeWork")?.addEventListener("click", () => switchMode("work"));
   $("tabModeCreative")?.addEventListener("click", () => switchMode("creative"));
 
+  const compatAndGuide = new CompatAndGuideController({
+    workApp,
+    creativeApp,
+    switchMode,
+    toast: (msg) => workApp._toast(msg),
+  });
+
+  if (initialLocale !== "zh-CN") {
+    applyAllUiTranslations(initialLocale);
+    compatAndGuide.refreshTranslations();
+  }
+
+  // Language switcher: navigate cleanly to SEO localized URL if no active work,
+  // or translate losslessly in-place if the user already imported media!
+  const langSelect = $("langSelect");
+  if (langSelect) {
+    langSelect.value = initialLocale;
+    langSelect.addEventListener("change", () => {
+      const nextLoc = langSelect.value;
+      const hasActiveWork = workApp.itemOrder.length > 0 || creativeApp.docOrder.length > 0;
+      setLocale(nextLoc, { persist: true });
+      workApp._trackEvent("language_changed", { locale: nextLoc, in_place: hasActiveWork });
+
+      if (!hasActiveWork) {
+        window.location.href = buildLocaleNavigationUrl(nextLoc);
+        return;
+      }
+
+      // Lossless in-place re-translation preserving all imported images/videos/layers
+      applyAllUiTranslations(nextLoc);
+      compatAndGuide.refreshTranslations();
+      creativeApp._renderLibraryList();
+      creativeApp._renderFilmstrip();
+      creativeApp._refreshInspector();
+      creativeApp._updateControlsState();
+      creativeApp.renderCanvas();
+      workApp._updateCountsAndButtons();
+    });
+  }
+
   window.__batchWatermarkApp = workApp;
   window.__creativeApp = creativeApp;
+  window.__compatAndGuide = compatAndGuide;
   window.__switchAppMode = switchMode;
   window.__setAppLanguage = (loc) => {
     setLocale(loc, { persist: true });
     if (langSelect) langSelect.value = getLocale();
     applyAllUiTranslations(getLocale());
+    compatAndGuide.refreshTranslations();
     creativeApp._renderLibraryList();
     creativeApp._renderFilmstrip();
     creativeApp._refreshInspector();

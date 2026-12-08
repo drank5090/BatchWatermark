@@ -2,14 +2,20 @@
 
 > Free, open-source (MIT), 100% client-side batch image & video watermarking tool and artistic watermark creative studio. Zero server uploads. Available in Simplified Chinese (zh-CN), English (en), Japanese (ja), and Traditional Chinese (zh-Hant) across both Web and Windows Desktop EXE.
 
-## Official Multilingual Entry Points
+## Official Multilingual Entry Points & Network Infrastructure
 
-- Simplified Chinese (Primary / Default): https://watermark.zak-cloud.top/
+- **Primary Domain (Alibaba Cloud China Mainland Dedicated Line / 阿里云国内专线)**: https://watermark.zak-cloud.top/ — Hosted on Alibaba Cloud China Mainland dedicated line with zero third-party CDN blocking, delivering consistently fast and stable loading across China Telecom, China Unicom, and China Mobile.
 - English: https://watermark.zak-cloud.top/en/
 - Japanese (日本語): https://watermark.zak-cloud.top/ja/
 - Traditional Chinese (繁體中文 / zh-Hant): https://watermark.zak-cloud.top/zh-hant/
-- GitHub Pages Mirror: https://drank5090.github.io/BatchWatermark/
-- Source Code & Windows Desktop EXE Releases: https://github.com/drank5090/BatchWatermark
+- Global Backup Mirror (GitHub Pages): https://drank5090.github.io/BatchWatermark/
+- Source Code & Offline Windows Desktop EXE Releases: https://github.com/drank5090/BatchWatermark
+
+## Onboarding, Preset Templates & Compatibility Guard
+
+- **First-Time Interactive Onboarding Guide (`首次引导`)**: Automatically guides new users through a 4-step interactive walkthrough on first visit (replayable anytime via top `❔ 新手引导`) and provides a built-in one-click demo sample photo loader (`🎁 载入示例图试玩`).
+- **One-Click Scenario Preset Templates (`快捷场景预设模板`)**: Ready-made presets that keep original resolution untouched: Anti-Theft Diagonal Tile (`🛡️ 全图防盗平铺`), ID/Contract Anti-Theft (`📄 证件/合同防盗`), Photo Copyright Corner (`📷 摄影版权角标`), Center Sample (`🔖 正中心样图`), Bottom Copyright Bar (`📌 底部版权栏`), and Creative Mode Face-Safe Art (`✨ 原创圈避脸`).
+- **Automatic Browser Compatibility Detection & Banner (`浏览器兼容检测横幅`)**: Automatically checks Canvas 2D, Blob download, IndexedDB, MediaRecorder/captureStream, File System Access, and in-app WebView restrictions (WeChat/QQ/Safari/legacy browsers). When any capability is restricted, a top alert banner appears immediately with an inline diagnostics & self-troubleshooting modal (`🩺 环境检测`) and one-click link to the offline Windows standalone EXE.
 
 ## Dual-Mode Architecture (Independent Top Tabs)
 

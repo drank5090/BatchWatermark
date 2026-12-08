@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://watermark.zak-cloud.top/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/en/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/ja/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -52,7 +52,7 @@
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/zh-hant/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/llms.txt</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

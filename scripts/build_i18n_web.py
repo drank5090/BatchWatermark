@@ -42,41 +42,41 @@ OG_LOCALES = {
 # Full handcrafted SEO metadata + localized crawlable #guide content per locale
 SEO_PACKS: dict[str, dict] = {
     "zh-CN": {
-        "title": "BatchWatermark 在线批量加水印工具 · 免费图片与视频添加文字/Logo水印（零上传）",
-        "description": "BatchWatermark（watermark.zak-cloud.top）是免费开源、100% 浏览器本地运行的双模式在线批量加水印工具：工作模式支持多张图片与视频实时预览、横竖版隔离导出与 JSON 预设；创作模式支持图文水印库、智能避让主体多尺度艺术排版与自由拖拽精修。",
-        "keywords": "批量加水印,在线加水印,图片加水印,视频加水印,艺术水印,画师防盗水印,免费加水印工具,Logo水印,文字水印,平铺水印,防盗图水印,本地加水印,不上传图片加水印,横竖版水印,BatchWatermark",
-        "og_title": "BatchWatermark · 免费在线批量图片视频加水印 & 艺术水印创作（零上传）",
-        "og_desc": "100% 浏览器本地运行、绝不上传服务器：工作模式批量处理图片与视频，创作模式支持图文水印库、智能避让人物多尺度艺术排版与自由拖拽。",
+        "title": "BatchWatermark 在线批量加水印工具 · 阿里云国内专线 · 免费图片与视频添加文字/Logo水印（零上传）",
+        "description": "BatchWatermark（watermark.zak-cloud.top，阿里云国内专线直连高速稳定）是免费开源、100% 浏览器本地运行的双模式在线批量加水印工具：内置首次新手引导、快捷场景预设模板、浏览器兼容自动检测横幅与自助排障；工作模式批量处理图片与视频，创作模式支持图文水印库、智能避让主体多尺度艺术排版与自由拖拽。",
+        "keywords": "批量加水印,在线加水印,图片加水印,视频加水印,艺术水印,画师防盗水印,阿里云国内专线,免费加水印工具,Logo水印,文字水印,平铺水印,防盗图水印,本地加水印,不上传图片加水印,横竖版水印,BatchWatermark",
+        "og_title": "BatchWatermark · 阿里云国内专线 · 免费批量图片视频加水印 & 艺术水印创作（零上传）",
+        "og_desc": "阿里云国内专线直连、100% 本地零上传：内置首次新手引导、快捷场景预设模板、浏览器兼容检测横幅与工作/创作双模式。",
         "og_alt": "BatchWatermark 在线批量加水印工具与创作模式艺术水印界面",
         "app_name": "BatchWatermark 在线批量加水印工具",
         "alt_names": ["BatchWatermark Web", "在线批量加水印工具", "艺术水印创作工具"],
         "price_currency": "CNY",
         "breadcrumb_home": "BatchWatermark 首页",
         "howto_name": "如何使用 BatchWatermark 在线批量给图片和视频加水印",
-        "howto_desc": "无需安装软件、不上传文件，4 步在浏览器本地完成工作模式批量水印或创作模式艺术水印。",
-        "howto_tool": "现代浏览器（Chrome / Edge / Safari / Firefox）",
+        "howto_desc": "阿里云国内专线直连、无需安装软件、不上传文件，4 步在浏览器本地完成工作模式批量水印或创作模式艺术水印。",
+        "howto_tool": "现代浏览器（Chrome / Edge / Safari / Firefox，内置自动兼容检测）",
         "howto_steps": [
-            ("选择工作模式或创作模式", "在顶部标签栏切换「工作模式」（高效批量图片/视频、平铺/九宫格、横竖隔离）或「创作模式」（图文水印库、自动避让主体多尺度艺术排版、自由拖拽）。"),
+            ("选择模式或直接套用快捷场景模板", "首次访问自带 4 步交互式新手引导与示例图试玩；在「工作模式」可一键套用「全图防盗平铺 / 证件合同防盗 / 摄影版权角标 / 正中心样图 / 底部版权栏」，或切换到「创作模式」进行避脸艺术排版。"),
             ("导入图片、视频或水印素材", "支持多选文件、导入整个文件夹或直接拖拽进入画布；创作模式还可上传透明 PNG 贴纸与多行文字组建本机持久化水印库。"),
-            ("实时预览与精细调整", "工作模式所有图片与视频帧同步实时刷新；创作模式可一键「智能排版 / 换一版」，并直接拖拽、缩放、旋转或锁定任意单个水印。"),
-            ("一键本地高清导出", "支持单文件直下、零依赖 UTF-8 ZIP 批量打包导出，或在 Chrome/Edge 中直接写入本地目录，全程零服务器上传。"),
+            ("实时预览与精细调整", "工作模式所有图片与视频帧同步实时刷新，保持原图清晰度；创作模式可一键「智能排版 / 换一版」，并直接拖拽、缩放、旋转或锁定任意单个水印。"),
+            ("一键本地高清导出（自动兼容检测）", "支持单文件直下、零依赖 UTF-8 ZIP 批量打包或 Chrome/Edge 直写本地目录；若遇受限浏览器顶部横幅自动提示排障与 Windows 离线 EXE 方案，全程零上传。"),
         ],
         "features_ld": [
-            "100% 浏览器本地内存运算，图片与视频零上传服务器",
-            "双模式独立标签切换：工作模式（批量图片/视频）与创作模式（艺术水印/自由拖拽）",
-            "创作模式支持图文水印库、显著度主体避让算法、大小错落自动排版与单层拖拽缩放旋转",
-            "工作模式支持多图与视频帧同步实时预览、平铺防盗、九宫格定位与横竖版隔离分文件夹导出",
-            "自定义预设与创作水印库本机持久化，支持 UTF-8 JSON 导入导出并与 Windows 桌面 EXE 互通",
-            "支持单文件直下、ZIP 打包导出与 Chrome/Edge 直写本地文件夹，适配 PC 与手机端",
+            "主站 watermark.zak-cloud.top 部署于阿里云国内专线，国内三网直连稳定高速加载，同步提供 GitHub Pages 全球备用镜像",
+            "100% 浏览器本地内存运算，图片与视频零上传服务器，护航原创私稿、摄影样图与证件扫描件",
+            "内置首次 4 步交互式新手引导、一键载入示例图试玩与常用快捷场景预设模板",
+            "页面顶部内置浏览器兼容自动检测横幅与自助排障面板，Safari/移动端/微信受限时即时提醒并提供 Windows 离线 EXE 兜底",
+            "双模式独立标签切换：工作模式（批量图片/视频、横竖隔离）与创作模式（图文水印库、48×48 显著度避脸智能排版、自由拖拽）",
+            "自定义预设与创作水印库本机持久化，支持 UTF-8 JSON 导入导出并与 Windows 桌面 EXE 100% 互通",
         ],
         "faqs": [
-            ("BatchWatermark 在线加水印免费吗？需要注册登录吗？", "完全免费并基于 MIT 协议开源，无需注册登录、无张数限制、无强制品牌角标，打开 watermark.zak-cloud.top 或 GitHub Pages 镜像即可直接使用。"),
+            ("国内访问 watermark.zak-cloud.top 稳定吗？会不会加载慢或打不开？", "非常稳定。官方主站 watermark.zak-cloud.top 部署于阿里云国内专线，静态资源本地化无境外 CDN 阻塞，国内电信、联通、移动三网直连毫秒级加载；海外或备用线路同时提供 GitHub Pages 镜像。"),
+            ("Safari、手机端或微信打开出现兼容问题怎么办？", "页面顶部内置浏览器兼容自动检测横幅：一旦检测到微信/App 内置浏览器拦截下载、旧版浏览器或 Safari 暂不支持视频 MediaRecorder 录制，顶部会自动弹出横幅提醒并可点开「兼容详情与排障」逐项自检；大批量高清长视频也可直接下载内置 FFmpeg 的 Windows 独立 EXE。"),
+            ("新手不会调水印参数，有首次引导和快捷预设模板吗？", "有。首次访问自动弹出 4 步交互式新手引导并支持一键载入示例图试玩；内置「全图防盗平铺、证件/合同防盗、摄影版权角标、正中心样图、底部版权栏、原创圈避脸」一键场景预设模板，保持原图画质直接应用，且支持保存个人预设与导出 JSON 跨端复用。"),
+            ("BatchWatermark 在线加水印免费吗？需要注册登录吗？", "完全免费并基于 MIT 协议开源，无需注册登录、无张数限制、无强制品牌角标，打开阿里云国内专线主站 watermark.zak-cloud.top 或 GitHub Pages 镜像即可直接使用。"),
             ("我的图片和视频会被上传到服务器吗？", "绝不会上传。图片解码、Canvas 水印绘制、创作模式显著度计算、MediaRecorder 视频合成与 ZIP 打包全部在您的浏览器本地内存中完成，没有任何文件上传接口。"),
-            ("工作模式和创作模式有什么区别？", "工作模式专注高效批量给图片和视频加文字/Logo 平铺或九宫格水印，并支持横竖隔离导出；创作模式面向插画、摄影与约稿防盗，支持上传图文水印库、算法自动避让主体生成大小不一的艺术排版，并可自由拖拽精修。两个模式完全独立，通过顶部标签页切换。"),
-            ("支持手机端使用吗？", "支持。网页版针对 iOS Safari 与 Android 浏览器做了专属移动端布局优化：顶部固定实时预览/交互画布，下方通过分类标签切换参数，单图支持直接下载保存到手机。"),
-            ("支持哪些图片和视频格式？可以导出什么格式？", "图片支持 JPG / JPEG / PNG / WebP / BMP / GIF / AVIF，可保持原格式或转换为 JPEG、PNG、WebP 并调节质量；视频支持 MP4 / WebM / MOV，通过浏览器本地 MediaRecorder 导出 MP4 或 WebM 并保留原声。"),
-            ("横版和竖版图片可以使用不同的水印并分开导出吗？", "可以。在工作模式点击顶部「横竖隔离」，预览区自动分为横版区（宽 ≥ 高）和竖版区（高 > 宽），支持独立参数，导出时自动归入「横版/」和「竖版/」子文件夹。"),
-            ("创作模式的水印库可以跨设备或与桌面版互通吗？", "可以。创作模式水印库自动保存在浏览器本地 IndexedDB 中，并支持导出为标准 UTF-8 JSON 文件包，与 Windows 桌面 EXE 版 100% 双向导入导出互通。"),
+            ("工作模式和创作模式有什么区别？", "工作模式专注高效批量给图片和视频加文字/Logo 平铺或九宫格水印，并支持横竖隔离导出；创作模式面向原创圈插画、摄影与约稿防盗，支持上传图文水印库、算法自动避让主体生成大小不一的艺术排版，并可自由拖拽精修。两个模式完全独立，通过顶部标签页切换。"),
+            ("创作模式的水印库与预设可以跨设备或与桌面版互通吗？", "可以。工作模式预设与创作模式水印库自动保存在浏览器本地存储中，并支持导出为标准 UTF-8 JSON 文件包，与 Windows 桌面 EXE 版 100% 双向导入导出互通。"),
             ("需要处理大量高清长视频，有离线桌面版吗？", "有。BatchWatermark 提供基于 Python、PySide6 与内置 FFmpeg 的 Windows 独立单文件 EXE，同样内置工作模式与创作模式及四语言切换，可在 GitHub Releases 免费下载。"),
         ],
     },
@@ -101,36 +101,36 @@ SEO_PACKS: dict[str, dict] = {
             ("Export Locally in One Click", "Download single files directly, export a UTF-8 ZIP bundle, or write straight into a local folder on Chrome/Edge — 100% private in browser memory."),
         ],
         "features_ld": [
+            "Primary domain watermark.zak-cloud.top hosted on Alibaba Cloud China Mainland dedicated line for stable low-latency access, paired with a global GitHub Pages mirror",
             "100% browser-local execution — zero files uploaded to any server",
-            "Independent Dual Modes via top tabs: Work Mode (bulk images & videos) and Creative Mode (artistic watermarks)",
-            "Creative Mode: custom PNG sticker & text library, visual saliency subject avoidance, multi-scale auto-layout & interactive drag/resize/rotate canvas",
-            "Work Mode: real-time multi-image & video preview, brick-staggered tiling, 3x3 anchor grid & landscape/portrait split export",
-            "Local persistent presets & watermark library packs with cross-platform JSON compatibility with Windows Desktop EXE",
-            "Direct single-file download, zero-dependency ZIP export, Chrome/Edge local folder writing & mobile touch UI",
+            "Built-in 4-step interactive onboarding tour, demo sample photo loader, and one-click scenario preset templates",
+            "Automatic browser compatibility detection banner & built-in self-troubleshooting diagnostics with standalone Windows EXE fallback",
+            "Independent Dual Modes via top tabs: Work Mode (bulk images & videos) and Creative Mode (artistic face-safe watermarks & free drag)",
+            "Local persistent presets & watermark library packs with 100% JSON compatibility with Windows Desktop EXE",
         ],
         "faqs": [
+            ("Is watermark.zak-cloud.top fast and stable to access in China Mainland?", "Yes. The primary domain watermark.zak-cloud.top runs on an Alibaba Cloud China Mainland dedicated line with zero external CDN dependencies for consistently fast loading, alongside a global GitHub Pages mirror."),
+            ("What happens if my browser (e.g. Safari, mobile, or in-app WebView) has limited support?", "BatchWatermark automatically inspects browser capabilities (Canvas 2D, MediaRecorder, ZIP export, IndexedDB) and displays a top compatibility alert banner whenever video recording or in-app downloads are restricted, plus a built-in diagnostics modal and one-click link to the offline Windows EXE."),
+            ("Are there built-in preset templates and a first-time onboarding guide?", "Yes. First-time visitors get a 4-step interactive onboarding tour with a one-click demo photo loader, plus ready-made preset templates (Anti-Theft Diagonal Tile, ID/Contract, Photo Copyright Corner, Center Sample, Bottom Copyright Bar, and Creative Face-Safe Mode) while preserving original resolution."),
             ("Is BatchWatermark free? Do I need an account?", "Yes — 100% free and MIT open-source with no login, no file count limits, and no forced branding watermarks."),
             ("Are my photos or videos uploaded to any server?", "Never. Image decoding, Canvas 2D compositing, Creative Mode saliency analysis, MediaRecorder video encoding, and ZIP creation all run strictly inside your local browser memory."),
             ("What is the difference between Work Mode and Creative Mode?", "Work Mode is built for high-speed batch watermarking of photos and videos (tiled or anchored, with landscape/portrait isolation). Creative Mode is tailored for illustrators, photographers, and creators: upload sticker & text libraries, auto-generate varied-size art watermarks that avoid faces/subjects, and drag/resize/rotate individual layers freely."),
-            ("Does it work on mobile phones (iOS & Android)?", "Yes. Both Work Mode and Creative Mode adapt cleanly to mobile screens with a pinned live preview/canvas on top, touch-friendly category tabs below, and direct single-file downloads."),
-            ("Which image and video formats are supported?", "Images: JPG, JPEG, PNG, WebP, BMP, GIF, and AVIF (export as original, JPEG, PNG, or WebP with quality control). Videos: MP4, WebM, and MOV exported locally with original audio preserved."),
-            ("Can I apply different watermarks to landscape and portrait photos?", "Yes. Toggle 'Split Orientation' in Work Mode to separate landscape (W >= H) and portrait (H > W) items, optionally configure independent watermark settings, and auto-export into separate subfolders."),
             ("Are watermark libraries and presets compatible with the Desktop EXE?", "Yes. Both Work Mode presets and Creative Mode Watermark Library packs export as portable UTF-8 JSON files that work identically between Web and the Windows Desktop EXE."),
             ("Is there an offline desktop app for large or long HD videos?", "Yes. Download the standalone Windows single-file EXE (Python + PySide6 + bundled FFmpeg) from GitHub Releases for faster H.264 MP4 video encoding and offline batch processing."),
         ],
         "guide": {
-            "eyebrow": "Free · MIT Open Source · Zero Install · 100% Local & Private",
-            "hero_title": "BatchWatermark: Online Batch Photo & Video Watermarking + Creative Art Studio",
-            "hero_lead": "<strong>BatchWatermark</strong> (primary domain <a href=\"https://watermark.zak-cloud.top/en/\">watermark.zak-cloud.top</a>) runs 100% inside your browser with <strong>zero server uploads</strong>. Switch cleanly between <strong>Work Mode</strong> for rapid bulk photo/video watermarking and <strong>Creative Mode</strong> for varied-size artistic anti-theft layouts with subject avoidance and free drag-and-drop editing.",
+            "eyebrow": "⚡ Aliyun CN Dedicated Line · Free · MIT Open Source · 100% Local & Private",
+            "hero_title": "BatchWatermark: Fast Online Batch Photo & Video Watermarking + Creative Art Studio",
+            "hero_lead": "<strong>BatchWatermark</strong> (primary domain <a href=\"https://watermark.zak-cloud.top/en/\">watermark.zak-cloud.top</a> runs on an <strong>Alibaba Cloud China Mainland dedicated line</strong> for stable, low-latency delivery, paired with a global GitHub Pages mirror) executes 100% inside your browser with <strong>zero server uploads</strong>. Includes a 4-step first-time onboarding guide, quick scenario preset templates, automatic browser compatibility banner &amp; diagnostics, and independent <strong>Work Mode</strong> &amp; <strong>Creative Mode</strong>.",
             "hero_cta": "↑ Start Watermarking Now",
             "tldr_title": "Key Specs at a Glance (TL;DR)",
             "facts": [
+                ("Network & Stability", "Primary <code>watermark.zak-cloud.top</code> on <strong>Alibaba Cloud CN Dedicated Line</strong> + global GitHub Pages mirror"),
                 ("Privacy & Security", "<strong>0 server uploads</strong> · 100% local HTML5 Canvas 2D + MediaRecorder processing"),
-                ("Dual Independent Modes", "<strong>Work Mode</strong> (bulk photos & videos) + <strong>Creative Mode</strong> (art library, auto-layout & free drag)"),
-                ("Supported Formats", "Images <strong>JPG / PNG / WebP / BMP / GIF / AVIF</strong> · Videos <strong>MP4 / WebM / MOV</strong>"),
-                ("Orientation Split", "Auto-separates Landscape (W ≥ H) & Portrait (H &gt; W) with independent configs & subfolder export"),
-                ("Cross-Platform JSON", "Local persistence (IndexedDB / localStorage) + JSON packs <strong>100% compatible with Windows EXE</strong>"),
-                ("Cost & License", "<strong>100% Free</strong> · No file limits · No sign-up · MIT Open Source"),
+                ("Onboarding & Presets", "<strong>4-step interactive tour</strong>, demo sample loader &amp; one-click scenario watermark templates"),
+                ("Compatibility Guard", "<strong>Automatic browser compatibility banner</strong> &amp; built-in troubleshooting + offline Windows EXE fallback"),
+                ("Dual Independent Modes", "<strong>Work Mode</strong> (bulk photos & videos) + <strong>Creative Mode</strong> (art library, face-safe auto-layout & free drag)"),
+                ("Cost & License", "<strong>100% Free</strong> · No file limits · No sign-up · MIT Open Source · JSON compatible with EXE"),
             ],
             "feat_title": "Core Features",
             "features": [
@@ -153,7 +153,7 @@ SEO_PACKS: dict[str, dict] = {
             "use_title": "Popular Use Cases",
             "uses": [
                 ("Illustrators, ACG & Commission Protection", "Use Creative Mode with snowflakes, seals, and poetic text to generate varied-size anti-theft art watermarks that frame the artwork without blocking the character's face."),
-                ("E-Commerce & Photography Delivery", "Bulk-watermark product shots and client proofs with live multi-preview, custom logos, and automatic landscape/portrait subfolder export."),
+                ("Photography Delivery & Proofing", "Bulk-watermark high-resolution photo proofs and videos with live multi-preview, custom logos, and automatic landscape/portrait subfolder export."),
                 ("ID Scans & Confidential Documents", "Add 'For Verification Only' diagonal anti-theft text 100% locally in browser memory — documents never leave your device."),
             ],
             "faq_title": "Frequently Asked Questions (FAQ)",
@@ -181,36 +181,36 @@ SEO_PACKS: dict[str, dict] = {
             ("ワンクリックでローカル書き出し", "単体ダウンロード、UTF-8 ZIP 一括保存、または Chrome / Edge でのローカルフォルダ直接書き出しに対応。データは外部へ送信されません。"),
         ],
         "features_ld": [
+            "公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線で安定・高速配信（GitHub Pages グローバルミラーも併用）",
             "100% ブラウザ内ローカル処理・画像および動画のサーバーアップロードゼロ",
-            "上部タブで完全独立する2モード：ワークモード（一括処理）とクリエイティブモード（アート透かし）",
-            "クリエイティブモード：画像＆文字ライブラリ、人物・主体回避アルゴリズム、大小ランダム自動配置、自由ドラッグ・拡縮・回転",
-            "ワークモード：複数画像・動画のリアルタイム同期プレビュー、斜めレンガ状タイル、9点アンカー、縦横分離書き出し",
+            "初回4ステップ操作ガイド・サンプル体験・ワンクリックシーン別テンプレートを搭載",
+            "ブラウザ互換性の自動診断バナーと対処ガイドを内蔵し、非対応ブラウザや長尺動画には Windows 独立 EXE を案内",
+            "上部タブで完全独立する2モード：ワークモード（一括処理）とクリエイティブモード（人物回避アート透かし＆自由ドラッグ）",
             "ローカル保存プリセット＆透かし素材パック（Windows デスクトップ版 EXE と JSON 完全互換）",
-            "単体保存・ZIP書き出し・ローカルフォルダ直接保存・PCおよびスマホ操作に最適化",
         ],
         "faqs": [
+            ("watermark.zak-cloud.top の接続速度や安定性は？", "公式サイト watermark.zak-cloud.top は Alibaba Cloud 中国国内専用回線でホストされており、外部 CDN 依存なしで高速・安定して読み込めます。海外向けバックアップとして GitHub Pages ミラーも提供しています。"),
+            ("Safari やスマホ・アプリ内ブラウザで非対応機能がある場合は？", "画面上部の自動互換性チェックバナーが Canvas 2D・MediaRecorder・ZIP 保存の可否を自動検出し、制限がある場合は対処法と内蔵診断パネル、さらに FFmpeg 内蔵 Windows 独立 EXE への導線を表示します。"),
+            ("初心者向けの初回ガイドやプリセットテンプレートはありますか？", "はい。初回アクセス時に 4 ステップの対話ガイドとサンプル写真体験を用意しており、全面盗用防止タイル・本人確認書類向け・写真コピーライト・中央サンプル・下部帯・クリエイティブ顔回避などのワンクリックテンプレートを元画質のまま利用できます。"),
             ("BatchWatermark は無料ですか？アカウント登録は必要ですか？", "完全無料・MIT ライセンスのオープンソースです。登録やログインは不要で、処理枚数の上限や強制ロゴもありません。"),
             ("画像や動画がサーバーにアップロードされることはありますか？", "一切ありません。画像デコード、Canvas 2D 合成、主体回避解析、動画録画、ZIP 生成まですべてお使いのブラウザ内メモリで完結します。"),
             ("ワークモードとクリエイティブモードの違いは何ですか？", "ワークモードは大量の写真・動画に斜めタイルやロゴ透かしを素早く一括適用する用途向けです。クリエイティブモードはイラスト・同人作品・写真向けに、複数の透過PNGスタンプや文字を人物の顔を避けつつ大小バランスよく自動配置し、そのまま自由ドラッグで微調整できます。"),
-            ("スマートフォン（iPhone / Android）でも使えますか？", "はい。スマホ画面ではプレビュー・編集キャンバスを上部に固定し、下部タブで直感的にパラメータや素材ライブラリを切り替えられ、1枚だけの直接保存にも対応しています。"),
-            ("対応している画像・動画フォーマットは？", "画像は JPG / JPEG / PNG / WebP / BMP / GIF / AVIF に対応し、元形式維持または JPEG / PNG / WebP 書き出しが可能。動画は MP4 / WebM / MOV に対応し、音声を保持してローカル書き出しできます。"),
-            ("横向き画像と縦向き画像で別々の透かし設定・別フォルダ書き出しはできますか？", "はい。ワークモード上部の「縦横分離」をオンにすると横向き（幅 ≥ 高さ）と縦向き（高さ > 幅）を自動分類し、個別設定と別サブフォルダ出力が行えます。"),
             ("作成した透かしライブラリやプリセットはデスクトップ版と共有できますか？", "はい。ブラウザ内（IndexedDB / localStorage）に自動保存されるほか、UTF-8 JSON パックとして書き出し、Windows デスクトップ EXE 版と双方向に読み込めます。"),
             ("長時間の高画質動画を大量処理したい場合、オフライン版はありますか？", "はい。Python + PySide6 + FFmpeg 内蔵の Windows 単体実行 EXE 版を GitHub Releases で無料配布しており、ワーク＆クリエイティブ両モードと4言語切替に対応しています。"),
         ],
         "guide": {
-            "eyebrow": "無料 · MIT オープンソース · インストール不要 · 完全ローカル処理",
-            "hero_title": "BatchWatermark：画像・動画の一括透かし＆イラスト向けアート透かし作成",
-            "hero_lead": "<strong>BatchWatermark</strong>（公式サイト <a href=\"https://watermark.zak-cloud.top/ja/\">watermark.zak-cloud.top</a>）はブラウザ内で完結する無料の<strong>画像・動画一括透かしツール</strong>です。サーバーへのファイル送信は<strong>一切ゼロ</strong>。高速な一括処理の<strong>ワークモード</strong>と、透過スタンプ＆文字を人物回避しながら大小ランダム配置できる<strong>クリエイティブモード</strong>を上部タブで自在に切り替えられます。",
+            "eyebrow": "⚡ Aliyun 中国専用回線 · 無料 · MIT オープンソース · 完全ローカル処理",
+            "hero_title": "BatchWatermark：画像・動画の一括透かし＆イラストアート透かし作成",
+            "hero_lead": "<strong>BatchWatermark</strong>（公式サイト <a href=\"https://watermark.zak-cloud.top/ja/\">watermark.zak-cloud.top</a> は <strong>Alibaba Cloud 中国国内専用回線</strong>で安定高速配信、GitHub Pages ミラーも併用可能）はブラウザ内完結・<strong>サーバー送信ゼロ</strong>の無料一括透かしツールです。初回 4 ステップガイド、ワンクリックシーン別テンプレート、自動ブラウザ互換性バナーと内蔵診断パネルを備えています。",
             "hero_cta": "↑ ツールに戻って透かしを作成",
             "tldr_title": "主な仕様（TL;DR）",
             "facts": [
+                ("配信回線と安定性", "公式 <code>watermark.zak-cloud.top</code> は <strong>Alibaba Cloud 中国国内専用回線</strong> ＋ GitHub Pages ミラー"),
                 ("プライバシー保護", "<strong>アップロード 0 回</strong> · 100% ブラウザ内 HTML5 Canvas + MediaRecorder 処理"),
-                ("独立した2つのモード", "<strong>ワークモード</strong>（写真・動画一括）＋ <strong>クリエイティブモード</strong>（素材庫・自動配置・自由ドラッグ）"),
-                ("対応フォーマット", "画像 <strong>JPG / PNG / WebP / BMP / GIF / AVIF</strong> · 動画 <strong>MP4 / WebM / MOV</strong>"),
-                ("縦横分離書き出し", "横向き（幅 ≥ 高さ）と縦向き（高さ &gt; 幅）を自動分類し、個別設定・別フォルダ出力"),
-                ("デスクトップ版と完全互換", "ローカル自動保存 ＋ UTF-8 JSON パックで <strong>Windows EXE 版と100%互換</strong>"),
-                ("料金・ライセンス", "<strong>完全無料</strong> · 枚数制限なし · ログイン不要 · MIT オープンソース"),
+                ("初回ガイド＆テンプレート", "<strong>4ステップガイド</strong>・サンプル体験・防盗/書類/写真向けワンクリックテンプレート"),
+                ("互換性チェック＆対処法", "<strong>非対応時の自動バナー通知</strong>＆内蔵診断パネル・オフライン Windows EXE 対応"),
+                ("独立した2つのモード", "<strong>ワークモード</strong>（写真・動画一括）＋ <strong>クリエイティブモード</strong>（素材庫・顔回避配置・自由ドラッグ）"),
+                ("料金・ライセンス", "<strong>完全無料</strong> · 枚数制限なし · ログイン不要 · MIT オープンソース · EXE と JSON 互換"),
             ],
             "feat_title": "主要機能",
             "features": [
@@ -233,7 +233,7 @@ SEO_PACKS: dict[str, dict] = {
             "use_title": "おすすめの活用シーン",
             "uses": [
                 ("イラスト・同人・コミッションの盗用防止", "クリエイティブモードで雪の結晶・スタンプ・詩的な署名テキストを人物の顔を避けて美しく自動配置し、無断転載やAI学習対策に活用できます。"),
-                ("EC 商品画像・写真納品の一括処理", "ワークモードで数十〜数百枚の商品写真やサンプル画像を同時プレビューし、横向き・縦向き別フォルダで一気に納品準備。"),
+                ("写真納品・サンプル画像の一括処理", "ワークモードで数十〜数百枚の写真やサンプル画像を同時プレビューし、横向き・縦向き別フォルダで一気に納品準備。"),
                 ("本人確認書類・社内資料の保護", "「提出専用・複製禁止」などの斜め透かしを完全ローカルで追加。機密画像が外部ネットワークに出ることはありません。"),
             ],
             "faq_title": "よくある質問（FAQ）",
@@ -261,36 +261,36 @@ SEO_PACKS: dict[str, dict] = {
             ("一鍵本機高畫質匯出", "支援單檔直接下載、零依賴 UTF-8 ZIP 批次打包匯出，或在 Chrome/Edge 直接寫入本機資料夾，全程零伺服器上傳。"),
         ],
         "features_ld": [
+            "主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，高速穩定直連，同時提供 GitHub Pages 全球備用鏡像",
             "100% 瀏覽器本機記憶體運算，圖片與影片零上傳伺服器",
-            "雙模式獨立分頁切換：工作模式（批次圖片/影片）與創作模式（藝術浮水印/自由拖曳）",
-            "創作模式支援圖文浮水印庫、顯著度主體避讓演算法、大小錯落自動排版與單層拖曳縮放旋轉",
-            "工作模式支援多圖與影片幀同步即時預覽、平鋪防盜、九宮格定位與橫豎版隔離分資料夾匯出",
-            "自訂預設與創作浮水印庫本機持久化，支援 UTF-8 JSON 匯入匯出並與 Windows 桌面 EXE 互通",
-            "支援單檔直接下載、ZIP 打包匯出與 Chrome/Edge 直寫本機資料夾，適配桌機與手機端",
+            "內建首次 4 步驟新手引導、範例圖一鍵試玩與常用快捷場景預設模板",
+            "頁面頂部內建瀏覽器相容自動檢測橫幅與自助排障面板，相容受限時即時提醒並提供 Windows 離線 EXE 方案",
+            "雙模式獨立分頁切換：工作模式（批次圖片/影片、橫豎隔離）與創作模式（圖文浮水印庫、智慧避臉排版、自由拖曳）",
+            "自訂預設與創作浮水印庫本機持久化，支援 UTF-8 JSON 匯入匯出並與 Windows 桌面 EXE 100% 互通",
         ],
         "faqs": [
+            ("連線至 watermark.zak-cloud.top 穩定嗎？會不會載入緩慢？", "相當穩定。主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，靜態資源本機化無外部 CDN 阻塞，高速低延遲直連；海外或備用線路同步提供 GitHub Pages 全球鏡像。"),
+            ("Safari、手機端或 App 內建瀏覽器出現相容限制怎麼辦？", "頁面頂部內建瀏覽器相容自動檢測橫幅：偵測到內建瀏覽器攔截下載或 Safari 暫不支援影片錄製時會即時顯示提醒橫幅，點開「相容詳情與排障」即可逐項自檢或下載內建 FFmpeg 的 Windows 獨立 EXE。"),
+            ("新手不會調參數，有首次引導與快捷預設模板嗎？", "有。首次造訪自動彈出 4 步驟互動新手引導與範例圖一鍵試玩；內建全圖防盜平鋪、證件合約防盜、攝影版權角標、正中心樣圖、底部版權欄與原創圈避臉模板，保持原圖畫質直接套用。"),
             ("BatchWatermark 線上加浮水印免費嗎？需要註冊登入嗎？", "完全免費並採用 MIT 授權開源，無需註冊登入、無張數限制、無強制品牌角標，開啟 watermark.zak-cloud.top 或 GitHub Pages 鏡像即可直接使用。"),
             ("我的圖片與影片會被上傳到伺服器嗎？", "絕不會上傳。圖片解碼、Canvas 浮水印繪製、創作模式顯著度分析、MediaRecorder 影片合成與 ZIP 打包全部在您的瀏覽器本機記憶體內完成，沒有任何檔案上傳介面。"),
             ("工作模式與創作模式有什麼差別？", "工作模式專注於高效批次為圖片與影片加上文字/Logo 平鋪或九宮格浮水印，並支援橫豎隔離匯出；創作模式專為插畫、攝影與委託稿防盜打造，支援上傳圖文浮水印庫、演算法自動避讓主體產生大小不一的藝術排版，且每個元素皆可自由拖曳精修。"),
-            ("支援手機端使用嗎？", "支援。網頁版針對 iOS Safari 與 Android 瀏覽器做了專屬行動端介面優化：頂部固定即時預覽/互動畫布，下方透過分類分頁切換參數，單圖可直接下載儲存到手機。"),
-            ("支援哪些圖片與影片格式？可匯出什麼格式？", "圖片支援 JPG / JPEG / PNG / WebP / BMP / GIF / AVIF，可保留原格式或轉換為 JPEG、PNG、WebP 並調整品質；影片支援 MP4 / WebM / MOV，於瀏覽器本機匯出 MP4 或 WebM 並保留原聲。"),
-            ("橫版與直版圖片可以使用不同的浮水印並分開匯出嗎？", "可以。在工作模式點擊頂部「橫豎隔離」，預覽區會自動分為橫版區（寬 ≥ 高）與直版區（高 > 寬），支援獨立參數設定，匯出時自動分類至對應子資料夾。"),
             ("創作模式的浮水印庫能與桌面版互通嗎？", "可以。創作模式浮水印庫自動儲存於瀏覽器本機 IndexedDB，並支援匯出標準 UTF-8 JSON 檔案包，與 Windows 桌面 EXE 版 100% 雙向匯入匯出互通。"),
             ("需要處理大量高畫質長影片，有離線桌面版嗎？", "有。BatchWatermark 提供基於 Python、PySide6 與內建 FFmpeg 的 Windows 獨立單檔 EXE，同樣內建工作模式與創作模式及四語言切換，可於 GitHub Releases 免費下載。"),
         ],
         "guide": {
-            "eyebrow": "免費 · MIT 開源 · 免安裝 · 100% 本機零上傳",
-            "hero_title": "BatchWatermark：線上批次圖片與影片加浮水印 & 藝術創作工作室",
-            "hero_lead": "<strong>BatchWatermark</strong>（主站 <a href=\"https://watermark.zak-cloud.top/zh-hant/\">watermark.zak-cloud.top</a>）是一款完全運行於瀏覽器本機的免費<strong>批次圖片與影片加浮水印工具</strong>，全程<strong>零伺服器上傳</strong>。可於頂部分頁自由切換<strong>工作模式</strong>（高效批次圖片/影片）與<strong>創作模式</strong>（圖文浮水印庫、智慧避讓主體多尺度藝術排版與自由拖曳精修）。",
+            "eyebrow": "⚡ 阿里雲內地專線直連 · 免費 · MIT 開源 · 100% 本機零上傳",
+            "hero_title": "BatchWatermark：阿里雲內地專線高速線上批次加浮水印 & 藝術創作工作室",
+            "hero_lead": "<strong>BatchWatermark</strong>（主站 <a href=\"https://watermark.zak-cloud.top/zh-hant/\">watermark.zak-cloud.top</a> 部署於<strong>阿里雲中國內地專線</strong>，穩定高速直連，並提供 GitHub Pages 全球鏡像）完全運行於瀏覽器本機、<strong>零伺服器上傳</strong>。內建首次 4 步驟新手引導、快捷場景預設模板、瀏覽器相容自動檢測橫幅與自助排障中心。",
             "hero_cta": "↑ 返回工具立即開始加浮水印",
             "tldr_title": "核心規格一覽（TL;DR）",
             "facts": [
+                ("專線網路與穩定性", "主站 <code>watermark.zak-cloud.top</code> 採<strong>阿里雲中國內地專線</strong>，高速穩定直連 + GitHub Pages 備用鏡像"),
                 ("隱私與資料安全", "<strong>0 次伺服器上傳</strong> · 100% 本機瀏覽器 HTML5 Canvas + MediaRecorder 運算"),
-                ("雙模式獨立運作", "<strong>工作模式</strong>（批次圖片/影片）+ <strong>創作模式</strong>（浮水印庫、智慧排版、自由拖曳）"),
-                ("支援媒體格式", "圖片 <strong>JPG / PNG / WebP / BMP / GIF / AVIF</strong> · 影片 <strong>MP4 / WebM / MOV</strong>"),
-                ("橫豎版隔離匯出", "自動區分橫版（寬 ≥ 高）與直版（高 &gt; 寬），支援獨立浮水印參數並分資料夾匯出"),
-                ("預設與跨端互通", "本機持久儲存（IndexedDB / localStorage）+ UTF-8 JSON 與 Windows EXE <strong>100% 互通</strong>"),
-                ("費用與開源授權", "<strong>完全免費</strong> · 無張數限制 · 免登入 · MIT 協議開源"),
+                ("首次引導與預設模板", "內建<strong>4 步驟引導</strong>、範例圖試玩與防盜/證件/攝影/原創圈快捷預設模板"),
+                ("相容檢測與排障兜底", "頂部內建<strong>不相容自動橫幅提醒</strong>與自助排障面板 + Windows 離線 EXE 免費支援"),
+                ("雙模式獨立運作", "<strong>工作模式</strong>（批次圖片/影片）+ <strong>創作模式</strong>（浮水印庫、避臉排版、自由拖曳）"),
+                ("費用與開源授權", "<strong>完全免費</strong> · 無張數限制 · 免登入 · MIT 協議開源 · 與 EXE 100% JSON 互通"),
             ],
             "feat_title": "核心功能",
             "features": [
@@ -313,7 +313,7 @@ SEO_PACKS: dict[str, dict] = {
             "use_title": "常見應用場景",
             "uses": [
                 ("插畫、約稿與原創作品防盜", "使用創作模式將雪花、印章與落款文字自動避開人物臉部並大小錯落排布，兼顧防盜與畫面美感。"),
-                ("電商商品圖與攝影交件樣圖", "於工作模式一次匯入數十張商品照或攝影毛片，同步預覽並依橫版/直版自動分資料夾匯出。"),
+                ("攝影交件樣圖與影音批處理", "於工作模式一次匯入數十張攝影毛片或影片，同步預覽並依橫版/直版自動分資料夾匯出。"),
                 ("證件掃描件與內部機密文件", "在瀏覽器本機加上「僅供審核使用」斜向平鋪防盜字樣，檔案全程不離開您的裝置。"),
             ],
             "faq_title": "常見問題（FAQ）",
@@ -814,14 +814,20 @@ def generate_multilang_llms_txt() -> None:
 
 > Free, open-source (MIT), 100% client-side batch image & video watermarking tool and artistic watermark creative studio. Zero server uploads. Available in Simplified Chinese (zh-CN), English (en), Japanese (ja), and Traditional Chinese (zh-Hant) across both Web and Windows Desktop EXE.
 
-## Official Multilingual Entry Points
+## Official Multilingual Entry Points & Network Infrastructure
 
-- Simplified Chinese (Primary / Default): {LOCALE_URLS["zh-CN"]}
+- **Primary Domain (Alibaba Cloud China Mainland Dedicated Line / 阿里云国内专线)**: {LOCALE_URLS["zh-CN"]} — Hosted on Alibaba Cloud China Mainland dedicated line with zero third-party CDN blocking, delivering consistently fast and stable loading across China Telecom, China Unicom, and China Mobile.
 - English: {LOCALE_URLS["en"]}
 - Japanese (日本語): {LOCALE_URLS["ja"]}
 - Traditional Chinese (繁體中文 / zh-Hant): {LOCALE_URLS["zh-Hant"]}
-- GitHub Pages Mirror: {MIRROR_ORIGIN}/
-- Source Code & Windows Desktop EXE Releases: {REPO_URL}
+- Global Backup Mirror (GitHub Pages): {MIRROR_ORIGIN}/
+- Source Code & Offline Windows Desktop EXE Releases: {REPO_URL}
+
+## Onboarding, Preset Templates & Compatibility Guard
+
+- **First-Time Interactive Onboarding Guide (`首次引导`)**: Automatically guides new users through a 4-step interactive walkthrough on first visit (replayable anytime via top `❔ 新手引导`) and provides a built-in one-click demo sample photo loader (`🎁 载入示例图试玩`).
+- **One-Click Scenario Preset Templates (`快捷场景预设模板`)**: Ready-made presets that keep original resolution untouched: Anti-Theft Diagonal Tile (`🛡️ 全图防盗平铺`), ID/Contract Anti-Theft (`📄 证件/合同防盗`), Photo Copyright Corner (`📷 摄影版权角标`), Center Sample (`🔖 正中心样图`), Bottom Copyright Bar (`📌 底部版权栏`), and Creative Mode Face-Safe Art (`✨ 原创圈避脸`).
+- **Automatic Browser Compatibility Detection & Banner (`浏览器兼容检测横幅`)**: Automatically checks Canvas 2D, Blob download, IndexedDB, MediaRecorder/captureStream, File System Access, and in-app WebView restrictions (WeChat/QQ/Safari/legacy browsers). When any capability is restricted, a top alert banner appears immediately with an inline diagnostics & self-troubleshooting modal (`🩺 环境检测`) and one-click link to the offline Windows standalone EXE.
 
 ## Dual-Mode Architecture (Independent Top Tabs)
 

@@ -188,8 +188,38 @@ def test_web_multilingual_seo_pages_hreflang_sitemap_and_safeline_assets() -> No
     for d in ("/en", "/ja", "/zh-hant"):
         assert d in dirs
     file_paths = {rp for rp, _ in files}
-    for rp in ("/index.html", "/en/index.html", "/ja/index.html", "/zh-hant/index.html", "/js/i18n.js", "/js/i18n-data.js"):
+    for rp in (
+        "/index.html",
+        "/en/index.html",
+        "/ja/index.html",
+        "/zh-hant/index.html",
+        "/js/i18n.js",
+        "/js/i18n-data.js",
+        "/js/compat-and-guide.js",
+    ):
         assert rp in file_paths
+
+    # Verify GEO enhancements: Aliyun domestic line, compatibility banner, onboarding & preset templates (no e-commerce resize)
+    zh_html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
+    assert "阿里云国内专线" in zh_html
+    assert 'id="compatBanner"' in zh_html
+    assert 'id="onboardingModal"' in zh_html
+    assert 'id="compatHelpModal"' in zh_html
+    assert 'id="quickTemplatesCard"' in zh_html
+    assert 'id="selEcommerceSpec"' not in zh_html
+    assert "电商" not in zh_html
+
+    en_html = (WEB_DIR / "en" / "index.html").read_text(encoding="utf-8")
+    assert "Alibaba Cloud" in en_html
+    assert 'id="compatBanner"' in en_html
+    assert 'id="onboardingModal"' in en_html
+    assert "E-Commerce" not in en_html
+
+    llms_txt = (WEB_DIR / "llms.txt").read_text(encoding="utf-8")
+    assert "阿里云国内专线" in llms_txt
+    assert "Alibaba Cloud" in llms_txt
+    assert "Browser Compatibility" in llms_txt
+    assert "E-Commerce" not in llms_txt
 
 
 def test_ci_site_tag_injection_and_fork_clean_strip(tmp_path: Path) -> None:

@@ -26,7 +26,7 @@ const ATTR_SRC_MAP = new WeakMap();
 const I18N_ATTRS = ["title", "placeholder", "aria-label"];
 
 export const PAGE_TITLES = {
-  "zh-CN": "BatchWatermark 在线批量加水印工具 · 免费图片与视频添加文字/Logo水印（零上传）",
+  "zh-CN": "BatchWatermark 在线批量加水印工具 · 阿里云国内专线 · 免费图片与视频添加文字/Logo水印（零上传）",
   en: "BatchWatermark — Free Online Batch Image & Video Watermark Tool & Creative Studio (100% Local)",
   ja: "BatchWatermark — 無料オンライン画像・動画一括透かし＆アート透かし作成ツール（完全ローカル）",
   "zh-Hant": "BatchWatermark 線上批次加浮水印工具 · 免費圖片與影片加文字/Logo浮水印（零上傳）",

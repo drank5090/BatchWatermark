@@ -34,7 +34,7 @@
   <!-- Open Graph (WeChat / Facebook / LinkedIn / Slack / Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BatchWatermark" />
-          <meta property="og:locale" content="zh_Hant" />
+              <meta property="og:locale" content="zh_Hant" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
@@ -101,7 +101,7 @@
         "applicationSubCategory": "Image and Video Watermarking Tool",
         "operatingSystem": "Web Browser (Chrome, Edge, Safari, Firefox, iOS, Android), Windows 10/11",
         "browserRequirements": "Requires HTML5 Canvas 2D and MediaRecorder support",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.1.1",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "screenshot": "https://watermark.zak-cloud.top/og-image.png",
@@ -117,12 +117,12 @@
           "url": "https://github.com/drank5090"
         },
         "featureList": [
+          "主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，高速穩定直連，同時提供 GitHub Pages 全球備用鏡像",
           "100% 瀏覽器本機記憶體運算，圖片與影片零上傳伺服器",
-          "雙模式獨立分頁切換：工作模式（批次圖片/影片）與創作模式（藝術浮水印/自由拖曳）",
-          "創作模式支援圖文浮水印庫、顯著度主體避讓演算法、大小錯落自動排版與單層拖曳縮放旋轉",
-          "工作模式支援多圖與影片幀同步即時預覽、平鋪防盜、九宮格定位與橫豎版隔離分資料夾匯出",
-          "自訂預設與創作浮水印庫本機持久化，支援 UTF-8 JSON 匯入匯出並與 Windows 桌面 EXE 互通",
-          "支援單檔直接下載、ZIP 打包匯出與 Chrome/Edge 直寫本機資料夾，適配桌機與手機端"
+          "內建首次 4 步驟新手引導、範例圖一鍵試玩與常用快捷場景預設模板",
+          "頁面頂部內建瀏覽器相容自動檢測橫幅與自助排障面板，相容受限時即時提醒並提供 Windows 離線 EXE 方案",
+          "雙模式獨立分頁切換：工作模式（批次圖片/影片、橫豎隔離）與創作模式（圖文浮水印庫、智慧避臉排版、自由拖曳）",
+          "自訂預設與創作浮水印庫本機持久化，支援 UTF-8 JSON 匯入匯出並與 Windows 桌面 EXE 100% 互通"
         ]
       },
       {
@@ -172,6 +172,30 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "連線至 watermark.zak-cloud.top 穩定嗎？會不會載入緩慢？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "相當穩定。主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，靜態資源本機化無外部 CDN 阻塞，高速低延遲直連；海外或備用線路同步提供 GitHub Pages 全球鏡像。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Safari、手機端或 App 內建瀏覽器出現相容限制怎麼辦？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "頁面頂部內建瀏覽器相容自動檢測橫幅：偵測到內建瀏覽器攔截下載或 Safari 暫不支援影片錄製時會即時顯示提醒橫幅，點開「相容詳情與排障」即可逐項自檢或下載內建 FFmpeg 的 Windows 獨立 EXE。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "新手不會調參數，有首次引導與快捷預設模板嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "有。首次造訪自動彈出 4 步驟互動新手引導與範例圖一鍵試玩；內建全圖防盜平鋪、證件合約防盜、攝影版權角標、正中心樣圖、底部版權欄與原創圈避臉模板，保持原圖畫質直接套用。"
+            }
+          },
+          {
+            "@type": "Question",
             "name": "BatchWatermark 線上加浮水印免費嗎？需要註冊登入嗎？",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -192,30 +216,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "工作模式專注於高效批次為圖片與影片加上文字/Logo 平鋪或九宮格浮水印，並支援橫豎隔離匯出；創作模式專為插畫、攝影與委託稿防盜打造，支援上傳圖文浮水印庫、演算法自動避讓主體產生大小不一的藝術排版，且每個元素皆可自由拖曳精修。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "支援手機端使用嗎？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "支援。網頁版針對 iOS Safari 與 Android 瀏覽器做了專屬行動端介面優化：頂部固定即時預覽/互動畫布，下方透過分類分頁切換參數，單圖可直接下載儲存到手機。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "支援哪些圖片與影片格式？可匯出什麼格式？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "圖片支援 JPG / JPEG / PNG / WebP / BMP / GIF / AVIF，可保留原格式或轉換為 JPEG、PNG、WebP 並調整品質；影片支援 MP4 / WebM / MOV，於瀏覽器本機匯出 MP4 或 WebM 並保留原聲。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "橫版與直版圖片可以使用不同的浮水印並分開匯出嗎？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "可以。在工作模式點擊頂部「橫豎隔離」，預覽區會自動分為橫版區（寬 ≥ 高）與直版區（高 > 寬），支援獨立參數設定，匯出時自動分類至對應子資料夾。"
             }
           },
           {
@@ -278,7 +278,9 @@
         </div>
       </div>
       <div class="mode-bar-right">
+        <span class="line-pill desktop-only-inline" title="主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，高速穩定直連；同時提供 GitHub Pages 全球備用鏡像">⚡ 阿里雲內地專線</span>
         <span class="privacy-pill" title="所有圖片與影片僅在您的瀏覽器記憶體中本機處理，絕不上傳至任何伺服器">🔒 純本機處理</span>
+        <button id="btnOpenGuide" class="btn btn-ghost guide-trigger-btn" type="button" title="開啟首次新手引導、預設模板說明與範例圖試玩">❔ 新手引導</button>
         <select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language / 语言 / 言語">
           <option value="zh-CN">🌐 简体中文</option>
           <option value="en">🌐 English</option>
@@ -288,6 +290,19 @@
         <a class="btn btn-ghost repo-link" href="https://github.com/drank5090/BatchWatermark" target="_blank" rel="noopener noreferrer" title="檢視 GitHub 開源儲存庫與桌面端 EXE 下載">GitHub</a>
       </div>
     </nav>
+
+    <!-- Browser Compatibility Auto-Detection Banner (shown automatically when browser capabilities are limited) -->
+    <div id="compatBanner" class="compat-banner hidden" role="alert" aria-live="polite">
+      <div class="compat-banner-main">
+        <span class="compat-banner-icon" aria-hidden="true">⚠️</span>
+        <span id="compatBannerText" class="compat-banner-text">目前瀏覽器部分進階功能受限，建議使用最新版 Chrome / Edge 或下載 Windows 獨立 EXE。</span>
+      </div>
+      <div class="compat-banner-actions">
+        <button id="btnOpenCompatModal" class="btn btn-compat-detail" type="button">📋 相容詳情與排障</button>
+        <a class="btn btn-compat-exe" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 下載 Windows EXE</a>
+        <button id="btnDismissCompatBanner" class="btn-compat-close" type="button" aria-label="關閉相容性提示" title="本次工作階段不再提示">✕</button>
+      </div>
+    </div>
 
     <!-- ==================== WORK MODE (Original Classic Batch Mode) ==================== -->
     <div id="workModeView" class="mode-view">
@@ -341,10 +356,17 @@
           <div id="dropZone" class="drop-zone">
             <div class="drop-icons" aria-hidden="true">🖼️ 🎬</div>
             <h2>選擇或拖曳圖片、影片開始批次加浮水印</h2>
-            <p class="drop-sub">圖片支援 JPG / PNG / WebP / BMP / GIF · 影片支援 MP4 / WebM / MOV · 100% 本機運算絕不上傳</p>
+            <p class="drop-sub">圖片支援 JPG / PNG / WebP / BMP / GIF · 影片支援 MP4 / WebM / MOV · 阿里雲內地專線直連 · 100% 本機零上傳</p>
             <div class="drop-actions">
               <button id="btnEmptyAddFiles" class="btn btn-primary" type="button">＋ 選擇圖片 / 影片</button>
               <button id="btnEmptyAddFolder" class="btn desktop-only-inline" type="button">📂 選擇資料夾</button>
+              <button id="btnEmptyLoadDemo" class="btn btn-demo-sample" type="button" title="無需本機找圖，一鍵載入範例照片立即體驗預設模板與即時預覽">🎁 載入範例圖試玩</button>
+            </div>
+            <div class="empty-quick-strip" aria-label="快捷场景入口">
+              <button class="quick-pill-btn" data-scenario-template="anti_theft_tile" type="button">🛡️ 全圖防盜平鋪</button>
+              <button class="quick-pill-btn" data-scenario-template="id_card" type="button">📄 證件防盜用</button>
+              <button class="quick-pill-btn" data-scenario-template="photo_sign" type="button">📷 攝影版權角標</button>
+              <button class="quick-pill-btn" data-scenario-template="creative_oc" type="button">✨ 原創圈避臉排版</button>
             </div>
           </div>
         </div>
@@ -376,7 +398,8 @@
         <footer class="status-bar">
           <span id="statusText">就緒 · 請新增圖片/影片或拖曳資料夾到左側預覽區</span>
           <span class="status-right">
-            <span class="muted-text desktop-only-inline">支援與桌面端 EXE 互通 JSON 預設</span>
+            <button id="btnStatusCompatCheck" class="btn-inline-link" type="button" title="檢視目前瀏覽器相容性自檢與常見異常排障">🩺 環境檢測</button>
+            <span class="muted-text desktop-only-inline">阿里雲內地專線 · 與桌面端 EXE 互通 JSON</span>
             <a class="guide-link" href="#guide">使用指南與常見問題 ↓</a>
           </span>
         </footer>
@@ -407,6 +430,19 @@
                 <button id="btnEditPortrait" class="btn-segmented" type="button">編輯直版參數</button>
               </div>
               <button id="btnSyncOtherOrient" class="btn btn-ghost full-width" type="button">將目前參數同步複製到另一方向</button>
+            </div>
+          </section>
+
+          <!-- Quick Scenario Preset Templates Card (pure original watermark presets) -->
+          <section id="quickTemplatesCard" class="section-card quick-templates-card" data-tab-group="preset">
+            <div class="section-title accent-title">🎯 快捷場景預設模板（一鍵套用）</div>
+            <div class="scenario-grid" role="group" aria-label="快捷场景预设模板">
+              <button class="scenario-chip" data-scenario-template="anti_theft_tile" type="button" title="全图斜向砖墙平铺防盗水印，保持原图尺寸">🛡️ 全圖防盜平鋪</button>
+              <button class="scenario-chip" data-scenario-template="id_card" type="button" title="高密度红白斜向平铺，严防证件/合同复印他用">📄 證件/合約防盜</button>
+              <button class="scenario-chip" data-scenario-template="photo_sign" type="button" title="右下角精致阴影版权落款，保持原图画质">📷 攝影版權角標</button>
+              <button class="scenario-chip" data-scenario-template="center_sample" type="button" title="正中心醒目半透明样图水印，适合交付选片">🔖 正中心樣圖</button>
+              <button class="scenario-chip" data-scenario-template="bottom_bar" type="button" title="底部居中清晰版权栏声明">📌 底部版權欄</button>
+              <button class="scenario-chip scenario-chip-creative" data-scenario-template="creative_oc" type="button" title="直达创作模式，使用避脸算法给 OC / 插画打艺术水印">✨ 原創圈避臉</button>
             </div>
           </section>
 
@@ -737,6 +773,7 @@
                 <p class="drop-sub">支援上傳透明 PNG 貼紙與多行文字浮水印庫 · 一鍵智慧大小錯落避讓主體 · 任意元素自由拖曳、縮放、旋轉</p>
                 <div class="drop-actions">
                   <button id="btnCreativeEmptyAdd" class="btn btn-primary" type="button">＋ 選擇圖片開始創作</button>
+                  <button id="btnCreativeLoadDemo" class="btn btn-demo-sample" type="button" title="載入內建範例圖，立刻體驗避臉智慧排版與自由拖曳">🎁 載入範例圖試玩</button>
                 </div>
               </div>
             </div>
@@ -887,9 +924,9 @@
   <div class="site-guide-wrap">
     <article id="guide" class="site-guide" aria-labelledby="guideTitle">
       <header class="guide-hero">
-        <p class="guide-eyebrow">免費 · MIT 開源 · 免安裝 · 100% 本機零上傳</p>
-        <h2 id="guideTitle">BatchWatermark：線上批次圖片與影片加浮水印 &amp; 藝術創作工作室</h2>
-        <p class="guide-lead"><strong>BatchWatermark</strong>（主站 <a href="https://watermark.zak-cloud.top/zh-hant/">watermark.zak-cloud.top</a>）是一款完全運行於瀏覽器本機的免費<strong>批次圖片與影片加浮水印工具</strong>，全程<strong>零伺服器上傳</strong>。可於頂部分頁自由切換<strong>工作模式</strong>（高效批次圖片/影片）與<strong>創作模式</strong>（圖文浮水印庫、智慧避讓主體多尺度藝術排版與自由拖曳精修）。</p>
+        <p class="guide-eyebrow">⚡ 阿里雲內地專線直連 · 免費 · MIT 開源 · 100% 本機零上傳</p>
+        <h2 id="guideTitle">BatchWatermark：阿里雲內地專線高速線上批次加浮水印 &amp; 藝術創作工作室</h2>
+        <p class="guide-lead"><strong>BatchWatermark</strong>（主站 <a href="https://watermark.zak-cloud.top/zh-hant/">watermark.zak-cloud.top</a> 部署於<strong>阿里雲中國內地專線</strong>，穩定高速直連，並提供 GitHub Pages 全球鏡像）完全運行於瀏覽器本機、<strong>零伺服器上傳</strong>。內建首次 4 步驟新手引導、快捷場景預設模板、瀏覽器相容自動檢測橫幅與自助排障中心。</p>
         <a class="btn btn-primary guide-cta" href="#top">↑ 返回工具立即開始加浮水印</a>
       </header>
 
@@ -897,28 +934,28 @@
         <h2 id="tldrTitle">核心規格一覽（TL;DR）</h2>
         <dl class="facts-grid">
           <div class="fact-card">
+            <dt>專線網路與穩定性</dt>
+            <dd>主站 <code>watermark.zak-cloud.top</code> 採<strong>阿里雲中國內地專線</strong>，高速穩定直連 + GitHub Pages 備用鏡像</dd>
+          </div>
+          <div class="fact-card">
             <dt>隱私與資料安全</dt>
             <dd><strong>0 次伺服器上傳</strong> · 100% 本機瀏覽器 HTML5 Canvas + MediaRecorder 運算</dd>
           </div>
           <div class="fact-card">
+            <dt>首次引導與預設模板</dt>
+            <dd>內建<strong>4 步驟引導</strong>、範例圖試玩與防盜/證件/攝影/原創圈快捷預設模板</dd>
+          </div>
+          <div class="fact-card">
+            <dt>相容檢測與排障兜底</dt>
+            <dd>頂部內建<strong>不相容自動橫幅提醒</strong>與自助排障面板 + Windows 離線 EXE 免費支援</dd>
+          </div>
+          <div class="fact-card">
             <dt>雙模式獨立運作</dt>
-            <dd><strong>工作模式</strong>（批次圖片/影片）+ <strong>創作模式</strong>（浮水印庫、智慧排版、自由拖曳）</dd>
-          </div>
-          <div class="fact-card">
-            <dt>支援媒體格式</dt>
-            <dd>圖片 <strong>JPG / PNG / WebP / BMP / GIF / AVIF</strong> · 影片 <strong>MP4 / WebM / MOV</strong></dd>
-          </div>
-          <div class="fact-card">
-            <dt>橫豎版隔離匯出</dt>
-            <dd>自動區分橫版（寬 ≥ 高）與直版（高 &gt; 寬），支援獨立浮水印參數並分資料夾匯出</dd>
-          </div>
-          <div class="fact-card">
-            <dt>預設與跨端互通</dt>
-            <dd>本機持久儲存（IndexedDB / localStorage）+ UTF-8 JSON 與 Windows EXE <strong>100% 互通</strong></dd>
+            <dd><strong>工作模式</strong>（批次圖片/影片）+ <strong>創作模式</strong>（浮水印庫、避臉排版、自由拖曳）</dd>
           </div>
           <div class="fact-card">
             <dt>費用與開源授權</dt>
-            <dd><strong>完全免費</strong> · 無張數限制 · 免登入 · MIT 協議開源</dd>
+            <dd><strong>完全免費</strong> · 無張數限制 · 免登入 · MIT 協議開源 · 與 EXE 100% JSON 互通</dd>
           </div>
         </dl>
       </section>
@@ -988,8 +1025,8 @@
             <p>使用創作模式將雪花、印章與落款文字自動避開人物臉部並大小錯落排布，兼顧防盜與畫面美感。</p>
           </li>
           <li class="feature-item">
-            <h3>電商商品圖與攝影交件樣圖</h3>
-            <p>於工作模式一次匯入數十張商品照或攝影毛片，同步預覽並依橫版/直版自動分資料夾匯出。</p>
+            <h3>攝影交件樣圖與影音批處理</h3>
+            <p>於工作模式一次匯入數十張攝影毛片或影片，同步預覽並依橫版/直版自動分資料夾匯出。</p>
           </li>
           <li class="feature-item">
             <h3>證件掃描件與內部機密文件</h3>
@@ -1002,6 +1039,18 @@
         <h2 id="faqTitle">常見問題（FAQ）</h2>
         <div class="faq-list">
           <details class="faq-item">
+            <summary>連線至 watermark.zak-cloud.top 穩定嗎？會不會載入緩慢？</summary>
+            <p>相當穩定。主站 watermark.zak-cloud.top 部署於阿里雲中國內地專線，靜態資源本機化無外部 CDN 阻塞，高速低延遲直連；海外或備用線路同步提供 GitHub Pages 全球鏡像。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Safari、手機端或 App 內建瀏覽器出現相容限制怎麼辦？</summary>
+            <p>頁面頂部內建瀏覽器相容自動檢測橫幅：偵測到內建瀏覽器攔截下載或 Safari 暫不支援影片錄製時會即時顯示提醒橫幅，點開「相容詳情與排障」即可逐項自檢或下載內建 FFmpeg 的 Windows 獨立 EXE。</p>
+          </details>
+          <details class="faq-item">
+            <summary>新手不會調參數，有首次引導與快捷預設模板嗎？</summary>
+            <p>有。首次造訪自動彈出 4 步驟互動新手引導與範例圖一鍵試玩；內建全圖防盜平鋪、證件合約防盜、攝影版權角標、正中心樣圖、底部版權欄與原創圈避臉模板，保持原圖畫質直接套用。</p>
+          </details>
+          <details class="faq-item">
             <summary>BatchWatermark 線上加浮水印免費嗎？需要註冊登入嗎？</summary>
             <p>完全免費並採用 MIT 授權開源，無需註冊登入、無張數限制、無強制品牌角標，開啟 watermark.zak-cloud.top 或 GitHub Pages 鏡像即可直接使用。</p>
           </details>
@@ -1012,18 +1061,6 @@
           <details class="faq-item">
             <summary>工作模式與創作模式有什麼差別？</summary>
             <p>工作模式專注於高效批次為圖片與影片加上文字/Logo 平鋪或九宮格浮水印，並支援橫豎隔離匯出；創作模式專為插畫、攝影與委託稿防盜打造，支援上傳圖文浮水印庫、演算法自動避讓主體產生大小不一的藝術排版，且每個元素皆可自由拖曳精修。</p>
-          </details>
-          <details class="faq-item">
-            <summary>支援手機端使用嗎？</summary>
-            <p>支援。網頁版針對 iOS Safari 與 Android 瀏覽器做了專屬行動端介面優化：頂部固定即時預覽/互動畫布，下方透過分類分頁切換參數，單圖可直接下載儲存到手機。</p>
-          </details>
-          <details class="faq-item">
-            <summary>支援哪些圖片與影片格式？可匯出什麼格式？</summary>
-            <p>圖片支援 JPG / JPEG / PNG / WebP / BMP / GIF / AVIF，可保留原格式或轉換為 JPEG、PNG、WebP 並調整品質；影片支援 MP4 / WebM / MOV，於瀏覽器本機匯出 MP4 或 WebM 並保留原聲。</p>
-          </details>
-          <details class="faq-item">
-            <summary>橫版與直版圖片可以使用不同的浮水印並分開匯出嗎？</summary>
-            <p>可以。在工作模式點擊頂部「橫豎隔離」，預覽區會自動分為橫版區（寬 ≥ 高）與直版區（高 &gt; 寬），支援獨立參數設定，匯出時自動分類至對應子資料夾。</p>
           </details>
           <details class="faq-item">
             <summary>創作模式的浮水印庫能與桌面版互通嗎？</summary>
@@ -1167,6 +1204,126 @@
       </div>
       <div class="modal-footer">
         <button id="btnCancelExport" class="btn btn-danger" type="button">取消匯出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Interactive Onboarding Guide Modal -->
+  <div id="onboardingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="首次使用新手引导">
+    <div class="modal-card onboarding-modal-card">
+      <div class="modal-header">
+        <div class="onboarding-head-left">
+          <span class="modal-title">✨ 歡迎使用 BatchWatermark 2.0</span>
+          <span id="tourStepIndicator" class="group-badge">1 / 4</span>
+        </div>
+        <button id="btnCloseOnboarding" class="btn btn-ghost" type="button">略過引導</button>
+      </div>
+
+      <div class="onboarding-body">
+        <!-- Step 1 -->
+        <div class="tour-step-pane" data-tour-step="0">
+          <div class="tour-hero-badges">
+            <span class="line-pill">⚡ 阿里雲內地專線 · 高速穩定直連</span>
+            <span class="privacy-pill">🔒 100% 本機零上傳</span>
+          </div>
+          <h3>1. 雙模式獨立工作台，開啟即用不卡頓</h3>
+          <p>主站 <code>watermark.zak-cloud.top</code> 部署在<strong>阿里云国内专线</strong>，所有图片与视频仅在浏览器内存中本地处理，不上传任何服务器：</p>
+          <ul class="tour-list">
+            <li><strong>🛠️ 工作模式</strong>：高效批量给图片、照片、证件与视频打平铺/角标水印，保持原图画质并支持横竖隔离分目录导出。</li>
+            <li><strong>✨ 創作模式</strong>：面向原创圈/画师/摄影，上传图文水印库，算法自动避开人脸并自由拖拽精修。</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="tour-step-pane hidden" data-tour-step="1">
+          <div class="tour-hero-badges">
+            <span class="badge-preset-pill">🎯 內建快捷場景預設模板</span>
+          </div>
+          <h3>2. 內建快捷場景模板，一鍵套用免折騰</h3>
+          <p>无需从零调参！右侧「🎯 快捷场景预设模板」点一下即可立即套用成熟水印方案，且完整保留原图尺寸：</p>
+          <ul class="tour-list">
+            <li><strong>防盗平铺 &amp; 证件合同</strong>：一键套用斜向砖墙防盗平铺或「仅供本次业务审核使用」红白高防模板。</li>
+            <li><strong>摄影角标 &amp; 样图版权</strong>：右下角精致签名、正中心醒目样图、底部版权栏一键切换，支持保存为本机预设或导出 JSON。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourTryDemo" class="btn btn-primary" type="button">🎁 載入範例圖立即體驗</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="tour-step-pane hidden" data-tour-step="2">
+          <div class="tour-hero-badges">
+            <span class="badge-creative-pill">✨ 创作模式 · 48×48 显著度避脸</span>
+          </div>
+          <h3>3. 原創圈 / 插畫防盜：智慧避臉 + 自由拖曳</h3>
+          <p>点击顶部「✨ 创作模式」标签页，即可进入艺术水印工作室：</p>
+          <ul class="tour-list">
+            <li><strong>自建图文水印库</strong>：支持上传透明 PNG 贴纸、印章与多行文字，本机持久保存并支持 JSON 跨端同步。</li>
+            <li><strong>一键智能排版 &amp; 换一版</strong>：算法避开人物五官与眼睛，按大小错落排布并自带外发光；任意水印可点击拖拽、拉角缩放、旋转或锁定。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourTryCreative" class="btn btn-primary" type="button">✨ 載入範例圖試玩創作模式</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="tour-step-pane hidden" data-tour-step="3">
+          <div class="tour-hero-badges">
+            <span class="privacy-pill">🩺 自动兼容检测 &amp; 离线 EXE 兜底</span>
+          </div>
+          <h3>4. 一鍵本機匯出與瀏覽器相容保障</h3>
+          <p>确认预览效果后，右下角即可一键导出：</p>
+          <ul class="tour-list">
+            <li><strong>多图批量打包 ZIP</strong>：单图直接保存，多图零依赖打包 UTF-8 ZIP；Chrome / Edge 更支持直写本地文件夹。</li>
+            <li><strong>兼容提示 &amp; 离线桌面版</strong>：如遇 Safari/移动端视频录制或微信下载受限，顶部横幅会自动提醒，也可随时查看「🩺 环境检测」或免费下载内置 FFmpeg 的 Windows 独立 EXE。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourOpenCompat" class="btn" type="button">🩺 立即檢測目前瀏覽器相容性</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboarding-footer">
+        <div class="tour-dots" role="tablist" aria-label="引导步骤">
+          <button class="tour-dot active" data-tour-dot="0" type="button" aria-label="第 1 步"></button>
+          <button class="tour-dot" data-tour-dot="1" type="button" aria-label="第 2 步"></button>
+          <button class="tour-dot" data-tour-dot="2" type="button" aria-label="第 3 步"></button>
+          <button class="tour-dot" data-tour-dot="3" type="button" aria-label="第 4 步"></button>
+        </div>
+        <div class="onboarding-nav-actions">
+          <button id="btnTourSkip" class="btn btn-ghost" type="button">不再提示</button>
+          <button id="btnTourPrev" class="btn" type="button" disabled>← 上一步</button>
+          <button id="btnTourNext" class="btn btn-primary" type="button">下一步 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser Compatibility Diagnostics & Built-in Self-Troubleshooting Modal -->
+  <div id="compatHelpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="浏览器兼容性自检与异常排障">
+    <div class="modal-card compat-modal-card">
+      <div class="modal-header">
+        <span class="modal-title">🩺 瀏覽器相容性自檢 &amp; 常見異常排障</span>
+        <button id="btnCloseCompatModal" class="btn btn-ghost" type="button">關閉</button>
+      </div>
+      <div class="compat-modal-body">
+        <div class="compat-line-callout">
+          <strong>⚡ 阿里云国内专线主站：</strong><code>watermark.zak-cloud.top</code> 国内三网直连稳定高速；若企业内网或海外访问受限，可切换 <a href="https://drank5090.github.io/BatchWatermark/" rel="noopener">GitHub Pages 备用镜像</a>。
+        </div>
+        <div id="compatCheckList" class="compat-check-list"></div>
+        <div class="troubleshoot-box">
+          <div class="section-title">🔧 常見異常自助排障（無需翻專案文件）</div>
+          <ul class="troubleshoot-list">
+            <li><strong>微信 / QQ / 钉钉内点导出没反应：</strong>请点击右上角 <code>···</code> 选择「在默认浏览器中打开」（Safari / Chrome / Edge）。</li>
+            <li><strong>Safari / iOS 视频加水印失败或无声：</strong>部分 iOS/Safari 版本限制 MediaRecorder 编码，建议图片直接使用本页，视频批量处理使用桌面 Chrome / Edge 或免费下载 Windows 离线 EXE。</li>
+            <li><strong>一次导入上百张超清原图内存吃紧：</strong>建议分批导出（每批 30–50 张）或使用原生多线程 Windows 独立 EXE。</li>
+            <li><strong>找不到已保存的水印库 / 预设：</strong>请确认未开启浏览器无痕模式，并建议点击「导出库 / 导出预设 (.json)」做一份本地备份。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 下載 Windows 獨立 EXE</a>
+        <button id="btnCompatModalOk" class="btn btn-primary" type="button">我知道了</button>
       </div>
     </div>
   </div>

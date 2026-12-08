@@ -34,7 +34,7 @@
   <!-- Open Graph (WeChat / Facebook / LinkedIn / Slack / Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BatchWatermark" />
-          <meta property="og:locale" content="en_US" />
+              <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:locale:alternate" content="zh_Hant" />
@@ -101,7 +101,7 @@
         "applicationSubCategory": "Image and Video Watermarking Tool",
         "operatingSystem": "Web Browser (Chrome, Edge, Safari, Firefox, iOS, Android), Windows 10/11",
         "browserRequirements": "Requires HTML5 Canvas 2D and MediaRecorder support",
-        "softwareVersion": "2.1.0",
+        "softwareVersion": "2.1.1",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "screenshot": "https://watermark.zak-cloud.top/og-image.png",
@@ -117,12 +117,12 @@
           "url": "https://github.com/drank5090"
         },
         "featureList": [
+          "Primary domain watermark.zak-cloud.top hosted on Alibaba Cloud China Mainland dedicated line for stable low-latency access, paired with a global GitHub Pages mirror",
           "100% browser-local execution — zero files uploaded to any server",
-          "Independent Dual Modes via top tabs: Work Mode (bulk images & videos) and Creative Mode (artistic watermarks)",
-          "Creative Mode: custom PNG sticker & text library, visual saliency subject avoidance, multi-scale auto-layout & interactive drag/resize/rotate canvas",
-          "Work Mode: real-time multi-image & video preview, brick-staggered tiling, 3x3 anchor grid & landscape/portrait split export",
-          "Local persistent presets & watermark library packs with cross-platform JSON compatibility with Windows Desktop EXE",
-          "Direct single-file download, zero-dependency ZIP export, Chrome/Edge local folder writing & mobile touch UI"
+          "Built-in 4-step interactive onboarding tour, demo sample photo loader, and one-click scenario preset templates",
+          "Automatic browser compatibility detection banner & built-in self-troubleshooting diagnostics with standalone Windows EXE fallback",
+          "Independent Dual Modes via top tabs: Work Mode (bulk images & videos) and Creative Mode (artistic face-safe watermarks & free drag)",
+          "Local persistent presets & watermark library packs with 100% JSON compatibility with Windows Desktop EXE"
         ]
       },
       {
@@ -172,6 +172,30 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "Is watermark.zak-cloud.top fast and stable to access in China Mainland?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The primary domain watermark.zak-cloud.top runs on an Alibaba Cloud China Mainland dedicated line with zero external CDN dependencies for consistently fast loading, alongside a global GitHub Pages mirror."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if my browser (e.g. Safari, mobile, or in-app WebView) has limited support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BatchWatermark automatically inspects browser capabilities (Canvas 2D, MediaRecorder, ZIP export, IndexedDB) and displays a top compatibility alert banner whenever video recording or in-app downloads are restricted, plus a built-in diagnostics modal and one-click link to the offline Windows EXE."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are there built-in preset templates and a first-time onboarding guide?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. First-time visitors get a 4-step interactive onboarding tour with a one-click demo photo loader, plus ready-made preset templates (Anti-Theft Diagonal Tile, ID/Contract, Photo Copyright Corner, Center Sample, Bottom Copyright Bar, and Creative Face-Safe Mode) while preserving original resolution."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Is BatchWatermark free? Do I need an account?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -192,30 +216,6 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Work Mode is built for high-speed batch watermarking of photos and videos (tiled or anchored, with landscape/portrait isolation). Creative Mode is tailored for illustrators, photographers, and creators: upload sticker & text libraries, auto-generate varied-size art watermarks that avoid faces/subjects, and drag/resize/rotate individual layers freely."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it work on mobile phones (iOS & Android)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Both Work Mode and Creative Mode adapt cleanly to mobile screens with a pinned live preview/canvas on top, touch-friendly category tabs below, and direct single-file downloads."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which image and video formats are supported?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Images: JPG, JPEG, PNG, WebP, BMP, GIF, and AVIF (export as original, JPEG, PNG, or WebP with quality control). Videos: MP4, WebM, and MOV exported locally with original audio preserved."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I apply different watermarks to landscape and portrait photos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Toggle 'Split Orientation' in Work Mode to separate landscape (W >= H) and portrait (H > W) items, optionally configure independent watermark settings, and auto-export into separate subfolders."
             }
           },
           {
@@ -278,7 +278,9 @@
         </div>
       </div>
       <div class="mode-bar-right">
+        <span class="line-pill desktop-only-inline" title="Primary domain watermark.zak-cloud.top runs on Alibaba Cloud China Mainland dedicated line for fast, stable access, with a global GitHub Pages mirror">⚡ Aliyun CN Line</span>
         <span class="privacy-pill" title="All images and videos are processed locally in your browser memory — zero server uploads">🔒 100% Local</span>
+        <button id="btnOpenGuide" class="btn btn-ghost guide-trigger-btn" type="button" title="Open first-time quick guide, preset templates, and demo sample">❔ Quick Guide</button>
         <select id="langSelect" class="lang-select" data-i18n-skip aria-label="Language / 语言 / 言語">
           <option value="zh-CN">🌐 简体中文</option>
           <option value="en" selected>🌐 English</option>
@@ -288,6 +290,19 @@
         <a class="btn btn-ghost repo-link" href="https://github.com/drank5090/BatchWatermark" target="_blank" rel="noopener noreferrer" title="View open-source GitHub repo &amp; Windows Desktop EXE downloads">GitHub</a>
       </div>
     </nav>
+
+    <!-- Browser Compatibility Auto-Detection Banner (shown automatically when browser capabilities are limited) -->
+    <div id="compatBanner" class="compat-banner hidden" role="alert" aria-live="polite">
+      <div class="compat-banner-main">
+        <span class="compat-banner-icon" aria-hidden="true">⚠️</span>
+        <span id="compatBannerText" class="compat-banner-text">Some advanced features are limited in this browser. For full video &amp; batch support, use Chrome / Edge or the Windows standalone EXE.</span>
+      </div>
+      <div class="compat-banner-actions">
+        <button id="btnOpenCompatModal" class="btn btn-compat-detail" type="button">📋 Diagnostics &amp; Help</button>
+        <a class="btn btn-compat-exe" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 Windows EXE</a>
+        <button id="btnDismissCompatBanner" class="btn-compat-close" type="button" aria-label="Dismiss compatibility alert" title="Hide for this session">✕</button>
+      </div>
+    </div>
 
     <!-- ==================== WORK MODE (Original Classic Batch Mode) ==================== -->
     <div id="workModeView" class="mode-view">
@@ -341,10 +356,17 @@
           <div id="dropZone" class="drop-zone">
             <div class="drop-icons" aria-hidden="true">🖼️ 🎬</div>
             <h2>Select or drop images &amp; videos to batch watermark</h2>
-            <p class="drop-sub">Images: JPG / PNG / WebP / BMP / GIF · Videos: MP4 / WebM / MOV · 100% local, zero uploads</p>
+            <p class="drop-sub">Images: JPG / PNG / WebP / BMP / GIF · Videos: MP4 / WebM / MOV · Aliyun Dedicated Line · 100% Local Zero Upload</p>
             <div class="drop-actions">
               <button id="btnEmptyAddFiles" class="btn btn-primary" type="button">+ Select Images / Videos</button>
               <button id="btnEmptyAddFolder" class="btn desktop-only-inline" type="button">📂 Select Folder</button>
+              <button id="btnEmptyLoadDemo" class="btn btn-demo-sample" type="button" title="Load a built-in sample photo in one click to test preset templates &amp; live preview">🎁 Try Demo Sample</button>
+            </div>
+            <div class="empty-quick-strip" aria-label="快捷场景入口">
+              <button class="quick-pill-btn" data-scenario-template="anti_theft_tile" type="button">🛡️ Anti-Theft Tile</button>
+              <button class="quick-pill-btn" data-scenario-template="id_card" type="button">📄 ID Anti-Theft</button>
+              <button class="quick-pill-btn" data-scenario-template="photo_sign" type="button">📷 Photo Copyright</button>
+              <button class="quick-pill-btn" data-scenario-template="creative_oc" type="button">✨ Art Face-Safe Mode</button>
             </div>
           </div>
         </div>
@@ -376,7 +398,8 @@
         <footer class="status-bar">
           <span id="statusText">Ready · Add images/videos or drop a folder onto the gallery</span>
           <span class="status-right">
-            <span class="muted-text desktop-only-inline">JSON presets 100% compatible with Desktop EXE</span>
+            <button id="btnStatusCompatCheck" class="btn-inline-link" type="button" title="Check browser compatibility &amp; troubleshooting guide">🩺 Browser Check</button>
+            <span class="muted-text desktop-only-inline">Aliyun CN Dedicated Line · JSON Compatible with Desktop EXE</span>
             <a class="guide-link" href="#guide">Guide &amp; FAQ ↓</a>
           </span>
         </footer>
@@ -407,6 +430,19 @@
                 <button id="btnEditPortrait" class="btn-segmented" type="button">Edit Portrait</button>
               </div>
               <button id="btnSyncOtherOrient" class="btn btn-ghost full-width" type="button">Copy current settings to the other orientation</button>
+            </div>
+          </section>
+
+          <!-- Quick Scenario Preset Templates Card (pure original watermark presets) -->
+          <section id="quickTemplatesCard" class="section-card quick-templates-card" data-tab-group="preset">
+            <div class="section-title accent-title">🎯 Quick Scenario Preset Templates</div>
+            <div class="scenario-grid" role="group" aria-label="快捷场景预设模板">
+              <button class="scenario-chip" data-scenario-template="anti_theft_tile" type="button" title="全图斜向砖墙平铺防盗水印，保持原图尺寸">🛡️ Anti-Theft Tile</button>
+              <button class="scenario-chip" data-scenario-template="id_card" type="button" title="高密度红白斜向平铺，严防证件/合同复印他用">📄 ID / Contract</button>
+              <button class="scenario-chip" data-scenario-template="photo_sign" type="button" title="右下角精致阴影版权落款，保持原图画质">📷 Photo Copyright</button>
+              <button class="scenario-chip" data-scenario-template="center_sample" type="button" title="正中心醒目半透明样图水印，适合交付选片">🔖 Center Sample</button>
+              <button class="scenario-chip" data-scenario-template="bottom_bar" type="button" title="底部居中清晰版权栏声明">📌 Bottom Copyright</button>
+              <button class="scenario-chip scenario-chip-creative" data-scenario-template="creative_oc" type="button" title="直达创作模式，使用避脸算法给 OC / 插画打艺术水印">✨ Creative Face-Safe</button>
             </div>
           </section>
 
@@ -737,6 +773,7 @@
                 <p class="drop-sub">Upload transparent PNG stickers &amp; text · Auto multi-scale layout avoiding subjects · Drag, resize &amp; rotate freely</p>
                 <div class="drop-actions">
                   <button id="btnCreativeEmptyAdd" class="btn btn-primary" type="button">+ Select Images</button>
+                  <button id="btnCreativeLoadDemo" class="btn btn-demo-sample" type="button" title="Load a built-in sample image to try subject-avoiding auto-layout &amp; free drag">🎁 Try Demo Sample</button>
                 </div>
               </div>
             </div>
@@ -887,9 +924,9 @@
   <div class="site-guide-wrap">
     <article id="guide" class="site-guide" aria-labelledby="guideTitle">
       <header class="guide-hero">
-        <p class="guide-eyebrow">Free · MIT Open Source · Zero Install · 100% Local &amp; Private</p>
-        <h2 id="guideTitle">BatchWatermark: Online Batch Photo &amp; Video Watermarking + Creative Art Studio</h2>
-        <p class="guide-lead"><strong>BatchWatermark</strong> (primary domain <a href="https://watermark.zak-cloud.top/en/">watermark.zak-cloud.top</a>) runs 100% inside your browser with <strong>zero server uploads</strong>. Switch cleanly between <strong>Work Mode</strong> for rapid bulk photo/video watermarking and <strong>Creative Mode</strong> for varied-size artistic anti-theft layouts with subject avoidance and free drag-and-drop editing.</p>
+        <p class="guide-eyebrow">⚡ Aliyun CN Dedicated Line · Free · MIT Open Source · 100% Local &amp; Private</p>
+        <h2 id="guideTitle">BatchWatermark: Fast Online Batch Photo &amp; Video Watermarking + Creative Art Studio</h2>
+        <p class="guide-lead"><strong>BatchWatermark</strong> (primary domain <a href="https://watermark.zak-cloud.top/en/">watermark.zak-cloud.top</a> runs on an <strong>Alibaba Cloud China Mainland dedicated line</strong> for stable, low-latency delivery, paired with a global GitHub Pages mirror) executes 100% inside your browser with <strong>zero server uploads</strong>. Includes a 4-step first-time onboarding guide, quick scenario preset templates, automatic browser compatibility banner &amp; diagnostics, and independent <strong>Work Mode</strong> &amp; <strong>Creative Mode</strong>.</p>
         <a class="btn btn-primary guide-cta" href="#top">↑ Start Watermarking Now</a>
       </header>
 
@@ -897,28 +934,28 @@
         <h2 id="tldrTitle">Key Specs at a Glance (TL;DR)</h2>
         <dl class="facts-grid">
           <div class="fact-card">
+            <dt>Network &amp; Stability</dt>
+            <dd>Primary <code>watermark.zak-cloud.top</code> on <strong>Alibaba Cloud CN Dedicated Line</strong> + global GitHub Pages mirror</dd>
+          </div>
+          <div class="fact-card">
             <dt>Privacy &amp; Security</dt>
             <dd><strong>0 server uploads</strong> · 100% local HTML5 Canvas 2D + MediaRecorder processing</dd>
           </div>
           <div class="fact-card">
+            <dt>Onboarding &amp; Presets</dt>
+            <dd><strong>4-step interactive tour</strong>, demo sample loader &amp; one-click scenario watermark templates</dd>
+          </div>
+          <div class="fact-card">
+            <dt>Compatibility Guard</dt>
+            <dd><strong>Automatic browser compatibility banner</strong> &amp; built-in troubleshooting + offline Windows EXE fallback</dd>
+          </div>
+          <div class="fact-card">
             <dt>Dual Independent Modes</dt>
-            <dd><strong>Work Mode</strong> (bulk photos & videos) + <strong>Creative Mode</strong> (art library, auto-layout & free drag)</dd>
-          </div>
-          <div class="fact-card">
-            <dt>Supported Formats</dt>
-            <dd>Images <strong>JPG / PNG / WebP / BMP / GIF / AVIF</strong> · Videos <strong>MP4 / WebM / MOV</strong></dd>
-          </div>
-          <div class="fact-card">
-            <dt>Orientation Split</dt>
-            <dd>Auto-separates Landscape (W ≥ H) & Portrait (H &gt; W) with independent configs & subfolder export</dd>
-          </div>
-          <div class="fact-card">
-            <dt>Cross-Platform JSON</dt>
-            <dd>Local persistence (IndexedDB / localStorage) + JSON packs <strong>100% compatible with Windows EXE</strong></dd>
+            <dd><strong>Work Mode</strong> (bulk photos & videos) + <strong>Creative Mode</strong> (art library, face-safe auto-layout & free drag)</dd>
           </div>
           <div class="fact-card">
             <dt>Cost &amp; License</dt>
-            <dd><strong>100% Free</strong> · No file limits · No sign-up · MIT Open Source</dd>
+            <dd><strong>100% Free</strong> · No file limits · No sign-up · MIT Open Source · JSON compatible with EXE</dd>
           </div>
         </dl>
       </section>
@@ -988,8 +1025,8 @@
             <p>Use Creative Mode with snowflakes, seals, and poetic text to generate varied-size anti-theft art watermarks that frame the artwork without blocking the character&#x27;s face.</p>
           </li>
           <li class="feature-item">
-            <h3>E-Commerce &amp; Photography Delivery</h3>
-            <p>Bulk-watermark product shots and client proofs with live multi-preview, custom logos, and automatic landscape/portrait subfolder export.</p>
+            <h3>Photography Delivery &amp; Proofing</h3>
+            <p>Bulk-watermark high-resolution photo proofs and videos with live multi-preview, custom logos, and automatic landscape/portrait subfolder export.</p>
           </li>
           <li class="feature-item">
             <h3>ID Scans &amp; Confidential Documents</h3>
@@ -1002,6 +1039,18 @@
         <h2 id="faqTitle">Frequently Asked Questions (FAQ)</h2>
         <div class="faq-list">
           <details class="faq-item">
+            <summary>Is watermark.zak-cloud.top fast and stable to access in China Mainland?</summary>
+            <p>Yes. The primary domain watermark.zak-cloud.top runs on an Alibaba Cloud China Mainland dedicated line with zero external CDN dependencies for consistently fast loading, alongside a global GitHub Pages mirror.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if my browser (e.g. Safari, mobile, or in-app WebView) has limited support?</summary>
+            <p>BatchWatermark automatically inspects browser capabilities (Canvas 2D, MediaRecorder, ZIP export, IndexedDB) and displays a top compatibility alert banner whenever video recording or in-app downloads are restricted, plus a built-in diagnostics modal and one-click link to the offline Windows EXE.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are there built-in preset templates and a first-time onboarding guide?</summary>
+            <p>Yes. First-time visitors get a 4-step interactive onboarding tour with a one-click demo photo loader, plus ready-made preset templates (Anti-Theft Diagonal Tile, ID/Contract, Photo Copyright Corner, Center Sample, Bottom Copyright Bar, and Creative Face-Safe Mode) while preserving original resolution.</p>
+          </details>
+          <details class="faq-item">
             <summary>Is BatchWatermark free? Do I need an account?</summary>
             <p>Yes — 100% free and MIT open-source with no login, no file count limits, and no forced branding watermarks.</p>
           </details>
@@ -1012,18 +1061,6 @@
           <details class="faq-item">
             <summary>What is the difference between Work Mode and Creative Mode?</summary>
             <p>Work Mode is built for high-speed batch watermarking of photos and videos (tiled or anchored, with landscape/portrait isolation). Creative Mode is tailored for illustrators, photographers, and creators: upload sticker &amp; text libraries, auto-generate varied-size art watermarks that avoid faces/subjects, and drag/resize/rotate individual layers freely.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Does it work on mobile phones (iOS &amp; Android)?</summary>
-            <p>Yes. Both Work Mode and Creative Mode adapt cleanly to mobile screens with a pinned live preview/canvas on top, touch-friendly category tabs below, and direct single-file downloads.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Which image and video formats are supported?</summary>
-            <p>Images: JPG, JPEG, PNG, WebP, BMP, GIF, and AVIF (export as original, JPEG, PNG, or WebP with quality control). Videos: MP4, WebM, and MOV exported locally with original audio preserved.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Can I apply different watermarks to landscape and portrait photos?</summary>
-            <p>Yes. Toggle &#x27;Split Orientation&#x27; in Work Mode to separate landscape (W &gt;= H) and portrait (H &gt; W) items, optionally configure independent watermark settings, and auto-export into separate subfolders.</p>
           </details>
           <details class="faq-item">
             <summary>Are watermark libraries and presets compatible with the Desktop EXE?</summary>
@@ -1167,6 +1204,126 @@
       </div>
       <div class="modal-footer">
         <button id="btnCancelExport" class="btn btn-danger" type="button">Cancel Export</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Interactive Onboarding Guide Modal -->
+  <div id="onboardingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="首次使用新手引导">
+    <div class="modal-card onboarding-modal-card">
+      <div class="modal-header">
+        <div class="onboarding-head-left">
+          <span class="modal-title">✨ Welcome to BatchWatermark 2.0</span>
+          <span id="tourStepIndicator" class="group-badge">1 / 4</span>
+        </div>
+        <button id="btnCloseOnboarding" class="btn btn-ghost" type="button">Skip</button>
+      </div>
+
+      <div class="onboarding-body">
+        <!-- Step 1 -->
+        <div class="tour-step-pane" data-tour-step="0">
+          <div class="tour-hero-badges">
+            <span class="line-pill">⚡ Aliyun CN Dedicated Line · Fast Access</span>
+            <span class="privacy-pill">🔒 100% Local · Zero Uploads</span>
+          </div>
+          <h3>1. Dual Independent Workspaces, Fast &amp; Private</h3>
+          <p>主站 <code>watermark.zak-cloud.top</code> 部署在<strong>阿里云国内专线</strong>，所有图片与视频仅在浏览器内存中本地处理，不上传任何服务器：</p>
+          <ul class="tour-list">
+            <li><strong>🛠️ Work Mode</strong>：高效批量给图片、照片、证件与视频打平铺/角标水印，保持原图画质并支持横竖隔离分目录导出。</li>
+            <li><strong>✨ Creative Mode</strong>：面向原创圈/画师/摄影，上传图文水印库，算法自动避开人脸并自由拖拽精修。</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="tour-step-pane hidden" data-tour-step="1">
+          <div class="tour-hero-badges">
+            <span class="badge-preset-pill">🎯 Built-in Scenario Preset Templates</span>
+          </div>
+          <h3>2. Built-in Scenario Preset Templates (One-Click Apply)</h3>
+          <p>无需从零调参！右侧「🎯 快捷场景预设模板」点一下即可立即套用成熟水印方案，且完整保留原图尺寸：</p>
+          <ul class="tour-list">
+            <li><strong>防盗平铺 &amp; 证件合同</strong>：一键套用斜向砖墙防盗平铺或「仅供本次业务审核使用」红白高防模板。</li>
+            <li><strong>摄影角标 &amp; 样图版权</strong>：右下角精致签名、正中心醒目样图、底部版权栏一键切换，支持保存为本机预设或导出 JSON。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourTryDemo" class="btn btn-primary" type="button">🎁 Load Demo Sample Photo</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="tour-step-pane hidden" data-tour-step="2">
+          <div class="tour-hero-badges">
+            <span class="badge-creative-pill">✨ 创作模式 · 48×48 显著度避脸</span>
+          </div>
+          <h3>3. Creative Mode: Face-Safe Auto-Layout + Free Drag</h3>
+          <p>点击顶部「✨ 创作模式」标签页，即可进入艺术水印工作室：</p>
+          <ul class="tour-list">
+            <li><strong>自建图文水印库</strong>：支持上传透明 PNG 贴纸、印章与多行文字，本机持久保存并支持 JSON 跨端同步。</li>
+            <li><strong>一键智能排版 &amp; 换一版</strong>：算法避开人物五官与眼睛，按大小错落排布并自带外发光；任意水印可点击拖拽、拉角缩放、旋转或锁定。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourTryCreative" class="btn btn-primary" type="button">✨ Try Creative Mode with Sample</button>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="tour-step-pane hidden" data-tour-step="3">
+          <div class="tour-hero-badges">
+            <span class="privacy-pill">🩺 自动兼容检测 &amp; 离线 EXE 兜底</span>
+          </div>
+          <h3>4. Local Batch Export &amp; Browser Compatibility Guard</h3>
+          <p>确认预览效果后，右下角即可一键导出：</p>
+          <ul class="tour-list">
+            <li><strong>多图批量打包 ZIP</strong>：单图直接保存，多图零依赖打包 UTF-8 ZIP；Chrome / Edge 更支持直写本地文件夹。</li>
+            <li><strong>兼容提示 &amp; 离线桌面版</strong>：如遇 Safari/移动端视频录制或微信下载受限，顶部横幅会自动提醒，也可随时查看「🩺 环境检测」或免费下载内置 FFmpeg 的 Windows 独立 EXE。</li>
+          </ul>
+          <div class="tour-inline-cta">
+            <button id="btnTourOpenCompat" class="btn" type="button">🩺 Run Browser Compatibility Check</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboarding-footer">
+        <div class="tour-dots" role="tablist" aria-label="引导步骤">
+          <button class="tour-dot active" data-tour-dot="0" type="button" aria-label="第 1 步"></button>
+          <button class="tour-dot" data-tour-dot="1" type="button" aria-label="第 2 步"></button>
+          <button class="tour-dot" data-tour-dot="2" type="button" aria-label="第 3 步"></button>
+          <button class="tour-dot" data-tour-dot="3" type="button" aria-label="第 4 步"></button>
+        </div>
+        <div class="onboarding-nav-actions">
+          <button id="btnTourSkip" class="btn btn-ghost" type="button">Don&#x27;t show again</button>
+          <button id="btnTourPrev" class="btn" type="button" disabled>← Previous</button>
+          <button id="btnTourNext" class="btn btn-primary" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browser Compatibility Diagnostics & Built-in Self-Troubleshooting Modal -->
+  <div id="compatHelpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="浏览器兼容性自检与异常排障">
+    <div class="modal-card compat-modal-card">
+      <div class="modal-header">
+        <span class="modal-title">🩺 Browser Compatibility Diagnostics &amp; Troubleshooting</span>
+        <button id="btnCloseCompatModal" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <div class="compat-modal-body">
+        <div class="compat-line-callout">
+          <strong>⚡ 阿里云国内专线主站：</strong><code>watermark.zak-cloud.top</code> 国内三网直连稳定高速；若企业内网或海外访问受限，可切换 <a href="https://drank5090.github.io/BatchWatermark/" rel="noopener">GitHub Pages 备用镜像</a>。
+        </div>
+        <div id="compatCheckList" class="compat-check-list"></div>
+        <div class="troubleshoot-box">
+          <div class="section-title">🔧 Built-in Self-Troubleshooting Guide</div>
+          <ul class="troubleshoot-list">
+            <li><strong>微信 / QQ / 钉钉内点导出没反应：</strong>请点击右上角 <code>···</code> 选择「在默认浏览器中打开」（Safari / Chrome / Edge）。</li>
+            <li><strong>Safari / iOS 视频加水印失败或无声：</strong>部分 iOS/Safari 版本限制 MediaRecorder 编码，建议图片直接使用本页，视频批量处理使用桌面 Chrome / Edge 或免费下载 Windows 离线 EXE。</li>
+            <li><strong>一次导入上百张超清原图内存吃紧：</strong>建议分批导出（每批 30–50 张）或使用原生多线程 Windows 独立 EXE。</li>
+            <li><strong>找不到已保存的水印库 / 预设：</strong>请确认未开启浏览器无痕模式，并建议点击「导出库 / 导出预设 (.json)」做一份本地备份。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 Download Windows EXE</a>
+        <button id="btnCompatModalOk" class="btn btn-primary" type="button">Got It</button>
       </div>
     </div>
   </div>

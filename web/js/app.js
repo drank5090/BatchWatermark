@@ -12,7 +12,9 @@ import {
   t,
 } from "./i18n.js";
 import {
+  SUPPORTED_DOC_EXTS,
   SUPPORTED_IMAGE_EXTS,
+  SUPPORTED_PDF_EXTS,
   SUPPORTED_VIDEO_EXTS,
   cloneConfig,
   defaultWatermarkConfig,
@@ -21,13 +23,19 @@ import {
   getFileExtension,
   stripExtension,
 } from "./models.js";
+import {
+  exportWatermarkedDocument,
+  exportWatermarkedPdf,
+  probeDocumentAndRenderPage,
+  probePdfAndRenderPage,
+} from "./document-engine.js";
 import { PresetStore } from "./presets.js";
 import { exportWatermarkedVideo, probeVideoAndExtractFrame } from "./video-engine.js";
 import {
   PREVIEW_MAX_EDGE,
+  decodeImageFileToSource,
   drawWatermarkOverlay,
   exportImageBlob,
-  loadHtmlImageFromFile,
   loadImagePreview,
 } from "./watermark-engine.js";
 import { ZipBuilder } from "./zip.js";
@@ -67,6 +75,7 @@ class BatchWatermarkApp {
 
     // Lightbox state
     this._lbIndex = 0;
+    this._lbDocPage = 0;
     this._lbVideo = null;
     this._lbVideoUrl = "";
     this._lbPlaying = false;
@@ -338,6 +347,8 @@ class BatchWatermarkApp {
     $("btnLbClose").addEventListener("click", () => this._closeLightbox());
     $("btnLbPrev").addEventListener("click", () => this._stepLightbox(-1));
     $("btnLbNext").addEventListener("click", () => this._stepLightbox(1));
+    $("btnLbPagePrev")?.addEventListener("click", () => this._stepLightboxDocPage(-1));
+    $("btnLbPageNext")?.addEventListener("click", () => this._stepLightboxDocPage(1));
     $("lightboxModal").addEventListener("click", (e) => {
       if (e.target === $("lightboxModal")) this._closeLightbox();
     });
@@ -416,6 +427,12 @@ class BatchWatermarkApp {
 
   _classifyMediaFile(file) {
     const ext = getFileExtension(file.name);
+    if (SUPPORTED_PDF_EXTS.has(ext) || file.type === "application/pdf") {
+      return "pdf";
+    }
+    if (SUPPORTED_DOC_EXTS.has(ext)) {
+      return "document";
+    }
     if (SUPPORTED_IMAGE_EXTS.has(ext) || (file.type && file.type.startsWith("image/"))) {
       return "image";
     }
@@ -444,6 +461,8 @@ class BatchWatermarkApp {
         origW: 0,
         origH: 0,
         duration: 0,
+        pageCount: 1,
+        isAnimated: false,
         previewCanvas: null,
         error: "",
       };
@@ -454,7 +473,7 @@ class BatchWatermarkApp {
     }
 
     if (newItems.length === 0) {
-      this._setStatus("未检测到新的受支持图片或视频（已自动跳过不支持格式与重复项）");
+      this._setStatus("未检测到新的受支持图片、PDF、文档或视频（已自动跳过不支持格式与重复项）");
       return;
     }
 
@@ -486,11 +505,35 @@ class BatchWatermarkApp {
             item.origW = origW;
             item.origH = origH;
             item.duration = duration;
-          } else {
-            const { previewCanvas, origW, origH } = await loadImagePreview(item.file, PREVIEW_MAX_EDGE);
+          } else if (item.mediaType === "pdf") {
+            const { previewCanvas, origW, origH, pageCount } = await probePdfAndRenderPage(
+              item.file,
+              0,
+              PREVIEW_MAX_EDGE,
+            );
             item.previewCanvas = previewCanvas;
             item.origW = origW;
             item.origH = origH;
+            item.pageCount = pageCount || 1;
+          } else if (item.mediaType === "document") {
+            const { previewCanvas, origW, origH, pageCount } = await probeDocumentAndRenderPage(
+              item.file,
+              0,
+              PREVIEW_MAX_EDGE,
+            );
+            item.previewCanvas = previewCanvas;
+            item.origW = origW;
+            item.origH = origH;
+            item.pageCount = pageCount || 1;
+          } else {
+            const { previewCanvas, origW, origH, isAnimated } = await loadImagePreview(
+              item.file,
+              PREVIEW_MAX_EDGE,
+            );
+            item.previewCanvas = previewCanvas;
+            item.origW = origW;
+            item.origH = origH;
+            item.isAnimated = Boolean(isAnimated);
           }
           this._updateCardMetadata(item);
           this._renderSingleCard(item);
@@ -524,7 +567,7 @@ class BatchWatermarkApp {
 
     const badgeEl = document.createElement("span");
     badgeEl.className = "video-badge" + (item.mediaType === "video" ? "" : " hidden");
-    badgeEl.textContent = "▶ 视频";
+    badgeEl.textContent = item.mediaType === "video" ? "▶ 视频" : "";
     stage.appendChild(badgeEl);
 
     const actions = document.createElement("div");
@@ -582,12 +625,44 @@ class BatchWatermarkApp {
       return;
     }
     const orientTxt = this._orientationOf(item) === "portrait" ? "竖版" : "横版";
-    rec.metaEl.textContent = `${item.origW} × ${item.origH}`;
+    rec.metaEl.textContent =
+      item.mediaType === "pdf" || item.mediaType === "document"
+        ? `${item.pageCount || 1}页 · ${item.origW}×${item.origH}`
+        : `${item.origW} × ${item.origH}`;
+    rec.badgeEl.classList.remove("badge-pdf", "badge-doc", "badge-special");
+
     if (item.mediaType === "video") {
       rec.badgeEl.textContent = `▶ ${formatDuration(item.duration)}`;
       rec.badgeEl.classList.remove("hidden");
       rec.nameEl.title = `${item.filename}\n视频 · ${formatDuration(item.duration)} · ${orientTxt} · ${item.origW}×${item.origH}`;
+    } else if (item.mediaType === "pdf") {
+      rec.badgeEl.textContent = t(`📄 PDF · ${item.pageCount || 1}页`);
+      rec.badgeEl.classList.add("badge-pdf");
+      rec.badgeEl.classList.remove("hidden");
+      rec.nameEl.title = `${item.filename}\nPDF · ${item.pageCount || 1} · ${orientTxt} · ${item.origW}×${item.origH}`;
+    } else if (item.mediaType === "document") {
+      const extUpper = getFileExtension(item.filename).replace(/^\./, "").toUpperCase() || "DOC";
+      rec.badgeEl.textContent = t(`📝 ${extUpper} · ${item.pageCount || 1}页`);
+      rec.badgeEl.classList.add("badge-doc");
+      rec.badgeEl.classList.remove("hidden");
+      rec.nameEl.title = `${item.filename}\n${extUpper} · ${item.pageCount || 1} · ${orientTxt} · ${item.origW}×${item.origH}`;
     } else {
+      const extLower = getFileExtension(item.filename);
+      if (item.isAnimated) {
+        rec.badgeEl.textContent = t("🎞️ GIF 动图");
+        rec.badgeEl.classList.add("badge-special");
+        rec.badgeEl.classList.remove("hidden");
+      } else if (extLower === ".svg") {
+        rec.badgeEl.textContent = t("✨ SVG 矢量");
+        rec.badgeEl.classList.add("badge-special");
+        rec.badgeEl.classList.remove("hidden");
+      } else if (extLower === ".heic" || extLower === ".heif") {
+        rec.badgeEl.textContent = "📷 HEIC";
+        rec.badgeEl.classList.add("badge-special");
+        rec.badgeEl.classList.remove("hidden");
+      } else {
+        rec.badgeEl.classList.add("hidden");
+      }
       rec.nameEl.title = `${item.filename}\n图片 · ${orientTxt} · ${item.origW}×${item.origH}`;
     }
   }
@@ -770,10 +845,16 @@ class BatchWatermarkApp {
       $("countBadge").textContent = t(`共 ${total} 项 · 横${land} / 竖${port}`);
     } else {
       let vids = 0;
+      let docs = 0;
       for (const id of this.itemOrder) {
-        if (this.items.get(id)?.mediaType === "video") vids++;
+        const mt = this.items.get(id)?.mediaType;
+        if (mt === "video") vids++;
+        else if (mt === "pdf" || mt === "document") docs++;
       }
-      $("countBadge").textContent = t(vids > 0 ? `共 ${total} 项 (视频 ${vids})` : `共 ${total} 项`);
+      const extras = [];
+      if (docs > 0) extras.push(`文档 ${docs}`);
+      if (vids > 0) extras.push(`视频 ${vids}`);
+      $("countBadge").textContent = t(extras.length ? `共 ${total} 项 (${extras.join(" · ")})` : `共 ${total} 项`);
     }
 
     $("btnClearAll").disabled = total === 0;
@@ -1225,6 +1306,7 @@ class BatchWatermarkApp {
     const idx = this.itemOrder.indexOf(itemId);
     if (idx < 0) return;
     this._lbIndex = idx;
+    this._lbDocPage = 0;
     $("lightboxModal").classList.remove("hidden");
     await this._renderLightboxCurrent();
   }
@@ -1238,6 +1320,18 @@ class BatchWatermarkApp {
     const next = this._lbIndex + delta;
     if (next < 0 || next >= this.itemOrder.length) return;
     this._lbIndex = next;
+    this._lbDocPage = 0;
+    await this._renderLightboxCurrent();
+  }
+
+  async _stepLightboxDocPage(delta) {
+    const id = this.itemOrder[this._lbIndex];
+    const item = this.items.get(id);
+    if (!item) return;
+    const totalPages = Math.max(1, item.pageCount || 1);
+    const next = Math.max(0, Math.min(totalPages - 1, this._lbDocPage + delta));
+    if (next === this._lbDocPage) return;
+    this._lbDocPage = next;
     await this._renderLightboxCurrent();
   }
 
@@ -1267,7 +1361,15 @@ class BatchWatermarkApp {
     if (!item) return;
 
     const orientTxt = this._orientationOf(item) === "portrait" ? "竖版" : "横版";
-    const kindTxt = item.mediaType === "video" ? `视频 (${formatDuration(item.duration)})` : "图片";
+    const totalPages = Math.max(1, item.pageCount || 1);
+    const kindTxt =
+      item.mediaType === "video"
+        ? `视频 (${formatDuration(item.duration)})`
+        : item.mediaType === "pdf"
+          ? `PDF (${totalPages}页)`
+          : item.mediaType === "document"
+            ? `${getFileExtension(item.filename).replace(/^\./, "").toUpperCase()} (${totalPages}页)`
+            : "图片";
     $("lightboxTitle").textContent =
       `[${this._lbIndex + 1}/${this.itemOrder.length}] ${item.filename} · ${kindTxt} · ${orientTxt} · ${item.origW} × ${item.origH}`;
     $("btnLbPrev").disabled = this._lbIndex <= 0;
@@ -1278,6 +1380,7 @@ class BatchWatermarkApp {
     const ctx = canvas.getContext("2d");
 
     if (item.mediaType === "video") {
+      $("lightboxDocBar")?.classList.add("hidden");
       $("lightboxVideoBar").classList.remove("hidden");
       const url = URL.createObjectURL(item.file);
       const vid = document.createElement("video");
@@ -1317,13 +1420,41 @@ class BatchWatermarkApp {
     }
 
     $("lightboxVideoBar").classList.add("hidden");
-    const img = await loadHtmlImageFromFile(item.file);
-    const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
-    canvas.width = Math.max(1, Math.round(img.width * scale));
-    canvas.height = Math.max(1, Math.round(img.height * scale));
+
+    if (item.mediaType === "pdf" || item.mediaType === "document") {
+      const pageIdx = Math.max(0, Math.min(totalPages - 1, this._lbDocPage));
+      this._lbDocPage = pageIdx;
+      const res =
+        item.mediaType === "pdf"
+          ? await probePdfAndRenderPage(item.file, pageIdx, 1500)
+          : await probeDocumentAndRenderPage(item.file, pageIdx, 1500);
+      item.pageCount = Math.max(1, res.pageCount || 1);
+
+      const docBar = $("lightboxDocBar");
+      if (docBar) {
+        docBar.classList.toggle("hidden", item.pageCount <= 1 && item.mediaType !== "pdf");
+        $("lblLbPageInfo").textContent = t(`第 ${pageIdx + 1} / ${item.pageCount} 页`);
+        $("btnLbPagePrev").disabled = pageIdx <= 0;
+        $("btnLbPageNext").disabled = pageIdx >= item.pageCount - 1;
+      }
+
+      canvas.width = res.previewCanvas.width;
+      canvas.height = res.previewCanvas.height;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(res.previewCanvas, 0, 0);
+      drawWatermarkOverlay(ctx, canvas.width, canvas.height, cfg, res.origW, res.origH, this._renderOpts());
+      return;
+    }
+
+    $("lightboxDocBar")?.classList.add("hidden");
+    const decoded = await decodeImageFileToSource(item.file);
+    const scale = Math.min(1, 1600 / Math.max(1, decoded.width, decoded.height));
+    canvas.width = Math.max(1, Math.round(decoded.width * scale));
+    canvas.height = Math.max(1, Math.round(decoded.height * scale));
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    drawWatermarkOverlay(ctx, canvas.width, canvas.height, cfg, img.width, img.height, this._renderOpts());
+    ctx.drawImage(decoded.source, 0, 0, canvas.width, canvas.height);
+    decoded.close();
+    drawWatermarkOverlay(ctx, canvas.width, canvas.height, cfg, decoded.width, decoded.height, this._renderOpts());
   }
 
   async _toggleLightboxVideoPlay() {
@@ -1431,7 +1562,14 @@ class BatchWatermarkApp {
         const item = list[i];
         const orient = this._orientationOf(item);
         const cfg = this.getConfigForOrientation(orient);
-        const kind = item.mediaType === "video" ? "视频" : "图片";
+        const kind =
+          item.mediaType === "video"
+            ? "视频"
+            : item.mediaType === "pdf"
+              ? "PDF 文档"
+              : item.mediaType === "document"
+                ? "文档"
+                : "图片";
         const basePct = (i / total) * 100;
 
         setProgress(basePct, `(${i + 1}/${total}) 正在处理${kind}：${item.filename}`);
@@ -1450,6 +1588,31 @@ class BatchWatermarkApp {
                 setProgress(subPct, `(${i + 1}/${total}) 正在录制导出视频 (${Math.round(frac * 100)}%)：${item.filename}`);
               },
               () => this._exportCancelled,
+            );
+            blob = res.blob;
+            ext = res.ext;
+          } else if (item.mediaType === "pdf") {
+            const res = await exportWatermarkedPdf(
+              item,
+              cfg,
+              this._renderOpts(),
+              (frac) => {
+                const subPct = basePct + (frac * 100) / total;
+                setProgress(subPct, `(${i + 1}/${total}) 正在逐页合成 PDF (${Math.round(frac * 100)}%)：${item.filename}`);
+              },
+              () => this._exportCancelled,
+            );
+            blob = res.blob;
+            ext = res.ext;
+          } else if (item.mediaType === "document") {
+            const res = await exportWatermarkedDocument(
+              item,
+              cfg,
+              this._renderOpts(),
+              (frac) => {
+                const subPct = basePct + (frac * 100) / total;
+                setProgress(subPct, `(${i + 1}/${total}) 正在嵌入文档水印 (${Math.round(frac * 100)}%)：${item.filename}`);
+              },
             );
             blob = res.blob;
             ext = res.ext;

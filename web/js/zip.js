@@ -49,6 +49,8 @@ export class ZipBuilder {
       bytes = new Uint8Array(await data.arrayBuffer());
     } else if (data instanceof ArrayBuffer) {
       bytes = new Uint8Array(data);
+    } else if (typeof data === "string") {
+      bytes = this._encoder.encode(data);
     } else {
       throw new TypeError("Unsupported data type for ZipBuilder.addFile");
     }
@@ -64,7 +66,7 @@ export class ZipBuilder {
   /**
    * Build and return the final ZIP Blob.
    */
-  buildBlob() {
+  buildBlob(mimeType = "application/zip") {
     const localParts = [];
     const centralParts = [];
     let offset = 0;
@@ -131,7 +133,80 @@ export class ZipBuilder {
     ev.setUint16(20, 0, true);
 
     return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
-      type: "application/zip",
+      type: mimeType,
     });
   }
+}
+
+/**
+ * Minimal browser ZIP reader supporting STORE (0) and DEFLATE (8) entries,
+ * used to inspect and rewrite OOXML packages (.docx / .pptx / .xlsx).
+ *
+ * @param {ArrayBuffer|Uint8Array} buffer
+ * @returns {Promise<Map<string, Uint8Array>>}
+ */
+export async function readZipEntries(buffer) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+
+  // Locate End of Central Directory signature 0x06054b50 from tail
+  const minOffset = Math.max(0, bytes.byteLength - 65557);
+  let eocdOffset = -1;
+  for (let pos = bytes.byteLength - 22; pos >= minOffset; pos--) {
+    if (view.getUint32(pos, true) === 0x06054b50) {
+      eocdOffset = pos;
+      break;
+    }
+  }
+  if (eocdOffset < 0) {
+    throw new Error("Invalid ZIP archive: End of Central Directory not found.");
+  }
+
+  const totalEntries = view.getUint16(eocdOffset + 10, true);
+  const cdOffset = view.getUint32(eocdOffset + 16, true);
+  const decoder = new TextDecoder("utf-8");
+  const entries = new Map();
+
+  let ptr = cdOffset;
+  for (let i = 0; i < totalEntries; i++) {
+    if (ptr + 46 > bytes.byteLength || view.getUint32(ptr, true) !== 0x02014b50) {
+      throw new Error("Corrupt ZIP Central Directory header.");
+    }
+    const method = view.getUint16(ptr + 10, true);
+    const compressedSize = view.getUint32(ptr + 20, true);
+    const nameLen = view.getUint16(ptr + 28, true);
+    const extraLen = view.getUint16(ptr + 30, true);
+    const commentLen = view.getUint16(ptr + 32, true);
+    const localHeaderOffset = view.getUint32(ptr + 42, true);
+
+    const name = decoder.decode(bytes.subarray(ptr + 46, ptr + 46 + nameLen));
+    ptr += 46 + nameLen + extraLen + commentLen;
+
+    if (name.endsWith("/")) continue;
+
+    if (localHeaderOffset + 30 > bytes.byteLength || view.getUint32(localHeaderOffset, true) !== 0x04034b50) {
+      throw new Error(`Corrupt local header for ZIP entry: ${name}`);
+    }
+    const localNameLen = view.getUint16(localHeaderOffset + 26, true);
+    const localExtraLen = view.getUint16(localHeaderOffset + 28, true);
+    const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
+    const compressedSlice = bytes.subarray(dataStart, dataStart + compressedSize);
+
+    if (method === 0) {
+      entries.set(name, new Uint8Array(compressedSlice));
+    } else if (method === 8) {
+      if (typeof DecompressionStream !== "function") {
+        throw new Error("Browser lacks DecompressionStream('deflate-raw') needed for Office documents.");
+      }
+      const stream = new Blob([compressedSlice]).stream().pipeThrough(
+        new DecompressionStream("deflate-raw"),
+      );
+      const decompressed = await new Response(stream).arrayBuffer();
+      entries.set(name, new Uint8Array(decompressed));
+    } else {
+      throw new Error(`Unsupported ZIP compression method (${method}) for entry: ${name}`);
+    }
+  }
+
+  return entries;
 }

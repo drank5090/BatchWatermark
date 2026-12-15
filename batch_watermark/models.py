@@ -11,6 +11,8 @@ from typing import Any
 class MediaType(str, Enum):
     IMAGE = "image"
     VIDEO = "video"
+    PDF = "pdf"
+    DOCUMENT = "document"
 
 
 class OrientationGroup(str, Enum):
@@ -55,11 +57,19 @@ class ConflictPolicy(str, Enum):
 SUPPORTED_INPUT_EXTENSIONS: tuple[str, ...] = (
     ".jpg",
     ".jpeg",
+    ".jpe",
+    ".jfif",
     ".png",
+    ".gif",
     ".webp",
+    ".svg",
+    ".heic",
+    ".heif",
+    ".avif",
     ".bmp",
     ".tif",
     ".tiff",
+    ".ico",
 )
 
 SUPPORTED_VIDEO_EXTENSIONS: tuple[str, ...] = (
@@ -73,7 +83,26 @@ SUPPORTED_VIDEO_EXTENSIONS: tuple[str, ...] = (
     ".flv",
 )
 
-SUPPORTED_MEDIA_EXTENSIONS: tuple[str, ...] = SUPPORTED_INPUT_EXTENSIONS + SUPPORTED_VIDEO_EXTENSIONS
+SUPPORTED_PDF_EXTENSIONS: tuple[str, ...] = (".pdf",)
+
+SUPPORTED_DOCUMENT_EXTENSIONS: tuple[str, ...] = (
+    ".docx",
+    ".pptx",
+    ".xlsx",
+    ".txt",
+    ".md",
+    ".markdown",
+    ".csv",
+    ".html",
+    ".htm",
+)
+
+SUPPORTED_MEDIA_EXTENSIONS: tuple[str, ...] = (
+    SUPPORTED_INPUT_EXTENSIONS
+    + SUPPORTED_VIDEO_EXTENSIONS
+    + SUPPORTED_PDF_EXTENSIONS
+    + SUPPORTED_DOCUMENT_EXTENSIONS
+)
 
 
 @dataclass
@@ -183,6 +212,8 @@ class ImageItem:
     orig_format: str = ""
     file_size_bytes: int = 0
     duration_sec: float = 0.0
+    page_count: int = 1
+    is_animated: bool = False
     # Cached oriented thumbnail / representative frame (PIL.Image RGBA) for fast live preview
     preview_base: Any = field(default=None, repr=False, compare=False)
     load_error: str = ""
@@ -190,12 +221,29 @@ class ImageItem:
     def __post_init__(self) -> None:
         if not self.filename:
             self.filename = self.path.name
-        if self.path.suffix.lower() in SUPPORTED_VIDEO_EXTENSIONS:
+        ext = self.path.suffix.lower()
+        if ext in SUPPORTED_VIDEO_EXTENSIONS:
             self.media_type = MediaType.VIDEO
+        elif ext in SUPPORTED_PDF_EXTENSIONS:
+            self.media_type = MediaType.PDF
+        elif ext in SUPPORTED_DOCUMENT_EXTENSIONS:
+            self.media_type = MediaType.DOCUMENT
 
     @property
     def is_video(self) -> bool:
         return self.media_type == MediaType.VIDEO
+
+    @property
+    def is_pdf(self) -> bool:
+        return self.media_type == MediaType.PDF
+
+    @property
+    def is_document(self) -> bool:
+        return self.media_type == MediaType.DOCUMENT
+
+    @property
+    def is_multipage(self) -> bool:
+        return self.page_count > 1
 
     @property
     def orientation(self) -> OrientationGroup:

@@ -26,10 +26,10 @@ const ATTR_SRC_MAP = new WeakMap();
 const I18N_ATTRS = ["title", "placeholder", "aria-label"];
 
 export const PAGE_TITLES = {
-  "zh-CN": "BatchWatermark 在线批量加水印工具 · 阿里云国内专线 · 免费图片与视频添加文字/Logo水印（零上传）",
-  en: "BatchWatermark — Free Online Batch Image & Video Watermark Tool & Creative Studio (100% Local)",
-  ja: "BatchWatermark — 無料オンライン画像・動画一括透かし＆アート透かし作成ツール（完全ローカル）",
-  "zh-Hant": "BatchWatermark 線上批次加浮水印工具 · 免費圖片與影片加文字/Logo浮水印（零上傳）",
+  "zh-CN": "BatchWatermark v3.0 在线批量加水印工具 · 阿里云国内专线 · 图片/PDF/Word/PPT/Excel/SVG/GIF/HEIC/视频（零上传）",
+  en: "BatchWatermark v3.0 — Free Online Batch Watermark Tool for Images, PDF, Office Docs, SVG, GIF, HEIC & Video",
+  ja: "BatchWatermark v3.0 — 無料オンライン画像・PDF・Office文書・SVG・GIF・HEIC・動画 一括透かし＆アート作成ツール",
+  "zh-Hant": "BatchWatermark v3.0 線上批次加浮水印工具 · 圖片/PDF/Word/PPT/Excel/SVG/GIF/HEIC/影片（零上傳）",
 };
 
 export function normalizeLocale(code) {

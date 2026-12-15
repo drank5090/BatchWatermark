@@ -7,11 +7,21 @@ export const PRESET_SCHEMA_ID = "batch_watermark_presets";
 export const PRESET_SCHEMA_VERSION = 1;
 
 export const SUPPORTED_IMAGE_EXTS = new Set([
-  ".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".avif",
+  ".jpg", ".jpeg", ".jpe", ".jfif",
+  ".png", ".webp", ".bmp", ".gif", ".avif",
+  ".svg", ".heic", ".heif", ".tif", ".tiff", ".ico",
 ]);
 
 export const SUPPORTED_VIDEO_EXTS = new Set([
   ".mp4", ".webm", ".mov", ".m4v", ".mkv", ".ogv", ".avi",
+]);
+
+export const SUPPORTED_PDF_EXTS = new Set([".pdf"]);
+
+export const SUPPORTED_DOC_EXTS = new Set([
+  ".docx", ".pptx", ".xlsx",
+  ".txt", ".md", ".markdown", ".csv",
+  ".html", ".htm",
 ]);
 
 export const FONT_FAMILY_MAP = {

@@ -3,10 +3,24 @@
 
 from pathlib import Path
 import imageio_ffmpeg
+from PyInstaller.utils.hooks import collect_all
 
 ROOT = Path(SPECPATH)
 ICON_PATH = ROOT / "assets" / "app_icon.ico"
 FFMPEG_SRC = Path(imageio_ffmpeg.get_ffmpeg_exe())
+
+EXTRA_DATAS = [(str(ICON_PATH), "assets")]
+EXTRA_BINARIES = []
+EXTRA_HIDDEN = ["pypdf", "PySide6.QtSvg"]
+
+for _pkg in ("pypdfium2", "pypdfium2_raw", "pillow_heif"):
+    try:
+        _d, _b, _h = collect_all(_pkg)
+        EXTRA_DATAS += _d
+        EXTRA_BINARIES += _b
+        EXTRA_HIDDEN += _h
+    except Exception:
+        pass
 
 # Exclude heavy unrelated libraries and unused PySide6 modules to keep the .exe lean
 EXCLUDES = [
@@ -79,7 +93,6 @@ EXCLUDES = [
     "PySide6.QtSpatialAudio",
     "PySide6.QtSql",
     "PySide6.QtStateMachine",
-    "PySide6.QtSvg",
     "PySide6.QtSvgWidgets",
     "PySide6.QtTest",
     "PySide6.QtTextToSpeech",
@@ -93,7 +106,6 @@ EXCLUDES = [
 ]
 
 # Bundle standalone ffmpeg.exe under bin/ffmpeg.exe for zero-dependency video watermarking
-EXTRA_BINARIES = []
 if FFMPEG_SRC.is_file():
     EXTRA_BINARIES.append((str(FFMPEG_SRC), "bin"))
 
@@ -101,8 +113,8 @@ a = Analysis(
     [str(ROOT / "main.py")],
     pathex=[str(ROOT)],
     binaries=EXTRA_BINARIES,
-    datas=[(str(ICON_PATH), "assets")],
-    hiddenimports=[],
+    datas=EXTRA_DATAS,
+    hiddenimports=EXTRA_HIDDEN,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -127,9 +139,7 @@ _DROP_BINARY_FRAGMENTS = (
     "qt6qml",
     "qt6network",
     "qt6virtualkeyboard",
-    "qt6svg",
     "qsvgicon",
-    "qsvg",
     "qpdf",
     "qgif",
 )

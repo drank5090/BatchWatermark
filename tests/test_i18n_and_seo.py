@@ -59,7 +59,7 @@ def test_strict_no_sensitive_terms_or_legacy_region_codes() -> None:
         for fp in base.rglob("*"):
             if not fp.is_file() or fp.suffix.lower() in {".png", ".ico", ".jpg", ".webp", ".pyc"}:
                 continue
-            if "__pycache__" in fp.parts or fp.name == "test_i18n_and_seo.py":
+            if "__pycache__" in fp.parts or "vendor" in fp.parts or fp.name == "test_i18n_and_seo.py":
                 continue
             txt = fp.read_text(encoding="utf-8", errors="ignore")
             for pat in bad_patterns:
@@ -196,21 +196,33 @@ def test_web_multilingual_seo_pages_hreflang_sitemap_and_safeline_assets() -> No
         "/js/i18n.js",
         "/js/i18n-data.js",
         "/js/compat-and-guide.js",
+        "/js/document-engine.js",
+        "/js/vendor-loader.js",
+        "/vendor/pdf-lib.min.js",
+        "/vendor/pdf.min.mjs",
+        "/vendor/pdf.worker.min.mjs",
+        "/vendor/gifenc.esm.js",
+        "/vendor/heic2any.min.js",
     ):
         assert rp in file_paths
 
-    # Verify GEO enhancements: Aliyun domestic line, compatibility banner, onboarding & preset templates (no e-commerce resize)
+    # Verify v3.0 multi-format GEO/SEO + zero e-commerce copy
     zh_html = (WEB_DIR / "index.html").read_text(encoding="utf-8")
     assert "阿里云国内专线" in zh_html
+    assert "3.0.0" in zh_html
+    assert "PDF" in zh_html and "SVG" in zh_html and "HEIC" in zh_html
     assert 'id="compatBanner"' in zh_html
     assert 'id="onboardingModal"' in zh_html
     assert 'id="compatHelpModal"' in zh_html
     assert 'id="quickTemplatesCard"' in zh_html
+    assert 'id="lightboxDocBar"' in zh_html
     assert 'id="selEcommerceSpec"' not in zh_html
     assert "电商" not in zh_html
 
     en_html = (WEB_DIR / "en" / "index.html").read_text(encoding="utf-8")
     assert "Alibaba Cloud" in en_html
+    assert "3.0.0" in en_html
+    assert "PDF" in en_html and "DOCX" in en_html
     assert 'id="compatBanner"' in en_html
     assert 'id="onboardingModal"' in en_html
     assert "E-Commerce" not in en_html
@@ -218,6 +230,7 @@ def test_web_multilingual_seo_pages_hreflang_sitemap_and_safeline_assets() -> No
     llms_txt = (WEB_DIR / "llms.txt").read_text(encoding="utf-8")
     assert "阿里云国内专线" in llms_txt
     assert "Alibaba Cloud" in llms_txt
+    assert "DOCX" in llms_txt and "HEIC" in llms_txt and "SVG" in llms_txt
     assert "Browser Compatibility" in llms_txt
     assert "E-Commerce" not in llms_txt
 

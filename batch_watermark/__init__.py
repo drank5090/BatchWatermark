@@ -1,3 +1,3 @@
-"""BatchWatermark - Real-time multi-image batch watermarking desktop tool."""
+"""BatchWatermark - Real-time multi-format batch watermarking studio (Images, PDF, Office Docs & Videos)."""
 
-__version__ = "2.1.1"
+__version__ = "3.0.0"

@@ -153,6 +153,18 @@ export function detectBrowserCompatibility(mockEnv = null) {
         : "当前处于无痕或受限模式，水印库仅在本次会话有效，建议导出 JSON 备份",
     },
     {
+      id: "docs",
+      name: "多格式扩展引擎 (PDF / Word / PPT / Excel / SVG / GIF 动图 / HEIC)",
+      status:
+        hasCanvas2d && typeof DecompressionStream === "function"
+          ? "ok"
+          : "warn",
+      detail:
+        hasCanvas2d && typeof DecompressionStream === "function"
+          ? "已就绪 · 全本机零上传支持 PDF 原生文本保留、Office OOXML 嵌入与 SVG/HEIC/GIF"
+          : "当前浏览器缺少 DecompressionStream（Office .docx/.pptx/.xlsx 需要现代内核），PDF 与图片仍可正常运行",
+    },
+    {
       id: "video",
       name: "视频水印本地合成 (MediaRecorder + captureStream)",
       status: supportsVideoExport && qpMode !== "warn" && qpMode !== "error" && qpMode !== "wechat" ? "ok" : "warn",
@@ -182,8 +194,8 @@ export function detectBrowserCompatibility(mockEnv = null) {
 }
 
 /**
- * Generate a crisp built-in e-commerce / studio sample image File completely locally
- * so first-time users can immediately test presets, e-commerce adaptation, and Creative Mode.
+ * Generate a crisp built-in sample image File completely locally
+ * so first-time users can immediately test presets and Creative Mode.
  */
 export async function createDemoSampleFile(kind = "work") {
   const canvas = document.createElement("canvas");

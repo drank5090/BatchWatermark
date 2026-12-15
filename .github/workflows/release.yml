@@ -84,7 +84,13 @@ jobs:
           $notes = @"
           ## BatchWatermark $tag
 
-          Windows 64 位单文件独立版（已内置 Python 运行时、PySide6、Pillow 与 FFmpeg，无需安装任何依赖，下载后双击即可使用）。
+          全格式图片 / PDF / 办公文档 / 视频 本地零上传批量加水印工具（Work Mode + Creative Mode · 四语言版）。
+          Windows 64 位单文件独立版（已内置 Python 运行时、PySide6 + QtSvg、Pillow + pillow-heif、pypdf + pypdfium2 与 FFmpeg，无需安装任何依赖，下载后双击即可使用）。
+
+          ### v3.0 核心亮点
+          - **全主流图片格式**：JPG/PNG/BMP/TIFF/WebP（含动图）、GIF（动图多帧保真）、SVG（保持矢量保留或栅格导出）、HEIC/HEIF、AVIF、ICO
+          - **PDF 文档**：多页翻页预览 + 保留可选中文字与链接的多页矢量水印合并（自动适配旋转页面）
+          - **Office 与文本文档**：原生 OOXML 注入保护可编辑性（``.docx`` / ``.pptx`` / ``.xlsx``），``.txt`` / ``.md`` / ``.csv`` 自动分页转水印 PDF，``.html`` 防遮挡打印级固定水印
 
           ### 附件说明
           - ``BatchWatermark-$safeTag-win64.exe``：Windows 64 位独立可执行程序

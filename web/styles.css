@@ -1085,6 +1085,24 @@ a.btn {
   pointer-events: none;
 }
 
+.video-badge.badge-pdf {
+  background: rgba(127, 29, 29, 0.88);
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+.video-badge.badge-doc {
+  background: rgba(30, 58, 138, 0.88);
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.video-badge.badge-special {
+  background: rgba(17, 94, 89, 0.88);
+  color: #99f6e4;
+  border-color: rgba(45, 212, 191, 0.6);
+}
+
 .card-actions {
   position: absolute;
   top: 6px;
@@ -1624,6 +1642,17 @@ input[type="range"] {
 .time-readout {
   min-width: 84px;
   text-align: center;
+}
+
+.lightbox-doc-bar {
+  justify-content: center;
+  gap: 14px;
+}
+
+.doc-page-readout {
+  min-width: 120px;
+  text-align: center;
+  font-weight: 600;
 }
 
 .export-progress-card {

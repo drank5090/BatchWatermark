@@ -36,8 +36,10 @@ from ..models import (
     ExportConfig,
     ImageItem,
     OrientationGroup,
+    SUPPORTED_DOCUMENT_EXTENSIONS,
     SUPPORTED_INPUT_EXTENSIONS,
     SUPPORTED_MEDIA_EXTENSIONS,
+    SUPPORTED_PDF_EXTENSIONS,
     SUPPORTED_VIDEO_EXTENSIONS,
     WatermarkConfig,
 )
@@ -72,10 +74,13 @@ class ExportProgressDialog(QDialog):
         layout.setSpacing(10)
 
         vid_count = sum(1 for it in items if it.is_video)
-        img_count = len(items) - vid_count
+        doc_count = sum(1 for it in items if it.is_pdf or it.is_document)
+        img_count = len(items) - vid_count - doc_count
         summary_parts = []
         if img_count:
             summary_parts.append(f"{img_count} 张图片")
+        if doc_count:
+            summary_parts.append(f"{doc_count} 份文档")
         if vid_count:
             summary_parts.append(f"{vid_count} 个视频")
         iso_note = "（按横版 / 竖版子文件夹隔离导出）" if export_config.isolate_orientation else ""
@@ -150,7 +155,7 @@ class MainWindow(QMainWindow):
         settings_path: Path | None = None,
     ) -> None:
         super().__init__()
-        self.setWindowTitle("BatchWatermark v2.0 · 工作模式 & 创作模式批量水印工具")
+        self.setWindowTitle("BatchWatermark v3.0 · 全格式图片/PDF/文档/视频批量水印与创作工具")
         self.resize(1440, 900)
         self.setMinimumSize(1080, 700)
 
@@ -273,7 +278,8 @@ class MainWindow(QMainWindow):
         tb.setContentsMargins(14, 7, 14, 7)
         tb.setSpacing(8)
 
-        self._btn_add_files = QPushButton("＋ 添加图片/视频")
+        self._btn_add_files = QPushButton("＋ 添加文件")
+        self._btn_add_files.setToolTip("支持图片 (JPG/PNG/GIF/WebP/SVG/HEIC/AVIF)、PDF/Office文档与视频")
         self._btn_add_files.setCursor(Qt.CursorShape.PointingHandCursor)
         tb.addWidget(self._btn_add_files)
 
@@ -434,12 +440,13 @@ class MainWindow(QMainWindow):
     def _open_add_files_dialog(self) -> None:
         all_ext = " ".join(f"*{ext}" for ext in SUPPORTED_MEDIA_EXTENSIONS)
         img_ext = " ".join(f"*{ext}" for ext in SUPPORTED_INPUT_EXTENSIONS)
+        doc_ext = " ".join(f"*{ext}" for ext in (SUPPORTED_PDF_EXTENSIONS + SUPPORTED_DOCUMENT_EXTENSIONS))
         vid_ext = " ".join(f"*{ext}" for ext in SUPPORTED_VIDEO_EXTENSIONS)
         files, _ = QFileDialog.getOpenFileNames(
             self,
-            "选择要打水印的图片或视频（可多选）",
+            "选择要打水印的图片、PDF、文档或视频（可多选）",
             self._last_import_dir,
-            f"图片与视频 ({all_ext});;图片文件 ({img_ext});;视频文件 ({vid_ext});;所有文件 (*.*)",
+            f"所有受支持文件 ({all_ext});;图片文件 ({img_ext});;PDF 与办公文档 ({doc_ext});;视频文件 ({vid_ext});;所有文件 (*.*)",
         )
         if files:
             paths = [Path(f) for f in files]
@@ -504,6 +511,7 @@ class MainWindow(QMainWindow):
         orig_fmt: str,
         file_size: int,
         duration_sec: float,
+        page_count: int = 1,
     ) -> None:
         self._pending_loads = max(0, self._pending_loads - 1)
         item = self._items.get(item_id)
@@ -516,6 +524,7 @@ class MainWindow(QMainWindow):
         item.orig_format = orig_fmt
         item.file_size_bytes = file_size
         item.duration_sec = duration_sec
+        item.page_count = max(1, int(page_count or 1))
         self.gallery.update_item_metadata(item)
         self._refresh_counts()
 
@@ -569,7 +578,12 @@ class MainWindow(QMainWindow):
             raw_badge = f"共 {count} 项 · 横{land} / 竖{port}"
         else:
             vids = sum(1 for i in self._item_order if i in self._items and self._items[i].is_video)
-            if vids > 0:
+            docs = sum(1 for i in self._item_order if i in self._items and (self._items[i].is_pdf or self._items[i].is_document))
+            if docs > 0 and vids > 0:
+                raw_badge = f"共 {count} 项 (文档 {docs} · 视频 {vids})"
+            elif docs > 0:
+                raw_badge = f"共 {count} 项 (文档 {docs})"
+            elif vids > 0:
                 raw_badge = f"共 {count} 项 (视频 {vids})"
             else:
                 raw_badge = f"共 {count} 项"

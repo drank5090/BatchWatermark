@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import base64
 from functools import lru_cache
+import io
 import math
+import os
 from pathlib import Path
+import re
+import threading
 from typing import Iterable
+import xml.etree.ElementTree as ET
 
-from PIL import Image, ImageColor, ImageDraw, ImageOps
+from PIL import Image, ImageColor, ImageDraw, ImageOps, ImageSequence
 
 from .fonts import load_truetype_font, resolve_font_path
 from .models import (
@@ -17,14 +23,151 @@ from .models import (
     LayoutMode,
     OrientationGroup,
     OutputFormat,
+    SUPPORTED_DOCUMENT_EXTENSIONS,
     SUPPORTED_INPUT_EXTENSIONS,
     SUPPORTED_MEDIA_EXTENSIONS,
+    SUPPORTED_PDF_EXTENSIONS,
     WatermarkConfig,
     WatermarkType,
 )
 
 
 PREVIEW_MAX_EDGE = 640
+
+_HEIF_LOCK = threading.Lock()
+_HEIF_READY = False
+_QT_APP_LOCK = threading.Lock()
+_QT_OFFSCREEN_APP = None
+
+
+def _ensure_heif_registered() -> bool:
+    """Register pillow-heif opener/saver lazily and idempotently."""
+    global _HEIF_READY
+    if _HEIF_READY:
+        return True
+    with _HEIF_LOCK:
+        if _HEIF_READY:
+            return True
+        try:
+            import pillow_heif
+
+            pillow_heif.register_heif_opener()
+            _HEIF_READY = True
+        except Exception:  # noqa: BLE001
+            _HEIF_READY = False
+    return _HEIF_READY
+
+
+_ensure_heif_registered()
+
+
+def _ensure_qt_gui_app() -> None:
+    """Ensure a QGuiApplication exists when rendering SVG in headless/worker contexts."""
+    global _QT_OFFSCREEN_APP
+    from PySide6.QtGui import QGuiApplication
+
+    if QGuiApplication.instance() is not None:
+        return
+    with _QT_APP_LOCK:
+        if QGuiApplication.instance() is None:
+            os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+            _QT_OFFSCREEN_APP = QGuiApplication([])
+
+
+def _parse_svg_number(raw: str | None) -> float | None:
+    if not raw:
+        return None
+    s = raw.strip().lower()
+    if s.endswith("%"):
+        return None
+    m = re.match(r"^\s*([+-]?\d+(?:\.\d+)?)\s*(px|pt|pc|mm|cm|in)?", s)
+    if not m:
+        return None
+    val = float(m.group(1))
+    unit = m.group(2) or "px"
+    scale = {
+        "px": 1.0,
+        "pt": 96.0 / 72.0,
+        "pc": 16.0,
+        "in": 96.0,
+        "cm": 96.0 / 2.54,
+        "mm": 96.0 / 25.4,
+    }.get(unit, 1.0)
+    return val * scale
+
+
+def _parse_svg_dimensions(svg_bytes: bytes) -> tuple[int, int, tuple[float, float, float, float]]:
+    """Return (raster_w, raster_h, (vb_x, vb_y, vb_w, vb_h)) for an SVG document."""
+    vb_x = 0.0
+    vb_y = 0.0
+    vb_w = 1000.0
+    vb_h = 1000.0
+    attr_w: float | None = None
+    attr_h: float | None = None
+
+    try:
+        root = ET.fromstring(svg_bytes)
+        attr_w = _parse_svg_number(root.get("width"))
+        attr_h = _parse_svg_number(root.get("height"))
+        vb_raw = root.get("viewBox") or root.get("viewbox")
+        if vb_raw:
+            parts = [p for p in re.split(r"[\s,]+", vb_raw.strip()) if p]
+            if len(parts) == 4:
+                vx, vy, vw, vh = (float(x) for x in parts)
+                if vw > 0 and vh > 0:
+                    vb_x, vb_y, vb_w, vb_h = vx, vy, vw, vh
+        elif attr_w and attr_h and attr_w > 0 and attr_h > 0:
+            vb_w, vb_h = attr_w, attr_h
+    except Exception:  # noqa: BLE001
+        pass
+
+    nat_w = attr_w if (attr_w and attr_w > 0) else vb_w
+    nat_h = attr_h if (attr_h and attr_h > 0) else vb_h
+    if nat_w <= 0 or nat_h <= 0:
+        nat_w, nat_h = 1000.0, 1000.0
+
+    # Ensure crisp raster dimensions clamped to [64, 4096]
+    max_nat = max(nat_w, nat_h)
+    scale = 1.0
+    if max_nat < 512:
+        scale = 1024.0 / max_nat
+    elif max_nat > 4096:
+        scale = 4096.0 / max_nat
+
+    rw = max(64, min(4096, int(round(nat_w * scale))))
+    rh = max(64, min(4096, int(round(nat_h * scale))))
+    return rw, rh, (vb_x, vb_y, vb_w, vb_h)
+
+
+def _render_svg_to_pil(path: Path, max_edge: int | None = None) -> Image.Image:
+    """Rasterize an SVG file into an RGBA Pillow image using QtSvg."""
+    from PySide6.QtCore import QByteArray
+    from PySide6.QtGui import QImage, QPainter
+    from PySide6.QtSvg import QSvgRenderer
+
+    svg_bytes = path.read_bytes()
+    rw, rh, _ = _parse_svg_dimensions(svg_bytes)
+    if max_edge and max(rw, rh) > max_edge:
+        scale = max_edge / max(rw, rh)
+        rw = max(1, int(round(rw * scale)))
+        rh = max(1, int(round(rh * scale)))
+
+    _ensure_qt_gui_app()
+    renderer = QSvgRenderer(QByteArray(svg_bytes))
+    if not renderer.isValid():
+        raise ValueError(f"无法解析 SVG 文件：{path.name}")
+
+    qimg = QImage(rw, rh, QImage.Format.Format_RGBA8888)
+    qimg.fill(0)
+    painter = QPainter(qimg)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform, True)
+    renderer.render(painter)
+    painter.end()
+
+    bpl = qimg.bytesPerLine()
+    raw_bytes = bytes(qimg.constBits())[: bpl * rh]
+    return Image.frombytes("RGBA", (rw, rh), raw_bytes, "raw", "RGBA", bpl, 1).copy()
 
 
 def _scan_files_by_extensions(
@@ -71,14 +214,27 @@ def scan_media_files(
     paths: Iterable[Path],
     recursive: bool = True,
     include_videos: bool = True,
+    include_documents: bool = True,
 ) -> list[Path]:
-    """Collect supported image (and optionally video) files from file/directory paths."""
-    allowed = set(SUPPORTED_MEDIA_EXTENSIONS if include_videos else SUPPORTED_INPUT_EXTENSIONS)
+    """Collect supported image (and optionally video / PDF / document) files from paths."""
+    allowed = set(SUPPORTED_INPUT_EXTENSIONS)
+    if include_videos:
+        allowed.update(SUPPORTED_MEDIA_EXTENSIONS)
+        if not include_documents:
+            allowed -= set(SUPPORTED_PDF_EXTENSIONS) | set(SUPPORTED_DOCUMENT_EXTENSIONS)
+    elif include_documents:
+        allowed.update(SUPPORTED_PDF_EXTENSIONS)
+        allowed.update(SUPPORTED_DOCUMENT_EXTENSIONS)
     return _scan_files_by_extensions(paths, allowed, recursive=recursive)
 
 
 def load_image_oriented(path: Path) -> tuple[Image.Image, str, bytes | None]:
     """Open an image, apply EXIF orientation, and return (image, orig_format, normalized_exif)."""
+    if path.suffix.lower() == ".svg":
+        rgba = _render_svg_to_pil(path)
+        return rgba, "SVG", None
+
+    _ensure_heif_registered()
     with Image.open(path) as img:
         orig_format = (img.format or "").upper()
         had_exif = bool(img.info.get("exif"))
@@ -433,7 +589,7 @@ def apply_watermark(
 
 
 def _resolve_target_format_and_ext(src_path: Path, orig_format: str, out_format: OutputFormat) -> tuple[str, str]:
-    """Return (PIL_format, file_extension_with_dot)."""
+    """Return (PIL_format_or_special, file_extension_with_dot)."""
     if out_format == OutputFormat.PNG:
         return "PNG", ".png"
     if out_format == OutputFormat.JPEG:
@@ -445,18 +601,160 @@ def _resolve_target_format_and_ext(src_path: Path, orig_format: str, out_format:
     fmt_map = {
         ".jpg": ("JPEG", ".jpg"),
         ".jpeg": ("JPEG", ".jpeg"),
+        ".jpe": ("JPEG", ".jpe"),
+        ".jfif": ("JPEG", ".jfif"),
         ".png": ("PNG", ".png"),
+        ".gif": ("GIF", ".gif"),
         ".webp": ("WEBP", ".webp"),
+        ".svg": ("SVG", ".svg"),
+        ".heic": ("HEIF", ".heic"),
+        ".heif": ("HEIF", ".heif"),
+        ".avif": ("AVIF", ".avif"),
         ".bmp": ("BMP", ".bmp"),
         ".tif": ("TIFF", ".tif"),
         ".tiff": ("TIFF", ".tiff"),
+        ".ico": ("ICO", ".ico"),
     }
     if ext in fmt_map:
         return fmt_map[ext]
-    if orig_format in {"JPEG", "PNG", "WEBP", "BMP", "TIFF"}:
+    if orig_format in {"JPEG", "PNG", "WEBP", "BMP", "TIFF", "GIF", "AVIF", "HEIF", "ICO"}:
         default_ext = ".jpg" if orig_format == "JPEG" else f".{orig_format.lower()}"
         return orig_format, default_ext
     return "PNG", ".png"
+
+
+def _export_svg_with_overlay(
+    src_path: Path,
+    overlay_rgba: Image.Image,
+    out_path: Path,
+) -> Path:
+    """Inject a full-canvas rasterized watermark overlay inside the SVG root preserving vector geometry."""
+    svg_text = src_path.read_text(encoding="utf-8", errors="replace")
+    _, _, (vb_x, vb_y, vb_w, vb_h) = _parse_svg_dimensions(svg_text.encode("utf-8"))
+
+    buf = io.BytesIO()
+    overlay_rgba.save(buf, format="PNG", optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    img_tag = (
+        f'\n  <image id="bwm-watermark-overlay" href="data:image/png;base64,{b64}" '
+        f'x="{vb_x:g}" y="{vb_y:g}" width="{vb_w:g}" height="{vb_h:g}" '
+        f'preserveAspectRatio="none" style="pointer-events:none;" />\n'
+    )
+    if re.search(r"</svg\s*>", svg_text, re.IGNORECASE):
+        patched = re.sub(r"(</svg\s*>)", img_tag + r"\1", svg_text, count=1, flags=re.IGNORECASE)
+    else:
+        patched = svg_text + img_tag
+    out_path.write_text(patched, encoding="utf-8")
+    return out_path
+
+
+def _save_composited_image(
+    composited_rgba: Image.Image,
+    out_path: Path,
+    pil_fmt: str,
+    export_config: ExportConfig,
+    *,
+    exif_bytes: bytes | None = None,
+    orig_mode: str = "RGBA",
+) -> Path:
+    """Save an already-watermarked RGBA Pillow image respecting target format quirks."""
+    _ensure_heif_registered()
+    save_kwargs: dict[str, object] = {}
+
+    if pil_fmt in {"JPEG", "BMP"}:
+        bg = Image.new("RGB", composited_rgba.size, (255, 255, 255))
+        bg.paste(composited_rgba, mask=composited_rgba.getchannel("A"))
+        to_save = bg
+    elif pil_fmt == "TIFF":
+        to_save = composited_rgba if orig_mode in {"RGBA", "LA", "PA"} else composited_rgba.convert("RGB")
+    elif pil_fmt == "GIF":
+        to_save = composited_rgba
+    elif pil_fmt == "ICO":
+        # ICO caps dimensions cleanly at <= 256px
+        w, h = composited_rgba.size
+        if max(w, h) > 256:
+            scale = 256.0 / max(w, h)
+            to_save = composited_rgba.resize(
+                (max(1, int(round(w * scale))), max(1, int(round(h * scale)))),
+                Image.Resampling.LANCZOS,
+            )
+        else:
+            to_save = composited_rgba
+        save_kwargs["sizes"] = [to_save.size]
+    else:
+        to_save = composited_rgba
+
+    if pil_fmt == "JPEG":
+        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
+        save_kwargs["subsampling"] = 0
+        save_kwargs["optimize"] = True
+        if export_config.keep_exif and exif_bytes:
+            save_kwargs["exif"] = exif_bytes
+    elif pil_fmt in {"WEBP", "AVIF", "HEIF"}:
+        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
+        if pil_fmt == "WEBP":
+            save_kwargs["method"] = 4
+        if export_config.keep_exif and exif_bytes and pil_fmt in {"WEBP", "HEIF"}:
+            save_kwargs["exif"] = exif_bytes
+    elif pil_fmt == "PNG":
+        save_kwargs["optimize"] = True
+
+    try:
+        to_save.save(out_path, format=pil_fmt, **save_kwargs)
+    except Exception:
+        if pil_fmt == "HEIF":
+            # Fallback to lossless PNG inside .png if encoder fails on unusual color profile
+            fallback_path = out_path.with_suffix(".png")
+            composited_rgba.save(fallback_path, format="PNG", optimize=True)
+            return fallback_path
+        raise
+    return out_path
+
+
+def _export_animated_frames(
+    src_path: Path,
+    overlay_fn,
+    out_path: Path,
+    pil_fmt: str,
+    export_config: ExportConfig,
+) -> Path | None:
+    """If src_path is multi-frame animated GIF/WebP, watermark every frame cleanly."""
+    if pil_fmt not in {"GIF", "WEBP"} or src_path.suffix.lower() not in {".gif", ".webp"}:
+        return None
+    _ensure_heif_registered()
+    with Image.open(src_path) as im:
+        n_frames = getattr(im, "n_frames", 1)
+        if n_frames <= 1:
+            return None
+        orig_w, orig_h = im.size
+        overlay = overlay_fn((orig_w, orig_h))
+        loop = im.info.get("loop", 0)
+        frames: list[Image.Image] = []
+        durations: list[int] = []
+        for frame in ImageSequence.Iterator(im):
+            durations.append(int(frame.info.get("duration", im.info.get("duration", 100)) or 100))
+            fr_rgba = frame.convert("RGBA")
+            if fr_rgba.size != overlay.size:
+                fr_rgba = fr_rgba.resize(overlay.size, Image.Resampling.LANCZOS)
+            composited = Image.alpha_composite(fr_rgba, overlay)
+            frames.append(composited)
+
+    if not frames:
+        return None
+
+    save_kwargs: dict[str, object] = {
+        "save_all": True,
+        "append_images": frames[1:],
+        "duration": durations,
+        "loop": loop,
+    }
+    if pil_fmt == "GIF":
+        save_kwargs["disposal"] = 2
+    elif pil_fmt == "WEBP":
+        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
+
+    frames[0].save(out_path, format=pil_fmt, **save_kwargs)
+    return out_path
 
 
 def resolve_output_path(
@@ -501,34 +799,32 @@ def export_single_image(
     orig_w, orig_h = img.size
     orientation = OrientationGroup.PORTRAIT if orig_h > orig_w else OrientationGroup.LANDSCAPE
 
-    watermarked_rgba = apply_watermark(img, wm_config, reference_size=(orig_w, orig_h))
-
     pil_fmt, ext = _resolve_target_format_and_ext(src_path, orig_format, export_config.output_format)
     out_path = resolve_output_path(src_path, export_config, ext, orientation=orientation)
 
-    save_kwargs: dict[str, object] = {}
-    if pil_fmt in {"JPEG", "BMP"}:
-        bg = Image.new("RGB", watermarked_rgba.size, (255, 255, 255))
-        bg.paste(watermarked_rgba, mask=watermarked_rgba.getchannel("A"))
-        to_save = bg
-    elif pil_fmt == "TIFF":
-        to_save = watermarked_rgba if img.mode in {"RGBA", "LA", "PA"} else watermarked_rgba.convert("RGB")
-    else:
-        to_save = watermarked_rgba
+    # 1. Vector-preserving SVG export
+    if pil_fmt == "SVG" and src_path.suffix.lower() == ".svg":
+        overlay = build_watermark_overlay((orig_w, orig_h), wm_config, reference_size=(orig_w, orig_h))
+        return _export_svg_with_overlay(src_path, overlay, out_path)
 
-    if pil_fmt == "JPEG":
-        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
-        save_kwargs["subsampling"] = 0
-        save_kwargs["optimize"] = True
-        if export_config.keep_exif and exif_bytes:
-            save_kwargs["exif"] = exif_bytes
-    elif pil_fmt == "WEBP":
-        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
-        save_kwargs["method"] = 4
-        if export_config.keep_exif and exif_bytes:
-            save_kwargs["exif"] = exif_bytes
-    elif pil_fmt == "PNG":
-        save_kwargs["optimize"] = True
+    # 2. Animated GIF / WebP multi-frame preservation
+    animated_out = _export_animated_frames(
+        src_path,
+        lambda sz: build_watermark_overlay(sz, wm_config, reference_size=sz),
+        out_path,
+        pil_fmt,
+        export_config,
+    )
+    if animated_out is not None:
+        return animated_out
 
-    to_save.save(out_path, format=pil_fmt, **save_kwargs)
-    return out_path
+    # 3. Standard static raster export (JPEG/PNG/WebP/HEIC/AVIF/BMP/TIFF/ICO/static GIF)
+    watermarked_rgba = apply_watermark(img, wm_config, reference_size=(orig_w, orig_h))
+    return _save_composited_image(
+        watermarked_rgba,
+        out_path,
+        pil_fmt,
+        export_config,
+        exif_bytes=exif_bytes,
+        orig_mode=img.mode,
+    )

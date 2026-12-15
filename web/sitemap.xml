@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://watermark.zak-cloud.top/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -14,13 +14,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watermark.zak-cloud.top/" />
     <image:image>
       <image:loc>https://watermark.zak-cloud.top/og-image.png</image:loc>
-      <image:title>BatchWatermark 在线批量加水印工具</image:title>
-      <image:caption>BatchWatermark 在线批量加水印工具与创作模式艺术水印界面</image:caption>
+      <image:title>BatchWatermark v3.0 在线全格式批量加水印工具</image:title>
+      <image:caption>BatchWatermark v3.0 全格式图片/PDF/文档/视频批量加水印与创作模式界面</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/en/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -30,13 +30,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watermark.zak-cloud.top/" />
     <image:image>
       <image:loc>https://watermark.zak-cloud.top/og-image.png</image:loc>
-      <image:title>BatchWatermark Online Batch Watermark &amp; Creative Studio</image:title>
-      <image:caption>BatchWatermark online batch photo/video watermark tool and Creative Mode canvas</image:caption>
+      <image:title>BatchWatermark v3.0 Online Multi-Format Watermark Studio</image:title>
+      <image:caption>BatchWatermark v3.0 multi-format batch watermark tool for images, PDF, Office documents and video</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/ja/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -46,13 +46,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watermark.zak-cloud.top/" />
     <image:image>
       <image:loc>https://watermark.zak-cloud.top/og-image.png</image:loc>
-      <image:title>BatchWatermark オンライン一括透かし＆クリエイティブスタジオ</image:title>
-      <image:caption>BatchWatermark オンライン画像・動画一括透かしおよびクリエイティブモード画面</image:caption>
+      <image:title>BatchWatermark v3.0 オンライン一括透かし＆クリエイティブスタジオ</image:title>
+      <image:caption>BatchWatermark v3.0 全形式対応オンライン一括透かしおよびクリエイティブモード画面</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/zh-hant/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://watermark.zak-cloud.top/" />
@@ -62,13 +62,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://watermark.zak-cloud.top/" />
     <image:image>
       <image:loc>https://watermark.zak-cloud.top/og-image.png</image:loc>
-      <image:title>BatchWatermark 線上批次加浮水印工具</image:title>
-      <image:caption>BatchWatermark 線上批次加浮水印工具與創作模式藝術浮水印介面</image:caption>
+      <image:title>BatchWatermark v3.0 線上全格式批次加浮水印工具</image:title>
+      <image:caption>BatchWatermark v3.0 線上全格式批次加浮水印與創作模式介面</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://watermark.zak-cloud.top/llms.txt</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

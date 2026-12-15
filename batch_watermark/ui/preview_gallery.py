@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..document_engine import render_document_page, render_pdf_page
 from ..engine import apply_watermark, load_image_oriented
 from ..models import ImageItem, OrientationGroup, WatermarkConfig
 from ..video_engine import extract_video_frame
@@ -123,13 +124,10 @@ class PreviewCard(QFrame):
         self._canvas.double_clicked.connect(lambda: self.inspect_requested.emit(self.item_id))
         root.addWidget(self._canvas, 1)
 
-        # Video badge pill (top-left)
+        # Format / video badge pill (top-left)
         self._video_badge = QLabel("", self._canvas)
         self._video_badge.setObjectName("VideoBadge")
-        self._video_badge.setVisible(item.is_video)
-        if item.is_video:
-            self._video_badge.setText("▶ 视频")
-            self._video_badge.adjustSize()
+        self._apply_format_badge(item)
 
         # Floating top-right overlay buttons
         self._btn_zoom = QPushButton("🔍", self._canvas)
@@ -188,21 +186,48 @@ class PreviewCard(QFrame):
         self.style().unpolish(self)
         self.style().polish(self)
 
-    def update_metadata(self, item: ImageItem) -> None:
-        self._item = item
-        self._name_label.setText(item.filename)
-        orient_label = "竖版" if item.orientation == OrientationGroup.PORTRAIT else "横版"
-        kind_label = f"视频 · {item.duration_text}" if item.is_video else "图片"
-        self._name_label.setToolTip(
-            f"{item.path}\n{kind_label} · {orient_label} · {item.resolution_text}  {item.file_size_text}"
-        )
-        self._meta_label.setText(item.resolution_text)
+    def _apply_format_badge(self, item: ImageItem) -> None:
+        ext = item.path.suffix.lower()
         if item.is_video:
-            self._video_badge.setText(f"▶ {item.duration_text}")
+            txt = f"▶ {item.duration_text}" if item.duration_sec > 0 else "▶ 视频"
+            self._video_badge.setText(txt)
+            self._video_badge.setVisible(True)
+            self._video_badge.adjustSize()
+        elif item.is_pdf:
+            txt = f"📄 PDF · {item.page_count}页" if item.page_count > 1 else "📄 PDF"
+            self._video_badge.setText(txt)
+            self._video_badge.setVisible(True)
+            self._video_badge.adjustSize()
+        elif item.is_document:
+            label = ext.lstrip(".").upper() or "DOC"
+            txt = f"📝 {label} · {item.page_count}页" if item.page_count > 1 else f"📝 {label}"
+            self._video_badge.setText(txt)
+            self._video_badge.setVisible(True)
+            self._video_badge.adjustSize()
+        elif ext in {".svg", ".heic", ".heif", ".gif", ".avif"}:
+            self._video_badge.setText(ext.lstrip(".").upper())
             self._video_badge.setVisible(True)
             self._video_badge.adjustSize()
         else:
             self._video_badge.setVisible(False)
+
+    def update_metadata(self, item: ImageItem) -> None:
+        self._item = item
+        self._name_label.setText(item.filename)
+        orient_label = "竖版" if item.orientation == OrientationGroup.PORTRAIT else "横版"
+        if item.is_video:
+            kind_label = f"视频 · {item.duration_text}"
+        elif item.is_pdf:
+            kind_label = f"PDF ({item.page_count} 页)"
+        elif item.is_document:
+            kind_label = f"{item.path.suffix.lstrip('.').upper()} ({item.page_count} 页)"
+        else:
+            kind_label = "图片"
+        self._name_label.setToolTip(
+            f"{item.path}\n{kind_label} · {orient_label} · {item.resolution_text}  {item.file_size_text}"
+        )
+        self._meta_label.setText(item.resolution_text)
+        self._apply_format_badge(item)
         if item.load_error:
             self._canvas.set_status_text(f"读取失败\n{item.load_error[:36]}")
         self._position_overlay_buttons()
@@ -309,12 +334,12 @@ class PreviewGalleryWidget(QFrame):
         icon_lbl.setStyleSheet("font-size: 42px; background: transparent;")
         dz_layout.addWidget(icon_lbl)
 
-        title_lbl = QLabel("拖拽多张图片、视频或整个文件夹到此处")
+        title_lbl = QLabel("拖拽图片、PDF、文档、视频或整个文件夹到此处")
         title_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         title_lbl.setStyleSheet("font-size: 18px; font-weight: 700; color: #F3F4F6; background: transparent;")
         dz_layout.addWidget(title_lbl)
 
-        sub_lbl = QLabel("图片支持 JPG / PNG / WebP / BMP / TIFF  ·  视频支持 MP4 / MOV / MKV / AVI / WebM")
+        sub_lbl = QLabel("图片 JPG / PNG / GIF / WebP / SVG / HEIC / AVIF  ·  PDF / DOCX / PPTX / XLSX / TXT / HTML  ·  视频 MP4 / MOV")
         sub_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         sub_lbl.setStyleSheet("font-size: 13px; color: #9CA3AF; background: transparent;")
         dz_layout.addWidget(sub_lbl)
@@ -323,7 +348,7 @@ class PreviewGalleryWidget(QFrame):
         btn_row.setAlignment(Qt.AlignmentFlag.AlignCenter)
         btn_row.setSpacing(12)
 
-        btn_files = QPushButton("＋ 选择图片 / 视频")
+        btn_files = QPushButton("＋ 选择图片 / 文档 / 视频")
         btn_files.setObjectName("PrimaryButton")
         btn_files.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_files.clicked.connect(self.add_files_clicked.emit)
@@ -642,6 +667,7 @@ class LightboxPreviewDialog(QDialog):
         self._index = max(0, min(start_index, len(items) - 1))
         self._get_config_for_item = get_config_for_item
         self._video_timestamp: float | None = None
+        self._doc_page_index: int = 0
 
         self.setWindowTitle("高清实时预览")
         self.resize(1000, 720)
@@ -702,18 +728,52 @@ class LightboxPreviewDialog(QDialog):
         self._video_bar.setVisible(False)
         layout.addWidget(self._video_bar)
 
+        # PDF / Document Page Flipper bar (shown only for multi-page PDFs & docs)
+        self._doc_bar = QFrame()
+        self._doc_bar.setObjectName("SectionCard")
+        db = QHBoxLayout(self._doc_bar)
+        db.setContentsMargins(12, 8, 12, 8)
+        db.setSpacing(10)
+
+        self._btn_page_prev = QPushButton("◀ 上一页")
+        self._btn_page_prev.clicked.connect(lambda: self._step_doc_page(-1))
+        db.addWidget(self._btn_page_prev)
+
+        db.addStretch(1)
+        self._doc_page_label = QLabel("第 1 / 1 页")
+        self._doc_page_label.setStyleSheet("font-weight: 600;")
+        db.addWidget(self._doc_page_label)
+        db.addStretch(1)
+
+        self._btn_page_next = QPushButton("下一页 ▶")
+        self._btn_page_next.clicked.connect(lambda: self._step_doc_page(1))
+        db.addWidget(self._btn_page_next)
+
+        self._doc_bar.setVisible(False)
+        layout.addWidget(self._doc_bar)
+
         self._render_current()
+
+    def _step_doc_page(self, delta: int) -> None:
+        item = self._items[self._index]
+        total = max(1, item.page_count)
+        nxt = max(0, min(total - 1, self._doc_page_index + delta))
+        if nxt != self._doc_page_index:
+            self._doc_page_index = nxt
+            self._render_current()
 
     def _go_prev(self) -> None:
         if self._index > 0:
             self._index -= 1
             self._video_timestamp = None
+            self._doc_page_index = 0
             self._render_current()
 
     def _go_next(self) -> None:
         if self._index < len(self._items) - 1:
             self._index += 1
             self._video_timestamp = None
+            self._doc_page_index = 0
             self._render_current()
 
     def _jump_percent(self, pct: int) -> None:
@@ -741,13 +801,26 @@ class LightboxPreviewDialog(QDialog):
     def _render_current(self) -> None:
         item = self._items[self._index]
         orient_txt = "竖版" if item.orientation == OrientationGroup.PORTRAIT else "横版"
-        kind_txt = f"视频 ({item.duration_text})" if item.is_video else "图片"
+        if item.is_video:
+            kind_txt = f"视频 ({item.duration_text})"
+        elif item.is_pdf:
+            kind_txt = f"PDF ({item.page_count} 页)"
+        elif item.is_document:
+            kind_txt = f"{item.path.suffix.lstrip('.').upper()} ({item.page_count} 页)"
+        else:
+            kind_txt = "图片"
         self._info_label.setText(
             f"[{self._index + 1}/{len(self._items)}]  {item.filename}  ·  {kind_txt} · {orient_txt} · {item.resolution_text}"
         )
         self._btn_prev.setEnabled(self._index > 0)
         self._btn_next.setEnabled(self._index < len(self._items) - 1)
         self._video_bar.setVisible(item.is_video)
+        show_doc_bar = (item.is_pdf or item.is_document) and item.page_count > 1
+        self._doc_bar.setVisible(show_doc_bar)
+        if show_doc_bar:
+            self._doc_page_label.setText(f"第 {self._doc_page_index + 1} / {item.page_count} 页")
+            self._btn_page_prev.setEnabled(self._doc_page_index > 0)
+            self._btn_page_next.setEnabled(self._doc_page_index < item.page_count - 1)
 
         cfg = self._get_config_for_item(item)
         try:
@@ -761,6 +834,12 @@ class LightboxPreviewDialog(QDialog):
                 self._time_slider.blockSignals(False)
                 self._time_label.setText(f"{self._fmt_sec(ts)} / {self._fmt_sec(total_dur)}")
                 watermarked = apply_watermark(frame, cfg, reference_size=(orig_w, orig_h))
+            elif item.is_pdf:
+                pg_img, orig_w, orig_h, _ = render_pdf_page(item.path, page_index=self._doc_page_index, max_edge=1600)
+                watermarked = apply_watermark(pg_img, cfg, reference_size=(orig_w, orig_h))
+            elif item.is_document:
+                pg_img, orig_w, orig_h, _ = render_document_page(item.path, page_index=self._doc_page_index, max_edge=1600)
+                watermarked = apply_watermark(pg_img, cfg, reference_size=(orig_w, orig_h))
             else:
                 img, _, _ = load_image_oriented(item.path)
                 orig_size = img.size

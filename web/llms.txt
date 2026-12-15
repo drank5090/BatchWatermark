@@ -1,10 +1,10 @@
-# BatchWatermark (v2.0 Dual-Mode & Multi-Language)
+# BatchWatermark (v3.0 Multi-Format Dual-Mode & Multi-Language)
 
-> Free, open-source (MIT), 100% client-side batch image & video watermarking tool and artistic watermark creative studio. Zero server uploads. Available in Simplified Chinese (zh-CN), English (en), Japanese (ja), and Traditional Chinese (zh-Hant) across both Web and Windows Desktop EXE.
+> Free, open-source (MIT), 100% client-side universal batch watermarking tool & artistic watermark creative studio supporting all mainstream images (`JPG`, `PNG`, animated `GIF`, `WebP`, vector `SVG`, `HEIC`, `AVIF`), text-preserving multi-page `PDF`, native editable `Word`/`PPT`/`Excel` (`DOCX`/`PPTX`/`XLSX`), `TXT`/`Markdown`/`HTML`, and `MP4`/`WebM`/`MOV` videos. Zero server uploads. Available in Simplified Chinese (`zh-CN`), English (`en`), Japanese (`ja`), and Traditional Chinese (`zh-Hant`) across both Web and Windows Desktop EXE.
 
 ## Official Multilingual Entry Points & Network Infrastructure
 
-- **Primary Domain (Alibaba Cloud China Mainland Dedicated Line / 阿里云国内专线)**: https://watermark.zak-cloud.top/ — Hosted on Alibaba Cloud China Mainland dedicated line with zero third-party CDN blocking, delivering consistently fast and stable loading across China Telecom, China Unicom, and China Mobile.
+- **Primary Domain (Alibaba Cloud China Mainland Dedicated Line / 阿里云国内专线)**: https://watermark.zak-cloud.top/ — Hosted on Alibaba Cloud China Mainland dedicated line with self-hosted vendor libraries and zero third-party CDN blocking, delivering consistently fast and stable loading across China Telecom, China Unicom, and China Mobile.
 - English: https://watermark.zak-cloud.top/en/
 - Japanese (日本語): https://watermark.zak-cloud.top/ja/
 - Traditional Chinese (繁體中文 / zh-Hant): https://watermark.zak-cloud.top/zh-hant/
@@ -14,26 +14,29 @@
 ## Onboarding, Preset Templates & Compatibility Guard
 
 - **First-Time Interactive Onboarding Guide (`首次引导`)**: Automatically guides new users through a 4-step interactive walkthrough on first visit (replayable anytime via top `❔ 新手引导`) and provides a built-in one-click demo sample photo loader (`🎁 载入示例图试玩`).
-- **One-Click Scenario Preset Templates (`快捷场景预设模板`)**: Ready-made presets that keep original resolution untouched: Anti-Theft Diagonal Tile (`🛡️ 全图防盗平铺`), ID/Contract Anti-Theft (`📄 证件/合同防盗`), Photo Copyright Corner (`📷 摄影版权角标`), Center Sample (`🔖 正中心样图`), Bottom Copyright Bar (`📌 底部版权栏`), and Creative Mode Face-Safe Art (`✨ 原创圈避脸`).
-- **Automatic Browser Compatibility Detection & Banner (`浏览器兼容检测横幅`)**: Automatically checks Canvas 2D, Blob download, IndexedDB, MediaRecorder/captureStream, File System Access, and in-app WebView restrictions (WeChat/QQ/Safari/legacy browsers). When any capability is restricted, a top alert banner appears immediately with an inline diagnostics & self-troubleshooting modal (`🩺 环境检测`) and one-click link to the offline Windows standalone EXE.
+- **One-Click Scenario Preset Templates (`快捷场景预设模板`)**: Ready-made presets that keep original quality untouched: Anti-Theft Diagonal Tile (`🛡️ 全图防盗平铺`), ID/Contract Anti-Theft (`📄 证件/合同防盗`), Photo Copyright Corner (`📷 摄影版权角标`), Center Sample (`🔖 正中心样图`), Bottom Copyright Bar (`📌 底部版权栏`), and Creative Mode Face-Safe Art (`✨ 原创圈避脸`).
+- **Automatic Browser Compatibility Detection & Banner (`浏览器兼容检测横幅`)**: Automatically checks Canvas 2D, Blob download, IndexedDB, DecompressionStream, MediaRecorder/captureStream, File System Access, and in-app WebView restrictions. Displays a top alert banner when restricted, with an inline diagnostics modal (`🩺 环境检测`) and offline Windows standalone EXE fallback.
 
 ## Dual-Mode Architecture (Independent Top Tabs)
 
 1. **Work Mode (工作模式 / ワークモード)**:
-   - Bulk image & video watermarking with real-time synchronized multi-preview.
-   - Multi-line text watermarks (custom `.ttf`/`.otf`/`.woff2` fonts, stroke, drop shadow) and transparent PNG/WebP logo watermarks.
-   - Brick-staggered diagonal anti-theft tiling (`-180°` to `180°`) and 3×3 anchor grid positioning.
-   - Landscape / Portrait Orientation Isolation (`横竖隔离`): independent configs and automatic subfolder export.
+   - Unified batch watermarking for images, PDFs, Office/Text/HTML documents, and videos with real-time synchronized multi-preview and high-res Lightbox page flipping.
+   - Text-preserving multi-page PDF overlay (`pdf-lib` + `pdf.js` on Web; `pypdf` + `pypdfium2` on Desktop), native editable OOXML watermark injection for `.docx`/`.pptx`/`.xlsx`, paginated A4 PDF export from `.txt`/`.md`/`.csv`, and print-ready `.html` fixed overlays.
+   - Vector `.svg` layer preservation, multi-frame animated `.gif` preservation, and local Apple `.heic`/`.heif` decoding.
+   - Multi-line text watermarks (custom `.ttf`/`.otf`/`.woff2` fonts, stroke, drop shadow), transparent logo watermarks, brick-staggered diagonal tiling (`-180°` to `180°`), 3×3 anchor grid, and Landscape / Portrait Orientation Isolation (`横竖隔离`).
    - Local persistent presets + UTF-8 JSON import/export 100% compatible with the Windows Desktop EXE.
 
 2. **Creative Mode (创作模式 / クリエイティブモード)**:
-   - Custom Watermark Library supporting multiple transparent PNG/WebP image stickers and multi-line text templates (persisted locally via IndexedDB on Web / JSON on Desktop, with cross-platform JSON pack import/export).
+   - Custom Watermark Library supporting JPG, PNG, SVG, HEIC, GIF stickers and multi-line text templates (persisted locally via IndexedDB on Web / JSON on Desktop, with cross-platform JSON pack import/export).
    - Built-in artistic starter pack (frosted snowflakes, sparkles, ribbon wave, seal emblem, glowing serif title & poetic quotes).
-   - Subject-aware multi-scale aesthetic auto-layout algorithm: computes a 48×48 visual saliency + portrait-center protection map so large/bright watermarks frame open edges while avoiding faces and key subjects, combining Hero focal pieces, varied-size Accents, and subtle Micro anti-theft texture stamps.
-   - Interactive direct-manipulation canvas (mouse & touch): every auto-generated or manually dragged watermark can be freely dragged, resized, rotated, locked against shuffle, layered, undone/redone, and proportionally synced across all loaded images.
+   - Subject-aware multi-scale aesthetic auto-layout algorithm: computes a 48×48 visual saliency + portrait-center protection map so large/bright watermarks frame open edges while avoiding faces and key subjects.
+   - Interactive direct-manipulation canvas (mouse & touch): drag, resize, rotate, lock against shuffle, layer reorder, undo/redo, and proportionally sync across all loaded images.
 
-## Privacy, Formats & Export
+## Privacy, Supported Formats & Export
 
-- **Zero Server Uploads**: All image decoding, Canvas 2D compositing, saliency analysis, MediaRecorder video encoding, and UTF-8 ZIP packaging run strictly inside local browser memory.
-- **Supported Formats**: Images (`JPG`, `JPEG`, `PNG`, `WebP`, `BMP`, `GIF`, `AVIF`); Videos (`MP4`, `WebM`, `MOV`, preserving original audio).
-- **Desktop Companion**: Standalone Windows 64-bit single-file EXE (Python + PySide6 + Pillow + bundled FFmpeg) with identical Work Mode, Creative Mode, and 4-language UI (`zh-CN`, `en`, `ja`, `zh-Hant`).
+- **Zero Server Uploads**: All image decoding, PDF merging, OOXML XML packing, Canvas 2D compositing, saliency analysis, MediaRecorder video encoding, and UTF-8 ZIP packaging run strictly inside local browser memory.
+- **Supported Formats**:
+  - Images: `JPG`, `JPEG`, `PNG`, `WebP` (static & animated), `GIF` (static & animated), `SVG` (vector-preserving or raster), `HEIC`, `HEIF`, `AVIF`, `BMP`, `TIFF`, `ICO`
+  - Documents: `PDF` (multi-page text-preserving), `DOCX`, `PPTX`, `XLSX` (native OOXML), `TXT`, `MD`, `CSV` (paginated A4 PDF), `HTML`/`HTM`
+  - Videos: `MP4`, `WebM`, `MOV` (`MKV`/`AVI` on Desktop EXE)
+- **Desktop Companion**: Standalone Windows 64-bit single-file EXE (Python + PySide6 + QtSvg + Pillow + pillow-heif + pypdf + pypdfium2 + bundled FFmpeg) with identical Work Mode, Creative Mode, and 4-language UI (`zh-CN`, `en`, `ja`, `zh-Hant`).

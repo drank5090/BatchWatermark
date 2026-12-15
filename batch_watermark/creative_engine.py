@@ -27,7 +27,16 @@ from .creative_models import (
     CreativePlacement,
     new_id,
 )
-from .engine import _alpha_composite_clipped, _resolve_target_format_and_ext, _scale_alpha, load_image_oriented, resolve_output_path
+from .engine import (
+    _alpha_composite_clipped,
+    _export_animated_frames,
+    _export_svg_with_overlay,
+    _resolve_target_format_and_ext,
+    _save_composited_image,
+    _scale_alpha,
+    load_image_oriented,
+    resolve_output_path,
+)
 from .fonts import load_truetype_font, resolve_font_path
 from .models import ExportConfig, OrientationGroup
 
@@ -678,33 +687,29 @@ def export_creative_image(
     orig_w, orig_h = img.size
     orientation = OrientationGroup.PORTRAIT if orig_h > orig_w else OrientationGroup.LANDSCAPE
 
-    composited = apply_creative_watermarks(img, placements, assets_by_id)
     pil_fmt, ext = _resolve_target_format_and_ext(src_path, orig_format, export_config.output_format)
     out_path = resolve_output_path(src_path, export_config, ext, orientation=orientation)
 
-    save_kwargs: dict[str, object] = {}
-    if pil_fmt in {"JPEG", "BMP"}:
-        bg = Image.new("RGB", composited.size, (255, 255, 255))
-        bg.paste(composited, mask=composited.getchannel("A"))
-        to_save = bg
-    elif pil_fmt == "TIFF":
-        to_save = composited if img.mode in {"RGBA", "LA", "PA"} else composited.convert("RGB")
-    else:
-        to_save = composited
+    if pil_fmt == "SVG" and src_path.suffix.lower() == ".svg":
+        overlay = render_creative_overlay((orig_w, orig_h), placements, assets_by_id)
+        return _export_svg_with_overlay(src_path, overlay, out_path)
 
-    if pil_fmt == "JPEG":
-        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
-        save_kwargs["subsampling"] = 0
-        save_kwargs["optimize"] = True
-        if export_config.keep_exif and exif_bytes:
-            save_kwargs["exif"] = exif_bytes
-    elif pil_fmt == "WEBP":
-        save_kwargs["quality"] = max(1, min(100, int(export_config.quality)))
-        save_kwargs["method"] = 4
-        if export_config.keep_exif and exif_bytes:
-            save_kwargs["exif"] = exif_bytes
-    elif pil_fmt == "PNG":
-        save_kwargs["optimize"] = True
+    animated_out = _export_animated_frames(
+        src_path,
+        lambda sz: render_creative_overlay(sz, placements, assets_by_id),
+        out_path,
+        pil_fmt,
+        export_config,
+    )
+    if animated_out is not None:
+        return animated_out
 
-    to_save.save(out_path, format=pil_fmt, **save_kwargs)
-    return out_path
+    composited = apply_creative_watermarks(img, placements, assets_by_id)
+    return _save_composited_image(
+        composited,
+        out_path,
+        pil_fmt,
+        export_config,
+        exif_bytes=exif_bytes,
+        orig_mode=img.mode,
+    )

@@ -4,6 +4,7 @@
  */
 
 import { FONT_FAMILY_MAP, getFileExtension } from "./models.js";
+import { loadGifEnc, loadHeic2Any } from "./vendor-loader.js";
 
 export const PREVIEW_MAX_EDGE = 640;
 
@@ -286,22 +287,215 @@ export function buildOverlayCanvas(width, height, config, renderOpts) {
 }
 
 /**
- * Load an image File with browser EXIF auto-orientation and generate a fast preview canvas.
+ * Parse binary GIF structure to detect animated GIFs (>= 2 image descriptors)
+ * without false positives from LZW image data bytes.
  */
-export async function loadImagePreview(file, maxEdge = PREVIEW_MAX_EDGE) {
-  let bitmap;
+export async function detectAnimatedGif(file) {
+  if (!file) return false;
+  const ext = getFileExtension(file.name);
+  if (ext !== ".gif" && file.type !== "image/gif") return false;
+  try {
+    const slice = file.size > 4 * 1024 * 1024 ? file.slice(0, 2 * 1024 * 1024) : file;
+    const bytes = new Uint8Array(await slice.arrayBuffer());
+    if (bytes.length < 14) return false;
+    // Check "GIF87a" or "GIF89a"
+    if (bytes[0] !== 0x47 || bytes[1] !== 0x49 || bytes[2] !== 0x46) return false;
+
+    let pos = 6;
+    const lsdPacked = bytes[pos + 4];
+    pos += 7;
+    if (lsdPacked & 0x80) {
+      const gctColors = 1 << ((lsdPacked & 0x07) + 1);
+      pos += 3 * gctColors;
+    }
+
+    let frames = 0;
+    while (pos < bytes.length) {
+      const sep = bytes[pos++];
+      if (sep === 0x3b) break; // Trailer
+      if (sep === 0x21) {
+        if (pos >= bytes.length) break;
+        pos++; // Extension label
+        while (pos < bytes.length) {
+          const subLen = bytes[pos++];
+          if (subLen === 0) break;
+          pos += subLen;
+        }
+      } else if (sep === 0x2c) {
+        frames++;
+        if (frames >= 2) return true;
+        if (pos + 9 > bytes.length) break;
+        const imgPacked = bytes[pos + 8];
+        pos += 9;
+        if (imgPacked & 0x80) {
+          const lctColors = 1 << ((imgPacked & 0x07) + 1);
+          pos += 3 * lctColors;
+        }
+        if (pos >= bytes.length) break;
+        pos++; // LZW minimum code size
+        while (pos < bytes.length) {
+          const subLen = bytes[pos++];
+          if (subLen === 0) break;
+          pos += subLen;
+        }
+      } else {
+        break;
+      }
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function parseSvgLengthPx(raw) {
+  if (!raw) return 0;
+  const s = String(raw).trim();
+  if (!s || s.endsWith("%")) return 0;
+  const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))\s*(px|pt|pc|mm|cm|in)?$/i);
+  if (!m) return 0;
+  const val = parseFloat(m[1]);
+  if (!Number.isFinite(val) || val <= 0) return 0;
+  const unit = (m[2] || "px").toLowerCase();
+  if (unit === "pt") return (val * 96) / 72;
+  if (unit === "pc") return val * 16;
+  if (unit === "mm") return (val * 96) / 25.4;
+  if (unit === "cm") return (val * 96) / 2.54;
+  if (unit === "in") return val * 96;
+  return val;
+}
+
+function parseSvgDimensions(svgText) {
+  let width = 0;
+  let height = 0;
+  let vb = [0, 0, 1200, 900];
+  let hasViewBox = false;
+  try {
+    const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (svg && svg.nodeName.toLowerCase() === "svg") {
+      width = parseSvgLengthPx(svg.getAttribute("width"));
+      height = parseSvgLengthPx(svg.getAttribute("height"));
+      const rawVb = (svg.getAttribute("viewBox") || "").trim();
+      if (rawVb) {
+        const parts = rawVb.split(/[\s,]+/).map(Number);
+        if (parts.length === 4 && parts.every(Number.isFinite) && parts[2] > 0 && parts[3] > 0) {
+          vb = parts;
+          hasViewBox = true;
+        }
+      }
+      if (!width && hasViewBox) width = vb[2];
+      if (!height && hasViewBox) height = vb[3];
+    }
+  } catch {
+    // Fallback below
+  }
+  const w = Math.max(1, Math.round(width || (hasViewBox ? vb[2] : 1200)));
+  const h = Math.max(1, Math.round(height || (hasViewBox ? vb[3] : 900)));
+  if (!hasViewBox) vb = [0, 0, w, h];
+  return { width: w, height: h, viewBox: vb, hasViewBox };
+}
+
+function ensureSvgHasSizeAttributes(svgText) {
+  const info = parseSvgDimensions(svgText);
+  try {
+    const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (svg && svg.nodeName.toLowerCase() === "svg") {
+      if (!parseSvgLengthPx(svg.getAttribute("width"))) {
+        svg.setAttribute("width", String(info.width));
+      }
+      if (!parseSvgLengthPx(svg.getAttribute("height"))) {
+        svg.setAttribute("height", String(info.height));
+      }
+      if (!svg.getAttribute("viewBox")) {
+        svg.setAttribute("viewBox", info.viewBox.join(" "));
+      }
+      return { svgText: new XMLSerializer().serializeToString(doc), info };
+    }
+  } catch {
+    // Fallback raw text
+  }
+  return { svgText, info };
+}
+
+async function decodeRasterBlobToSource(blob, filename) {
   if (typeof createImageBitmap === "function") {
     try {
-      bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const bm = await createImageBitmap(blob, { imageOrientation: "from-image" });
+      return {
+        source: bm,
+        width: bm.width,
+        height: bm.height,
+        close: () => { try { bm.close(); } catch {} },
+      };
     } catch {
-      bitmap = await createImageBitmap(file);
+      try {
+        const bm = await createImageBitmap(blob);
+        return {
+          source: bm,
+          width: bm.width,
+          height: bm.height,
+          close: () => { try { bm.close(); } catch {} },
+        };
+      } catch {
+        // Fall through to HTMLImageElement
+      }
     }
-  } else {
-    bitmap = await loadHtmlImageFromFile(file);
+  }
+  const img = await loadHtmlImageFromFile(blob, filename);
+  return {
+    source: img,
+    width: img.naturalWidth || img.width || 1,
+    height: img.naturalHeight || img.height || 1,
+    close: () => {},
+  };
+}
+
+/**
+ * Unified image decoder supporting JPG/PNG/WebP/BMP/GIF/AVIF/ICO/TIFF,
+ * SVG (normalizing missing width/height), and HEIC/HEIF (native or heic2any).
+ */
+export async function decodeImageFileToSource(file) {
+  const ext = getFileExtension(file.name);
+
+  if (ext === ".svg" || file.type === "image/svg+xml") {
+    const rawSvg = await file.text();
+    const { svgText, info } = ensureSvgHasSizeAttributes(rawSvg);
+    const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+    const img = await loadHtmlImageFromFile(svgBlob, file.name);
+    return {
+      source: img,
+      width: Math.max(1, img.naturalWidth || info.width),
+      height: Math.max(1, img.naturalHeight || info.height),
+      close: () => {},
+    };
   }
 
-  const origW = bitmap.width;
-  const origH = bitmap.height;
+  if (ext === ".heic" || ext === ".heif" || file.type === "image/heic" || file.type === "image/heif") {
+    try {
+      return await decodeRasterBlobToSource(file, file.name);
+    } catch {
+      const heic2any = await loadHeic2Any();
+      const converted = await heic2any({ blob: file, toType: "image/png", quality: 0.96 });
+      const outBlob = Array.isArray(converted) ? converted[0] : converted;
+      if (!(outBlob instanceof Blob)) {
+        throw new Error(`HEIC 解码失败：${file.name}`);
+      }
+      return decodeRasterBlobToSource(outBlob, file.name);
+    }
+  }
+
+  return decodeRasterBlobToSource(file, file.name);
+}
+
+/**
+ * Load an image File with browser EXIF auto-orientation, SVG/HEIC support, and fast preview canvas.
+ */
+export async function loadImagePreview(file, maxEdge = PREVIEW_MAX_EDGE) {
+  const decoded = await decodeImageFileToSource(file);
+  const origW = decoded.width;
+  const origH = decoded.height;
   let pw = origW;
   let ph = origH;
   if (Math.max(origW, origH) > maxEdge) {
@@ -316,14 +510,14 @@ export async function loadImagePreview(file, maxEdge = PREVIEW_MAX_EDGE) {
   const ctx = previewCanvas.getContext("2d");
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(bitmap, 0, 0, pw, ph);
+  ctx.drawImage(decoded.source, 0, 0, pw, ph);
+  decoded.close();
 
-  if (typeof bitmap.close === "function") bitmap.close();
-
-  return { previewCanvas, origW, origH };
+  const isAnimated = await detectAnimatedGif(file);
+  return { previewCanvas, origW, origH, isAnimated };
 }
 
-export function loadHtmlImageFromFile(file) {
+export function loadHtmlImageFromFile(file, label = "") {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
@@ -333,10 +527,123 @@ export function loadHtmlImageFromFile(file) {
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error(`无法解析图片：${file.name}`));
+      reject(new Error(`无法解析图片：${label || file.name || "image"}`));
     };
     img.src = url;
   });
+}
+
+/**
+ * Preserve vector SVG markup while layering the rasterized watermark overlay cleanly.
+ */
+export async function exportSvgWithOverlayCanvas(svgFile, overlayCanvas) {
+  const rawSvg = await svgFile.text();
+  const overlayUrl = overlayCanvas.toDataURL("image/png");
+  const doc = new DOMParser().parseFromString(rawSvg, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (!svg || svg.nodeName.toLowerCase() !== "svg") {
+    throw new Error(`无效的 SVG 文件：${svgFile.name}`);
+  }
+
+  const info = parseSvgDimensions(rawSvg);
+  if (!svg.getAttribute("viewBox")) {
+    svg.setAttribute("viewBox", info.viewBox.join(" "));
+  }
+  if (!svg.getAttribute("width")) {
+    svg.setAttribute("width", String(info.width));
+  }
+  if (!svg.getAttribute("height")) {
+    svg.setAttribute("height", String(info.height));
+  }
+
+  const ns = "http://www.w3.org/2000/svg";
+  const imgEl = doc.createElementNS(ns, "image");
+  imgEl.setAttribute("href", overlayUrl);
+  imgEl.setAttribute("x", String(info.viewBox[0]));
+  imgEl.setAttribute("y", String(info.viewBox[1]));
+  imgEl.setAttribute("width", String(info.viewBox[2]));
+  imgEl.setAttribute("height", String(info.viewBox[3]));
+  imgEl.setAttribute("preserveAspectRatio", "none");
+  imgEl.setAttribute("style", "pointer-events:none");
+  imgEl.setAttribute("data-bw-watermark", "1");
+  svg.appendChild(imgEl);
+
+  const serialized = new XMLSerializer().serializeToString(doc);
+  return {
+    blob: new Blob([serialized], { type: "image/svg+xml;charset=utf-8" }),
+    ext: ".svg",
+  };
+}
+
+/**
+ * Watermark multi-frame animated GIFs (via WebCodecs ImageDecoder + gifenc)
+ * with clean single-frame GIF fallback when ImageDecoder is unavailable.
+ */
+export async function exportAnimatedGifWithOverlay(file, overlayCanvas) {
+  const { GIFEncoder, quantize, applyPalette } = await loadGifEnc();
+  const encoder = GIFEncoder();
+
+  const w = overlayCanvas.width;
+  const h = overlayCanvas.height;
+  const work = document.createElement("canvas");
+  work.width = w;
+  work.height = h;
+  const wCtx = work.getContext("2d", { willReadFrequently: true });
+
+  let encodedFrames = 0;
+  if (typeof ImageDecoder === "function") {
+    let decoder = null;
+    try {
+      const buf = await file.arrayBuffer();
+      decoder = new ImageDecoder({ data: buf, type: "image/gif" });
+      await decoder.tracks.ready;
+      const track = decoder.tracks.selectedTrack;
+      const frameCount = Math.max(1, track?.frameCount || 1);
+
+      for (let i = 0; i < frameCount; i++) {
+        const res = await decoder.decode({ frameIndex: i });
+        const vf = res.image;
+        const delayMs = Math.max(20, Math.round((vf.duration || 100000) / 1000));
+        wCtx.clearRect(0, 0, w, h);
+        wCtx.drawImage(vf, 0, 0, w, h);
+        vf.close();
+        wCtx.drawImage(overlayCanvas, 0, 0, w, h);
+
+        const rgba = wCtx.getImageData(0, 0, w, h).data;
+        const palette = quantize(rgba, 256, { format: "rgba4444" });
+        const index = applyPalette(rgba, palette, "rgba4444");
+        encoder.writeFrame(index, w, h, {
+          palette,
+          delay: delayMs,
+          repeat: i === 0 ? 0 : undefined,
+        });
+        encodedFrames++;
+      }
+    } catch {
+      encodedFrames = 0;
+    } finally {
+      try { decoder?.close(); } catch {}
+    }
+  }
+
+  if (encodedFrames === 0) {
+    const decoded = await decodeImageFileToSource(file);
+    wCtx.clearRect(0, 0, w, h);
+    wCtx.drawImage(decoded.source, 0, 0, w, h);
+    decoded.close();
+    wCtx.drawImage(overlayCanvas, 0, 0, w, h);
+
+    const rgba = wCtx.getImageData(0, 0, w, h).data;
+    const palette = quantize(rgba, 256, { format: "rgba4444" });
+    const index = applyPalette(rgba, palette, "rgba4444");
+    encoder.writeFrame(index, w, h, { palette });
+  }
+
+  encoder.finish();
+  return {
+    blob: new Blob([encoder.bytes()], { type: "image/gif" }),
+    ext: ".gif",
+  };
 }
 
 function resolveImageMimeAndExt(filename, outputFormat) {
@@ -345,29 +652,37 @@ function resolveImageMimeAndExt(filename, outputFormat) {
   if (outputFormat === "webp") return { mime: "image/webp", ext: ".webp" };
 
   const origExt = getFileExtension(filename);
-  if (origExt === ".jpg" || origExt === ".jpeg") return { mime: "image/jpeg", ext: origExt };
+  if (origExt === ".jpg" || origExt === ".jpeg" || origExt === ".jpe" || origExt === ".jfif") {
+    return { mime: "image/jpeg", ext: origExt === ".jpeg" ? ".jpeg" : ".jpg" };
+  }
   if (origExt === ".webp") return { mime: "image/webp", ext: ".webp" };
+  if (origExt === ".svg") return { mime: "image/svg+xml", ext: ".svg" };
+  if (origExt === ".gif") return { mime: "image/gif", ext: ".gif" };
+  if (origExt === ".heic" || origExt === ".heif") return { mime: "image/jpeg", ext: ".jpg" };
   return { mime: "image/png", ext: ".png" };
 }
 
 /**
  * Render full-resolution watermarked image Blob ready for ZIP or File System write.
+ * Preserves SVG vector layers and animated GIF frames on KEEP_ORIGINAL.
  */
 export async function exportImageBlob(item, config, exportConfig, renderOpts) {
-  let source;
-  if (typeof createImageBitmap === "function") {
-    try {
-      source = await createImageBitmap(item.file, { imageOrientation: "from-image" });
-    } catch {
-      source = await createImageBitmap(item.file);
-    }
-  } else {
-    source = await loadHtmlImageFromFile(item.file);
+  const decoded = await decodeImageFileToSource(item.file);
+  const w = decoded.width;
+  const h = decoded.height;
+  const { mime, ext } = resolveImageMimeAndExt(item.filename, exportConfig.outputFormat);
+
+  if (ext === ".svg") {
+    decoded.close();
+    const overlayCanvas = buildOverlayCanvas(w, h, config, renderOpts);
+    return exportSvgWithOverlayCanvas(item.file, overlayCanvas);
   }
 
-  const w = source.width;
-  const h = source.height;
-  const { mime, ext } = resolveImageMimeAndExt(item.filename, exportConfig.outputFormat);
+  if (ext === ".gif") {
+    decoded.close();
+    const overlayCanvas = buildOverlayCanvas(w, h, config, renderOpts);
+    return exportAnimatedGifWithOverlay(item.file, overlayCanvas);
+  }
 
   const canvas = document.createElement("canvas");
   canvas.width = w;
@@ -378,8 +693,8 @@ export async function exportImageBlob(item, config, exportConfig, renderOpts) {
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, w, h);
   }
-  ctx.drawImage(source, 0, 0, w, h);
-  if (typeof source.close === "function") source.close();
+  ctx.drawImage(decoded.source, 0, 0, w, h);
+  decoded.close();
 
   drawWatermarkOverlay(ctx, w, h, config, w, h, renderOpts);
 

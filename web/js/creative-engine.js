@@ -5,7 +5,11 @@
 
 import { createPlacement, newCreativeId } from "./creative-models.js";
 import { FONT_FAMILY_MAP, getFileExtension } from "./models.js";
-import { loadHtmlImageFromFile } from "./watermark-engine.js";
+import {
+  decodeImageFileToSource,
+  exportAnimatedGifWithOverlay,
+  exportSvgWithOverlayCanvas,
+} from "./watermark-engine.js";
 
 const SALIENCY_GRID = 48;
 
@@ -637,26 +641,39 @@ function resolveMimeAndExt(filename, outputFormat) {
   if (outputFormat === "png") return { mime: "image/png", ext: ".png" };
   if (outputFormat === "webp") return { mime: "image/webp", ext: ".webp" };
   const ext = getFileExtension(filename);
-  if (ext === ".jpg" || ext === ".jpeg") return { mime: "image/jpeg", ext };
+  if (ext === ".jpg" || ext === ".jpeg" || ext === ".jpe" || ext === ".jfif") {
+    return { mime: "image/jpeg", ext: ext === ".jpeg" ? ".jpeg" : ".jpg" };
+  }
   if (ext === ".webp") return { mime: "image/webp", ext: ".webp" };
+  if (ext === ".svg") return { mime: "image/svg+xml", ext: ".svg" };
+  if (ext === ".gif") return { mime: "image/gif", ext: ".gif" };
+  if (ext === ".heic" || ext === ".heif") return { mime: "image/jpeg", ext: ".jpg" };
   return { mime: "image/png", ext: ".png" };
 }
 
 export async function exportCreativeImageBlob(doc, assetMap, imageCache, exportConfig) {
-  let source;
-  if (typeof createImageBitmap === "function") {
-    try {
-      source = await createImageBitmap(doc.file, { imageOrientation: "from-image" });
-    } catch {
-      source = await createImageBitmap(doc.file);
-    }
-  } else {
-    source = await loadHtmlImageFromFile(doc.file);
+  const decoded = await decodeImageFileToSource(doc.file);
+  const w = decoded.width;
+  const h = decoded.height;
+  const { mime, ext } = resolveMimeAndExt(doc.filename, exportConfig.outputFormat);
+
+  if (ext === ".svg") {
+    decoded.close();
+    const overlay = document.createElement("canvas");
+    overlay.width = w;
+    overlay.height = h;
+    drawCreativeOverlay(overlay.getContext("2d"), w, h, doc.placements, assetMap, imageCache, null);
+    return exportSvgWithOverlayCanvas(doc.file, overlay);
   }
 
-  const w = source.width;
-  const h = source.height;
-  const { mime, ext } = resolveMimeAndExt(doc.filename, exportConfig.outputFormat);
+  if (ext === ".gif") {
+    decoded.close();
+    const overlay = document.createElement("canvas");
+    overlay.width = w;
+    overlay.height = h;
+    drawCreativeOverlay(overlay.getContext("2d"), w, h, doc.placements, assetMap, imageCache, null);
+    return exportAnimatedGifWithOverlay(doc.file, overlay);
+  }
 
   const canvas = document.createElement("canvas");
   canvas.width = w;
@@ -667,8 +684,8 @@ export async function exportCreativeImageBlob(doc, assetMap, imageCache, exportC
     ctx.fillStyle = "#FFFFFF";
     ctx.fillRect(0, 0, w, h);
   }
-  ctx.drawImage(source, 0, 0, w, h);
-  if (typeof source.close === "function") source.close();
+  ctx.drawImage(decoded.source, 0, 0, w, h);
+  decoded.close();
 
   drawCreativeOverlay(ctx, w, h, doc.placements, assetMap, imageCache, null);
 

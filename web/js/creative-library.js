@@ -11,7 +11,7 @@ import {
   sanitizeCreativeAsset,
 } from "./creative-models.js";
 import { stripExtension } from "./models.js";
-import { loadHtmlImageFromFile } from "./watermark-engine.js";
+import { decodeImageFileToSource } from "./watermark-engine.js";
 
 const IDB_NAME = "BatchWatermarkCreativeDB";
 const IDB_STORE = "library";
@@ -351,9 +351,9 @@ export function getBuiltinCreativeAssets() {
  * Convert an uploaded image File into a trimmed, portable CreativeAsset.
  */
 export async function fileToCreativeAsset(file, maxEdge = 640) {
-  const img = await loadHtmlImageFromFile(file);
-  const w0 = img.naturalWidth || img.width || 1;
-  const h0 = img.naturalHeight || img.height || 1;
+  const decoded = await decodeImageFileToSource(file);
+  const w0 = decoded.width || 1;
+  const h0 = decoded.height || 1;
   const scale = Math.max(w0, h0) > maxEdge ? maxEdge / Math.max(w0, h0) : 1;
   const w = Math.max(1, Math.round(w0 * scale));
   const h = Math.max(1, Math.round(h0 * scale));
@@ -364,7 +364,8 @@ export async function fileToCreativeAsset(file, maxEdge = 640) {
   const ctx = c.getContext("2d");
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
-  ctx.drawImage(img, 0, 0, w, h);
+  ctx.drawImage(decoded.source, 0, 0, w, h);
+  decoded.close();
 
   // Trim fully transparent excess borders for accurate handles & collision
   let finalCanvas = c;

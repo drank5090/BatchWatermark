@@ -1241,6 +1241,127 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "ja": "デスクトップ版 Chrome / Edge 限定機能です。他のブラウザでは ZIP 一括保存・単体保存を使用します",
         "zh-Hant": "僅桌面端 Chrome / Edge 支援；其他瀏覽器自動使用「打包匯出 ZIP」或單圖直下",
     },
+    # ---- v3.0 Multi-Format Support (Images, PDF, Office, Text/HTML) ----
+    "BatchWatermark v3.0 · 全格式图片/PDF/文档/视频批量水印与创作工具": {
+        "en": "BatchWatermark v3.0 · Image, PDF, Document & Video Watermark Studio",
+        "ja": "BatchWatermark v3.0 · 全形式画像・PDF・文書・動画 透かしスタジオ",
+        "zh-Hant": "BatchWatermark v3.0 · 全格式圖片/PDF/文件/影片批次浮水印與創作工具",
+    },
+    "＋ 添加文件": {
+        "en": "＋ Add Files",
+        "ja": "＋ ファイル追加",
+        "zh-Hant": "＋ 新增檔案",
+    },
+    "支持图片 (JPG/PNG/GIF/WebP/SVG/HEIC/AVIF)、PDF/Office文档与视频": {
+        "en": "Supports images (JPG/PNG/GIF/WebP/SVG/HEIC/AVIF), PDF/Office docs, and videos",
+        "ja": "画像 (JPG/PNG/GIF/WebP/SVG/HEIC/AVIF)・PDF・Office文書・動画に対応",
+        "zh-Hant": "支援圖片 (JPG/PNG/GIF/WebP/SVG/HEIC/AVIF)、PDF/Office文件與影片",
+    },
+    "选择图片、PDF、Word/PPT/Excel 文档或视频": {
+        "en": "Select images, PDF, Word/PPT/Excel documents, or videos",
+        "ja": "画像、PDF、Word/PPT/Excel 文書、または動画を選択",
+        "zh-Hant": "選擇圖片、PDF、Word/PPT/Excel 文件或影片",
+    },
+    "导入整个文件夹中的所有受支持图片、PDF、文档与视频": {
+        "en": "Import all supported images, PDFs, documents, and videos from a folder",
+        "ja": "フォルダ内の対応画像・PDF・文書・動画をすべて一括読み込み",
+        "zh-Hant": "匯入整個資料夾中所有受支援的圖片、PDF、文件與影片",
+    },
+    "拖拽图片、PDF、文档、视频或整个文件夹到此处": {
+        "en": "Drag & drop images, PDFs, documents, videos, or folders here",
+        "ja": "画像・PDF・文書・動画またはフォルダをここにドロップ",
+        "zh-Hant": "拖曳圖片、PDF、文件、影片或整個資料夾到此處",
+    },
+    "选择或拖拽图片、PDF、文档或视频开始批量加水印": {
+        "en": "Select or drop images, PDFs, documents, or videos to watermark",
+        "ja": "画像・PDF・文書・動画を選択またはドロップして一括透かし開始",
+        "zh-Hant": "選擇或拖曳圖片、PDF、文件或影片開始批次加浮水印",
+    },
+    "图片 JPG / PNG / GIF / WebP / SVG / HEIC / AVIF  ·  PDF / DOCX / PPTX / XLSX / TXT / HTML  ·  视频 MP4 / MOV": {
+        "en": "Images JPG/PNG/GIF/WebP/SVG/HEIC/AVIF  ·  PDF / DOCX / PPTX / XLSX / TXT / HTML  ·  Videos MP4 / MOV",
+        "ja": "画像 JPG/PNG/GIF/WebP/SVG/HEIC/AVIF · PDF / DOCX / PPTX / XLSX / TXT / HTML · 動画 MP4 / MOV",
+        "zh-Hant": "圖片 JPG / PNG / GIF / WebP / SVG / HEIC / AVIF  ·  PDF / DOCX / PPTX / XLSX / TXT / HTML  ·  影片 MP4 / MOV",
+    },
+    "图片支持 JPG / PNG / GIF 动图 / WebP / SVG 矢量 / HEIC / AVIF · 文档支持 PDF / DOCX / PPTX / XLSX / TXT / MD / HTML · 视频支持 MP4 / WebM / MOV": {
+        "en": "Images: JPG/PNG/GIF/WebP/SVG/HEIC/AVIF · Docs: PDF/DOCX/PPTX/XLSX/TXT/MD/HTML · Video: MP4/WebM/MOV",
+        "ja": "画像: JPG/PNG/GIF/WebP/SVG/HEIC/AVIF · 文書: PDF/DOCX/PPTX/XLSX/TXT/MD/HTML · 動画: MP4/WebM/MOV",
+        "zh-Hant": "圖片支援 JPG / PNG / GIF 動圖 / WebP / SVG 向量 / HEIC / AVIF · 文件支援 PDF / DOCX / PPTX / XLSX / TXT / MD / HTML · 影片支援 MP4 / WebM / MOV",
+    },
+    "＋ 选择图片 / 文档 / 视频": {
+        "en": "＋ Choose Images / Docs / Videos",
+        "ja": "＋ 画像・文書・動画を選択",
+        "zh-Hant": "＋ 選擇圖片 / 文件 / 影片",
+    },
+    "＋ 选择文件（图片 / PDF / 文档 / 视频）": {
+        "en": "＋ Choose Files (Images / PDF / Docs / Video)",
+        "ja": "＋ ファイル選択（画像 / PDF / 文書 / 動画）",
+        "zh-Hant": "＋ 選擇檔案（圖片 / PDF / 文件 / 影片）",
+    },
+    "支持 JPG / PNG / SVG / HEIC / GIF 等主流图片与多行文字水印库 · 一键智能大小错落避让主体 · 任意元素自由拖拽、缩放、旋转": {
+        "en": "Supports JPG, PNG, SVG, HEIC, GIF stickers & multi-line text library · smart subject-safe auto-layout · free drag, scale & rotate",
+        "ja": "JPG / PNG / SVG / HEIC / GIF ＆ 多行テキストライブラリ対応 · 顔回避サイズ自動配置 · 自由ドラッグ・拡縮・回転",
+        "zh-Hant": "支援 JPG / PNG / SVG / HEIC / GIF 等主流圖片與多行文字浮水印庫 · 一鍵智慧大小錯落避讓主體 · 任意元素自由拖曳、縮放、旋轉",
+    },
+    "在线批量给图片、PDF、Office 文档与视频加水印工具": {
+        "en": "Free online batch watermark tool for images, PDFs, Office docs & videos",
+        "ja": "画像・PDF・Office文書・動画対応 オンライン一括透かし＆アート作成ツール",
+        "zh-Hant": "線上批次為圖片、PDF、Office 文件與影片加浮水印工具",
+    },
+    "原经典批量水印模式：全主流图片、PDF/Office 文档与视频、横竖隔离、预设管理": {
+        "en": "Classic batch mode: all major images, PDF/Office docs & videos, orientation split, presets",
+        "ja": "従来の一括モード：全主要画像・PDF/Office文書・動画対応、縦横分離、プリセット管理",
+        "zh-Hant": "原經典批次浮水印模式：全主流圖片、PDF/Office 文件與影片、橫豎隔離、預設管理",
+    },
+    "就绪 · 请添加图片、PDF、文档、视频或拖拽文件夹到左侧预览区": {
+        "en": "Ready · Add images, PDFs, documents, videos, or drop folders on the left",
+        "ja": "準備完了 · 左側のエリアに画像・PDF・文書・動画またはフォルダを追加してください",
+        "zh-Hant": "就緒 · 請新增圖片、PDF、文件、影片或拖曳資料夾至左側預覽區",
+    },
+    "未检测到新的受支持图片、PDF、文档或视频（已自动跳过不支持格式与重复项）": {
+        "en": "No new supported images, PDFs, docs, or videos detected (skipped duplicates/unsupported files)",
+        "ja": "新しい対応画像・PDF・文書・動画は見つかりませんでした（重複・非対応をスキップ）",
+        "zh-Hant": "未偵測到新的受支援圖片、PDF、文件或影片（已自動略過不支援格式與重複項）",
+    },
+    "◀ 上一页": {
+        "en": "◀ Prev Page",
+        "ja": "◀ 前のページ",
+        "zh-Hant": "◀ 上一頁",
+    },
+    "下一页 ▶": {
+        "en": "Next Page ▶",
+        "ja": "次のページ ▶",
+        "zh-Hant": "下一頁 ▶",
+    },
+    "📄 PDF": {
+        "en": "📄 PDF",
+        "ja": "📄 PDF",
+        "zh-Hant": "📄 PDF",
+    },
+    "🎞️ GIF 动图": {
+        "en": "🎞️ Animated GIF",
+        "ja": "🎞️ アニメ GIF",
+        "zh-Hant": "🎞️ GIF 動圖",
+    },
+    "✨ SVG 矢量": {
+        "en": "✨ Vector SVG",
+        "ja": "✨ ベクター SVG",
+        "zh-Hant": "✨ SVG 向量",
+    },
+    "多格式扩展引擎 (PDF / Word / PPT / Excel / SVG / GIF 动图 / HEIC)": {
+        "en": "Multi-Format Engine (PDF / Word / PPT / Excel / SVG / Animated GIF / HEIC)",
+        "ja": "マルチフォーマットエンジン (PDF / Word / PPT / Excel / SVG / アニメGIF / HEIC)",
+        "zh-Hant": "多格式擴充引擎 (PDF / Word / PPT / Excel / SVG / GIF 動圖 / HEIC)",
+    },
+    "已就绪 · 全本机零上传支持 PDF 原生文本保留、Office OOXML 嵌入与 SVG/HEIC/GIF": {
+        "en": "Ready · 100% local support for text-preserving PDFs, native Office OOXML, SVG, HEIC & GIF",
+        "ja": "利用可能 · テキスト保持PDF・Office OOXML・SVG・HEIC・アニメGIFに完全ローカル対応",
+        "zh-Hant": "已就緒 · 全本機零上傳支援 PDF 原生文字保留、Office OOXML 嵌入與 SVG/HEIC/GIF",
+    },
+    "当前浏览器缺少 DecompressionStream（Office .docx/.pptx/.xlsx 需要现代内核），PDF 与图片仍可正常运行": {
+        "en": "Browser lacks DecompressionStream (required for Office .docx/.pptx/.xlsx); PDF & images still work normally",
+        "ja": "DecompressionStream 非対応のため Office 文書が制限されます（PDF・画像は通常どおり動作します）",
+        "zh-Hant": "目前瀏覽器缺少 DecompressionStream（Office .docx/.pptx/.xlsx 需要現代核心），PDF 與圖片仍可正常運作",
+    },
 }
 
 # Dynamic regex translation rules: (pattern, { "en": repl, "ja": repl, "zh-Hant": repl })
@@ -1248,6 +1369,14 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
 REGEX_TRANSLATIONS: list[tuple[str, dict[str, str]]] = [
     (r"^共 (\d+) 项$", {"en": "$1 items", "ja": "$1 件", "zh-Hant": "共 $1 項"}),
     (r"^共 (\d+) 项 \(视频 (\d+)\)$", {"en": "$1 items ($2 videos)", "ja": "$1 件 (動画 $2)", "zh-Hant": "共 $1 項 (影片 $2)"}),
+    (r"^共 (\d+) 项 \(文档 (\d+)\)$", {"en": "$1 items ($2 docs)", "ja": "$1 件 (文書 $2)", "zh-Hant": "共 $1 項 (文件 $2)"}),
+    (r"^共 (\d+) 项 \(文档 (\d+) · 视频 (\d+)\)$", {"en": "$1 items ($2 docs · $3 videos)", "ja": "$1 件 (文書 $2 · 動画 $3)", "zh-Hant": "共 $1 項 (文件 $2 · 影片 $3)"}),
+    (r"^(\d+) 份文档$", {"en": "$1 docs", "ja": "$1 文書", "zh-Hant": "$1 份文件"}),
+    (r"^第 (\d+) / (\d+) 页$", {"en": "Page $1 / $2", "ja": "$1 / $2 ページ", "zh-Hant": "第 $1 / $2 頁"}),
+    (r"^📄 PDF · (\d+)页$", {"en": "📄 PDF · $1p", "ja": "📄 PDF · $1頁", "zh-Hant": "📄 PDF · $1頁"}),
+    (r"^📝 ([A-Z0-9]+) · (\d+)页$", {"en": "📝 $1 · $2p", "ja": "📝 $1 · $2頁", "zh-Hant": "📝 $1 · $2頁"}),
+    (r"^PDF \((\d+) 页\)$", {"en": "PDF ($1 pages)", "ja": "PDF ($1 ページ)", "zh-Hant": "PDF ($1 頁)"}),
+    (r"^PDF \((\d+)页\)$", {"en": "PDF ($1p)", "ja": "PDF ($1頁)", "zh-Hant": "PDF ($1頁)"}),
     (r"^共 (\d+) 项 · 横(\d+) / 竖(\d+)$", {"en": "$1 items · $2L / $3P", "ja": "$1 件 · 横$2 / 縦$3", "zh-Hant": "共 $1 項 · 橫$2 / 直$3"}),
     (r"^共 (\d+) 张$", {"en": "$1 images", "ja": "$1 枚", "zh-Hant": "共 $1 張"}),
     (r"^(\d+) 项$", {"en": "$1 items", "ja": "$1 件", "zh-Hant": "$1 項"}),

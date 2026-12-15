@@ -19,6 +19,7 @@ from .creative_models import (
     CreativeAsset,
     new_id,
 )
+from .engine import load_image_oriented
 from .fonts import load_truetype_font, resolve_font_path
 
 
@@ -47,25 +48,25 @@ def data_url_to_pil(data_url: str) -> Image.Image | None:
 
 
 def image_file_to_asset(path: Path, *, max_edge: int = 640, role: str = "auto") -> CreativeAsset:
-    """Load a user image sticker (PNG/WebP/JPG/BMP) into a portable CreativeAsset."""
-    with Image.open(path) as im:
-        im = ImageOps.exif_transpose(im).convert("RGBA")
-        w, h = im.size
-        if max(w, h) > max_edge:
-            scale = max_edge / max(w, h)
-            im = im.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.Resampling.LANCZOS)
-        # Trim fully transparent excess borders for accurate collision & handles
-        bbox = im.getbbox()
-        if bbox:
-            pad = 2
-            crop_box = (
-                max(0, bbox[0] - pad),
-                max(0, bbox[1] - pad),
-                min(im.width, bbox[2] + pad),
-                min(im.height, bbox[3] + pad),
-            )
-            im = im.crop(crop_box)
-        data_url = _pil_to_data_url(im)
+    """Load a user image sticker (PNG/WebP/SVG/HEIC/GIF/JPG/BMP/ICO) into a portable CreativeAsset."""
+    loaded, _, _ = load_image_oriented(path)
+    im = loaded.convert("RGBA")
+    w, h = im.size
+    if max(w, h) > max_edge:
+        scale = max_edge / max(w, h)
+        im = im.resize((max(1, int(round(w * scale))), max(1, int(round(h * scale)))), Image.Resampling.LANCZOS)
+    # Trim fully transparent excess borders for accurate collision & handles
+    bbox = im.getbbox()
+    if bbox:
+        pad = 2
+        crop_box = (
+            max(0, bbox[0] - pad),
+            max(0, bbox[1] - pad),
+            min(im.width, bbox[2] + pad),
+            min(im.height, bbox[3] + pad),
+        )
+        im = im.crop(crop_box)
+    data_url = _pil_to_data_url(im)
 
     return CreativeAsset(
         id=new_id("img"),

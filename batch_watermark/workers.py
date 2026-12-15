@@ -9,6 +9,14 @@ from PIL import Image
 from PySide6.QtCore import QObject, QRunnable, QThread, Signal
 from PySide6.QtGui import QImage
 
+from .document_engine import (
+    create_document_preview_base,
+    create_pdf_preview_base,
+    export_single_document,
+    export_single_pdf,
+    is_document_file,
+    is_pdf_file,
+)
 from .engine import apply_watermark, create_preview_base, export_single_image
 from .models import ExportConfig, ImageItem, WatermarkConfig
 from .video_engine import create_video_preview_base, export_single_video, is_video_file
@@ -24,13 +32,13 @@ def pil_rgba_to_qimage(img: Image.Image) -> QImage:
 
 
 class MediaLoadSignals(QObject):
-    # item_id, pil_base, w, h, fmt, file_size, duration_sec
-    loaded = Signal(str, object, int, int, str, int, float)
+    # item_id, pil_base, w, h, fmt, file_size, duration_sec, page_count
+    loaded = Signal(str, object, int, int, str, int, float, int)
     failed = Signal(str, str)
 
 
 class MediaLoadWorker(QRunnable):
-    """Loads image or video representative frame and metadata off the UI thread."""
+    """Loads image, PDF, document, or video preview base and metadata off the UI thread."""
 
     def __init__(self, item_id: str, path: Path) -> None:
         super().__init__()
@@ -40,12 +48,21 @@ class MediaLoadWorker(QRunnable):
 
     def run(self) -> None:
         try:
+            page_count = 1
             if is_video_file(self.path):
                 rgba, orig_w, orig_h, orig_fmt, file_size, duration = create_video_preview_base(self.path)
+            elif is_pdf_file(self.path):
+                rgba, orig_w, orig_h, orig_fmt, file_size, page_count = create_pdf_preview_base(self.path)
+                duration = 0.0
+            elif is_document_file(self.path):
+                rgba, orig_w, orig_h, orig_fmt, file_size, page_count = create_document_preview_base(self.path)
+                duration = 0.0
             else:
                 rgba, orig_w, orig_h, orig_fmt, file_size = create_preview_base(self.path)
                 duration = 0.0
-            self.signals.loaded.emit(self.item_id, rgba, orig_w, orig_h, orig_fmt, file_size, duration)
+            self.signals.loaded.emit(
+                self.item_id, rgba, orig_w, orig_h, orig_fmt, file_size, duration, page_count
+            )
         except Exception as exc:  # noqa: BLE001
             self.signals.failed.emit(self.item_id, str(exc))
 
@@ -142,7 +159,14 @@ class BatchExportThread(QThread):
                 break
 
             base_units = idx * 100
-            kind = "视频" if item.is_video else "图片"
+            if item.is_video:
+                kind = "视频"
+            elif item.is_pdf:
+                kind = "PDF"
+            elif item.is_document:
+                kind = "文档"
+            else:
+                kind = "图片"
             self.progress.emit(base_units, total_units, f"({idx + 1}/{total}) 正在处理{kind}：{item.filename}")
 
             cfg = self._config_for_item(item)
@@ -161,6 +185,29 @@ class BatchExportThread(QThread):
                         cfg,
                         self.export_config,
                         progress_callback=_on_vid_prog,
+                        is_cancelled=self._is_cancelled,
+                    )
+                elif item.is_pdf:
+                    def _on_pdf_prog(frac: float, b=base_units, i=idx, fn=item.filename) -> None:
+                        pct = int(round(frac * 100))
+                        self.progress.emit(
+                            min(total_units, b + pct),
+                            total_units,
+                            f"({i + 1}/{total}) 正在处理 PDF ({pct}%)：{fn}",
+                        )
+
+                    export_single_pdf(
+                        item.path,
+                        cfg,
+                        self.export_config,
+                        progress_callback=_on_pdf_prog,
+                        is_cancelled=self._is_cancelled,
+                    )
+                elif item.is_document:
+                    export_single_document(
+                        item.path,
+                        cfg,
+                        self.export_config,
                         is_cancelled=self._is_cancelled,
                     )
                 else:

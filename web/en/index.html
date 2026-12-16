@@ -34,7 +34,7 @@
   <!-- Open Graph (WeChat / Facebook / LinkedIn / Slack / Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BatchWatermark" />
-                <meta property="og:locale" content="en_US" />
+                      <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:locale:alternate" content="zh_Hant" />
@@ -101,7 +101,7 @@
         "applicationSubCategory": "Image, PDF, Document and Video Watermarking Tool",
         "operatingSystem": "Web Browser (Chrome, Edge, Safari, Firefox, iOS, Android), Windows 10/11",
         "browserRequirements": "Requires HTML5 Canvas 2D, WebAssembly/Worker and MediaRecorder support",
-        "softwareVersion": "3.0.0",
+        "softwareVersion": "3.1.0",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "screenshot": "https://watermark.zak-cloud.top/og-image.png",
@@ -296,6 +296,7 @@
       <div class="top-bar-left">
         <button id="btnAddFiles" class="btn desktop-only-inline" type="button" title="Select images, PDF, Word/PPT/Excel documents, or videos">＋ Add Files</button>
         <button id="btnAddFolder" class="btn desktop-only-inline" type="button" title="Import all supported images, PDFs, documents, and videos from a folder">📂 Add Folder</button>
+        <button id="btnOpenTemplateLib" class="btn btn-template-lib" type="button" title="Browse 1,300+ categorized watermark templates with instant search &amp; live single-image preview">📚 Templates (1300+)</button>
         <button id="btnIsolateToggle" class="btn btn-toggle" type="button" aria-pressed="false" title="开启后横版与竖版分开展示、支持独立参数，并分文件夹导出">Split Orientation</button>
         <button id="btnClearAll" class="btn btn-danger" type="button" disabled>✕ Clear</button>
         <span id="countBadge" class="count-badge">0 items</span>
@@ -429,6 +430,7 @@
               <button class="scenario-chip" data-scenario-template="bottom_bar" type="button" title="底部居中清晰版权栏声明">📌 Bottom Copyright</button>
               <button class="scenario-chip scenario-chip-creative" data-scenario-template="creative_oc" type="button" title="直达创作模式，使用避脸算法给 OC / 插画打艺术水印">✨ Creative Face-Safe</button>
             </div>
+            <button id="btnQuickOpenTemplateLib" class="btn btn-template-lib full-width" type="button" title="浏览全部 12 大分类、1,312 种水印模板，支持实时单图渲染与搜索">📚 Browse 1,300+ Categorized Templates (Search + Live Preview)</button>
           </section>
 
           <!-- Preset Management Card -->
@@ -1306,6 +1308,73 @@
       <div class="modal-footer">
         <a class="btn" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 Download Windows EXE</a>
         <button id="btnCompatModalOk" class="btn btn-primary" type="button">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1,300+ Categorized Watermark Template Library Modal (Live Single-Image Preview & Search) -->
+  <div id="templateLibModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Curated Watermark Template Library">
+    <div class="modal-card tpl-modal-card">
+      <div class="modal-header tpl-modal-header">
+        <div class="tpl-header-title-wrap">
+          <span class="modal-title">📚 Curated Watermark Template Library</span>
+          <span id="lblTplCount" class="group-badge">1312 / 1312</span>
+        </div>
+        <div class="tpl-search-wrap">
+          <input id="txtTplSearch" class="input-text tpl-search-input" type="search" placeholder="Search templates (space-separated keywords, e.g. confidential pdf / photo bottom_right / neon)" aria-label="搜索模板" />
+          <button id="btnTplSearchClear" class="btn btn-ghost tpl-search-clear hidden" type="button" title="Clear search">✕</button>
+        </div>
+        <button id="btnTplClose" class="btn btn-ghost" type="button">Close</button>
+      </div>
+
+      <div class="tpl-toolbar">
+        <div id="tplLayoutFilters" class="pill-group" role="group" aria-label="按排布筛选">
+          <button class="btn-pill active" data-tpl-layout="all" type="button">All</button>
+          <button class="btn-pill" data-tpl-layout="tiled" type="button">Tiled</button>
+          <button class="btn-pill" data-tpl-layout="single" type="button">Single Anchor</button>
+          <button class="btn-pill" data-tpl-layout="favorites" type="button">⭐ Favorites</button>
+        </div>
+        <div class="tpl-preview-controls">
+          <label class="tpl-ctrl-item">
+            <span class="muted-text">Preview Backdrop</span>
+            <select id="selTplBackdrop" class="input-select" aria-label="选择单图预览底图">
+              <option value="auto">🎯 Auto-Matched Backdrop</option>
+              <option value="current" disabled>🖼️ Current Workspace Media</option>
+              <option value="photo">🌄 Scenic Photo Sample</option>
+              <option value="document">📄 Light Paper Document</option>
+              <option value="dark">🌃 Dark Studio Canvas</option>
+              <option value="art">🎨 Art Illustration Canvas</option>
+            </select>
+          </label>
+          <label class="tpl-ctrl-item tpl-custom-text-wrap">
+            <span class="muted-text">Custom Preview Text</span>
+            <input id="txtTplPreviewText" class="input-text" type="text" placeholder="Leave blank for template text..." aria-label="Custom Preview Text" />
+          </label>
+        </div>
+      </div>
+
+      <div class="tpl-body">
+        <aside id="tplCatList" class="tpl-sidebar" aria-label="模板分类"></aside>
+
+        <section id="tplGridScroll" class="tpl-grid-scroll" aria-label="模板实时渲染列表">
+          <div id="tplGrid" class="tpl-grid"></div>
+          <div id="tplLoadMoreSentinel" class="tpl-sentinel hidden">Loading more templates...</div>
+          <div id="tplEmptyHint" class="tpl-empty hidden">No matching watermark templates found. Try broader or fewer keywords.</div>
+        </section>
+
+        <aside class="tpl-inspector" aria-label="单图放大实时渲染预览">
+          <div class="tpl-inspector-head">
+            <span id="tplDetailCategory" class="tpl-detail-cat">分类</span>
+            <button id="btnTplFavToggle" class="btn btn-ghost" type="button">☆ Favorite</button>
+          </div>
+          <div class="tpl-detail-stage">
+            <canvas id="tplDetailCanvas" width="540" height="360"></canvas>
+          </div>
+          <div id="tplDetailTitle" class="tpl-detail-title">模板名称</div>
+          <div id="tplDetailParams" class="tpl-param-pills"></div>
+          <div id="tplDetailTags" class="tpl-tag-pills"></div>
+          <button id="btnTplApply" class="btn btn-primary full-width tpl-apply-btn" type="button">✨ Apply to Workspace</button>
+        </aside>
       </div>
     </div>
   </div>

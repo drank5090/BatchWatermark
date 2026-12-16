@@ -48,6 +48,7 @@ from ..workers import BatchExportThread, MediaLoadWorker, PreviewRenderWorker
 from .control_panel import ControlPanel
 from .creative_workspace import CreativeWorkspaceWidget
 from .preview_gallery import LightboxPreviewDialog, PreviewGalleryWidget
+from .template_library_dialog import TemplateLibraryDialog
 
 
 class ExportProgressDialog(QDialog):
@@ -287,6 +288,12 @@ class MainWindow(QMainWindow):
         self._btn_add_folder.setCursor(Qt.CursorShape.PointingHandCursor)
         tb.addWidget(self._btn_add_folder)
 
+        self._btn_template_lib = QPushButton("📚 模板库 (1300+)")
+        self._btn_template_lib.setObjectName("TemplateLibBtn")
+        self._btn_template_lib.setToolTip("浏览 12 大分类、1,312 种水印模板库，支持实时单图渲染与搜索")
+        self._btn_template_lib.setCursor(Qt.CursorShape.PointingHandCursor)
+        tb.addWidget(self._btn_template_lib)
+
         self._chk_recursive = QCheckBox("含子目录")
         self._chk_recursive.setToolTip("导入文件夹时递归扫描所有子文件夹")
         self._chk_recursive.setChecked(True)
@@ -404,6 +411,7 @@ class MainWindow(QMainWindow):
 
         self._btn_add_files.clicked.connect(self._open_add_files_dialog)
         self._btn_add_folder.clicked.connect(self._open_add_folder_dialog)
+        self._btn_template_lib.clicked.connect(self.open_template_library)
         self._btn_isolate_orientation.toggled.connect(self.set_orientation_isolated)
         self._btn_clear.clicked.connect(self.clear_all_images)
         self._btn_top_export.clicked.connect(self.start_batch_export)
@@ -417,8 +425,25 @@ class MainWindow(QMainWindow):
 
         self.control_panel.config_changed.connect(self._on_config_changed)
         self.control_panel.export_requested.connect(self.start_batch_export)
+        self.control_panel.template_library_requested.connect(self.open_template_library)
 
         self._current_config = self.control_panel.get_watermark_config()
+
+    # ---- Template Library ----
+
+    def open_template_library(self) -> None:
+        """Open the 1,312-template browser with live single-image rendering & instant search."""
+        cur_img = None
+        for item_id in self._item_order:
+            item = self._items.get(item_id)
+            if item is not None and item.preview_base is not None:
+                cur_img = item.preview_base
+                break
+        dlg = TemplateLibraryDialog(current_preview_image=cur_img, parent=self)
+        if dlg.exec() == QDialog.DialogCode.Accepted and dlg.selected_config is not None:
+            self.control_panel.apply_config_to_ui(dlg.selected_config, emit=True)
+            tpl_name = dlg.selected_template.name if dlg.selected_template else ""
+            self._set_status(f"已套用模板「{tpl_name}」" if tpl_name else "已套用选中模板")
 
     # ---- Orientation Isolation ----
 

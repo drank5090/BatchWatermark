@@ -1,4 +1,4 @@
-# BatchWatermark (v3.0 Multi-Format Dual-Mode & Multi-Language)
+# BatchWatermark (v3.1 Template Library, Multi-Format Dual-Mode & Multi-Language)
 
 > Free, open-source (MIT), 100% client-side universal batch watermarking tool & artistic watermark creative studio supporting all mainstream images (`JPG`, `PNG`, animated `GIF`, `WebP`, vector `SVG`, `HEIC`, `AVIF`), text-preserving multi-page `PDF`, native editable `Word`/`PPT`/`Excel` (`DOCX`/`PPTX`/`XLSX`), `TXT`/`Markdown`/`HTML`, and `MP4`/`WebM`/`MOV` videos. Zero server uploads. Available in Simplified Chinese (`zh-CN`), English (`en`), Japanese (`ja`), and Traditional Chinese (`zh-Hant`) across both Web and Windows Desktop EXE.
 
@@ -14,6 +14,7 @@
 ## Onboarding, Preset Templates & Compatibility Guard
 
 - **First-Time Interactive Onboarding Guide (`首次引导`)**: Automatically guides new users through a 4-step interactive walkthrough on first visit (replayable anytime via top `❔ 新手引导`) and provides a built-in one-click demo sample photo loader (`🎁 载入示例图试玩`).
+- **1,312 Categorized Watermark Templates (`精选分类水印模板库`)**: Built-in searchable library spanning 12 categories (anti-theft tiling, ID & contract compliance, PDF & office docs, photography signatures, illustration & original art, creator badges, stamps & seals, poetic calligraphy, minimalist micro-marks, neon cyber, design & engineering blueprints, lifestyle film), featuring instant multi-keyword search, local favorites, custom preview text, and real-time single-image rendered previews across both Web and Desktop EXE.
 - **One-Click Scenario Preset Templates (`快捷场景预设模板`)**: Ready-made presets that keep original quality untouched: Anti-Theft Diagonal Tile (`🛡️ 全图防盗平铺`), ID/Contract Anti-Theft (`📄 证件/合同防盗`), Photo Copyright Corner (`📷 摄影版权角标`), Center Sample (`🔖 正中心样图`), Bottom Copyright Bar (`📌 底部版权栏`), and Creative Mode Face-Safe Art (`✨ 原创圈避脸`).
 - **Automatic Browser Compatibility Detection & Banner (`浏览器兼容检测横幅`)**: Automatically checks Canvas 2D, Blob download, IndexedDB, DecompressionStream, MediaRecorder/captureStream, File System Access, and in-app WebView restrictions. Displays a top alert banner when restricted, with an inline diagnostics modal (`🩺 环境检测`) and offline Windows standalone EXE fallback.
 

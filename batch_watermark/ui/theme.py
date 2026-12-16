@@ -597,4 +597,54 @@ QProgressBar::chunk {
     background-color: #3B82F6;
     border-radius: 4px;
 }
+
+/* Template Library Dialog & Cards */
+QPushButton#TemplateLibBtn {
+    background-color: #1E3A8A;
+    border: 1px solid #60A5FA;
+    color: #EFF6FF;
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-weight: 600;
+}
+
+QPushButton#TemplateLibBtn:hover {
+    background-color: #2563EB;
+    border-color: #93C5FD;
+    color: #FFFFFF;
+}
+
+QListWidget#TplCatList {
+    background-color: #141820;
+    border: 1px solid #2A303D;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QListWidget#TplCatList::item {
+    padding: 7px 8px;
+    border-radius: 6px;
+    color: #CBD5E1;
+}
+
+QListWidget#TplCatList::item:selected {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+QFrame#TemplateCard {
+    background-color: #191E28;
+    border: 1px solid #2B3240;
+    border-radius: 8px;
+}
+
+QFrame#TemplateCard:hover {
+    border-color: #60A5FA;
+}
+
+QFrame#TemplateCard[selected="true"] {
+    border: 2px solid #3B82F6;
+    background-color: #1E2636;
+}
 """

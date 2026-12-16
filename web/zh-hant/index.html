@@ -34,7 +34,7 @@
   <!-- Open Graph (WeChat / Facebook / LinkedIn / Slack / Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BatchWatermark" />
-                <meta property="og:locale" content="zh_Hant" />
+                      <meta property="og:locale" content="zh_Hant" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
@@ -101,7 +101,7 @@
         "applicationSubCategory": "Image, PDF, Document and Video Watermarking Tool",
         "operatingSystem": "Web Browser (Chrome, Edge, Safari, Firefox, iOS, Android), Windows 10/11",
         "browserRequirements": "Requires HTML5 Canvas 2D, WebAssembly/Worker and MediaRecorder support",
-        "softwareVersion": "3.0.0",
+        "softwareVersion": "3.1.0",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "screenshot": "https://watermark.zak-cloud.top/og-image.png",
@@ -296,6 +296,7 @@
       <div class="top-bar-left">
         <button id="btnAddFiles" class="btn desktop-only-inline" type="button" title="選擇圖片、PDF、Word/PPT/Excel 文件或影片">＋ 新增檔案</button>
         <button id="btnAddFolder" class="btn desktop-only-inline" type="button" title="匯入整個資料夾中所有受支援的圖片、PDF、文件與影片">📂 新增資料夾</button>
+        <button id="btnOpenTemplateLib" class="btn btn-template-lib" type="button" title="瀏覽 1,300+ 分類浮水印模板庫，支援搜尋與即時單圖預覽">📚 模板庫 (1300+)</button>
         <button id="btnIsolateToggle" class="btn btn-toggle" type="button" aria-pressed="false" title="开启后横版与竖版分开展示、支持独立参数，并分文件夹导出">橫豎隔離</button>
         <button id="btnClearAll" class="btn btn-danger" type="button" disabled>✕ 清空</button>
         <span id="countBadge" class="count-badge">共 0 項</span>
@@ -429,6 +430,7 @@
               <button class="scenario-chip" data-scenario-template="bottom_bar" type="button" title="底部居中清晰版权栏声明">📌 底部版權欄</button>
               <button class="scenario-chip scenario-chip-creative" data-scenario-template="creative_oc" type="button" title="直达创作模式，使用避脸算法给 OC / 插画打艺术水印">✨ 原創圈避臉</button>
             </div>
+            <button id="btnQuickOpenTemplateLib" class="btn btn-template-lib full-width" type="button" title="浏览全部 12 大分类、1,312 种水印模板，支持实时单图渲染与搜索">📚 瀏覽全部 1,300+ 分類模板庫（搜尋 + 即時單圖預覽）</button>
           </section>
 
           <!-- Preset Management Card -->
@@ -625,13 +627,13 @@
                 <span class="field-label">九宮格</span>
                 <div id="anchorGrid" class="anchor-grid" role="group" aria-label="九宫格锚点">
                   <button type="button" class="anchor-btn" data-anchor="top_left" title="左上角">↖</button>
-                  <button type="button" class="anchor-btn" data-anchor="top_center" title="頂部置中">↑</button>
+                  <button type="button" class="anchor-btn" data-anchor="top_center" title="頂部居中">↑</button>
                   <button type="button" class="anchor-btn" data-anchor="top_right" title="右上角">↗</button>
-                  <button type="button" class="anchor-btn" data-anchor="middle_left" title="左側置中">←</button>
+                  <button type="button" class="anchor-btn" data-anchor="middle_left" title="左側居中">←</button>
                   <button type="button" class="anchor-btn" data-anchor="center" title="正中心">●</button>
-                  <button type="button" class="anchor-btn" data-anchor="middle_right" title="右側置中">→</button>
+                  <button type="button" class="anchor-btn" data-anchor="middle_right" title="右側居中">→</button>
                   <button type="button" class="anchor-btn" data-anchor="bottom_left" title="左下角">↙</button>
-                  <button type="button" class="anchor-btn" data-anchor="bottom_center" title="底部置中">↓</button>
+                  <button type="button" class="anchor-btn" data-anchor="bottom_center" title="底部居中">↓</button>
                   <button type="button" class="anchor-btn active" data-anchor="bottom_right" title="右下角">↘</button>
                 </div>
               </div>
@@ -1306,6 +1308,73 @@
       <div class="modal-footer">
         <a class="btn" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 下載 Windows 獨立 EXE</a>
         <button id="btnCompatModalOk" class="btn btn-primary" type="button">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1,300+ Categorized Watermark Template Library Modal (Live Single-Image Preview & Search) -->
+  <div id="templateLibModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="精選分類浮水印模板庫">
+    <div class="modal-card tpl-modal-card">
+      <div class="modal-header tpl-modal-header">
+        <div class="tpl-header-title-wrap">
+          <span class="modal-title">📚 精選分類浮水印模板庫</span>
+          <span id="lblTplCount" class="group-badge">1312 / 1312</span>
+        </div>
+        <div class="tpl-search-wrap">
+          <input id="txtTplSearch" class="input-text tpl-search-input" type="search" placeholder="搜尋模板關鍵字（支援多詞空白，如：紅 合約 / PDF / 攝影 右下 / 賽博 / 印章）" aria-label="搜索模板" />
+          <button id="btnTplSearchClear" class="btn btn-ghost tpl-search-clear hidden" type="button" title="清空搜尋">✕</button>
+        </div>
+        <button id="btnTplClose" class="btn btn-ghost" type="button">關閉</button>
+      </div>
+
+      <div class="tpl-toolbar">
+        <div id="tplLayoutFilters" class="pill-group" role="group" aria-label="按排布筛选">
+          <button class="btn-pill active" data-tpl-layout="all" type="button">全部</button>
+          <button class="btn-pill" data-tpl-layout="tiled" type="button">全圖平鋪</button>
+          <button class="btn-pill" data-tpl-layout="single" type="button">單點定位</button>
+          <button class="btn-pill" data-tpl-layout="favorites" type="button">⭐ 收藏</button>
+        </div>
+        <div class="tpl-preview-controls">
+          <label class="tpl-ctrl-item">
+            <span class="muted-text">單圖預覽底圖</span>
+            <select id="selTplBackdrop" class="input-select" aria-label="选择单图预览底图">
+              <option value="auto">🎯 自動適配場景底圖</option>
+              <option value="current" disabled>🖼️ 目前工作區圖片</option>
+              <option value="photo">🌄 風景攝影樣圖</option>
+              <option value="document">📄 淺色白紙文件</option>
+              <option value="dark">🌃 深色暗調畫布</option>
+              <option value="art">🎨 原創插畫底圖</option>
+            </select>
+          </label>
+          <label class="tpl-ctrl-item tpl-custom-text-wrap">
+            <span class="muted-text">自訂預覽文字</span>
+            <input id="txtTplPreviewText" class="input-text" type="text" placeholder="留空使用模板預設文案..." aria-label="自訂預覽文字" />
+          </label>
+        </div>
+      </div>
+
+      <div class="tpl-body">
+        <aside id="tplCatList" class="tpl-sidebar" aria-label="模板分类"></aside>
+
+        <section id="tplGridScroll" class="tpl-grid-scroll" aria-label="模板实时渲染列表">
+          <div id="tplGrid" class="tpl-grid"></div>
+          <div id="tplLoadMoreSentinel" class="tpl-sentinel hidden">正在載入更多模板...</div>
+          <div id="tplEmptyHint" class="tpl-empty hidden">未找到符合該關鍵字的浮水印模板，請嘗試更換或縮短搜尋詞。</div>
+        </section>
+
+        <aside class="tpl-inspector" aria-label="单图放大实时渲染预览">
+          <div class="tpl-inspector-head">
+            <span id="tplDetailCategory" class="tpl-detail-cat">分类</span>
+            <button id="btnTplFavToggle" class="btn btn-ghost" type="button">☆ 收藏</button>
+          </div>
+          <div class="tpl-detail-stage">
+            <canvas id="tplDetailCanvas" width="540" height="360"></canvas>
+          </div>
+          <div id="tplDetailTitle" class="tpl-detail-title">模板名称</div>
+          <div id="tplDetailParams" class="tpl-param-pills"></div>
+          <div id="tplDetailTags" class="tpl-tag-pills"></div>
+          <button id="btnTplApply" class="btn btn-primary full-width tpl-apply-btn" type="button">✨ 套用到目前工作區</button>
+        </aside>
       </div>
     </div>
   </div>

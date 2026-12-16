@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "batch-watermark"
-version = "3.0.0"
+version = "3.1.0"
 description = "基于 Python + PySide6 + Pillow + FFmpeg 的桌面端批量图片、GIF、SVG、HEIC、PDF、Office 文档与视频水印工具，支持实时多图预览、创作模式、横竖版隔离与 JSON 预设互通"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -34,7 +34,7 @@
   <!-- Open Graph (WeChat / Facebook / LinkedIn / Slack / Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BatchWatermark" />
-                <meta property="og:locale" content="ja_JP" />
+                      <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="zh_Hant" />
@@ -101,7 +101,7 @@
         "applicationSubCategory": "Image, PDF, Document and Video Watermarking Tool",
         "operatingSystem": "Web Browser (Chrome, Edge, Safari, Firefox, iOS, Android), Windows 10/11",
         "browserRequirements": "Requires HTML5 Canvas 2D, WebAssembly/Worker and MediaRecorder support",
-        "softwareVersion": "3.0.0",
+        "softwareVersion": "3.1.0",
         "isAccessibleForFree": true,
         "license": "https://opensource.org/licenses/MIT",
         "screenshot": "https://watermark.zak-cloud.top/og-image.png",
@@ -296,6 +296,7 @@
       <div class="top-bar-left">
         <button id="btnAddFiles" class="btn desktop-only-inline" type="button" title="画像、PDF、Word/PPT/Excel 文書、または動画を選択">＋ ファイル追加</button>
         <button id="btnAddFolder" class="btn desktop-only-inline" type="button" title="フォルダ内の対応画像・PDF・文書・動画をすべて一括読み込み">📂 フォルダ追加</button>
+        <button id="btnOpenTemplateLib" class="btn btn-template-lib" type="button" title="1,300種以上のカテゴリ別透かしテンプレートを検索・リアルタイムプレビュー">📚 テンプレート (1300+)</button>
         <button id="btnIsolateToggle" class="btn btn-toggle" type="button" aria-pressed="false" title="开启后横版与竖版分开展示、支持独立参数，并分文件夹导出">縦横分離</button>
         <button id="btnClearAll" class="btn btn-danger" type="button" disabled>✕ クリア</button>
         <span id="countBadge" class="count-badge">0 件</span>
@@ -429,6 +430,7 @@
               <button class="scenario-chip" data-scenario-template="bottom_bar" type="button" title="底部居中清晰版权栏声明">📌 下部コピーライト帯</button>
               <button class="scenario-chip scenario-chip-creative" data-scenario-template="creative_oc" type="button" title="直达创作模式，使用避脸算法给 OC / 插画打艺术水印">✨ アート顔回避</button>
             </div>
+            <button id="btnQuickOpenTemplateLib" class="btn btn-template-lib full-width" type="button" title="浏览全部 12 大分类、1,312 种水印模板，支持实时单图渲染与搜索">📚 1,300+ テンプレート一覧を開く（検索・ライブプレビュー）</button>
           </section>
 
           <!-- Preset Management Card -->
@@ -1306,6 +1308,73 @@
       <div class="modal-footer">
         <a class="btn" href="https://github.com/drank5090/BatchWatermark/releases" target="_blank" rel="noopener noreferrer">💻 Windows 独立 EXE を入手</a>
         <button id="btnCompatModalOk" class="btn btn-primary" type="button">了解</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1,300+ Categorized Watermark Template Library Modal (Live Single-Image Preview & Search) -->
+  <div id="templateLibModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="厳選透かしテンプレートライブラリ">
+    <div class="modal-card tpl-modal-card">
+      <div class="modal-header tpl-modal-header">
+        <div class="tpl-header-title-wrap">
+          <span class="modal-title">📚 厳選透かしテンプレートライブラリ</span>
+          <span id="lblTplCount" class="group-badge">1312 / 1312</span>
+        </div>
+        <div class="tpl-search-wrap">
+          <input id="txtTplSearch" class="input-text tpl-search-input" type="search" placeholder="キーワード検索（スペース区切り可：機密 PDF / 写真 右下 / サイバー）" aria-label="搜索模板" />
+          <button id="btnTplSearchClear" class="btn btn-ghost tpl-search-clear hidden" type="button" title="検索をクリア">✕</button>
+        </div>
+        <button id="btnTplClose" class="btn btn-ghost" type="button">閉じる</button>
+      </div>
+
+      <div class="tpl-toolbar">
+        <div id="tplLayoutFilters" class="pill-group" role="group" aria-label="按排布筛选">
+          <button class="btn-pill active" data-tpl-layout="all" type="button">すべて</button>
+          <button class="btn-pill" data-tpl-layout="tiled" type="button">全面タイル</button>
+          <button class="btn-pill" data-tpl-layout="single" type="button">単点配置</button>
+          <button class="btn-pill" data-tpl-layout="favorites" type="button">⭐ お気に入り</button>
+        </div>
+        <div class="tpl-preview-controls">
+          <label class="tpl-ctrl-item">
+            <span class="muted-text">プレビュー背景</span>
+            <select id="selTplBackdrop" class="input-select" aria-label="选择单图预览底图">
+              <option value="auto">🎯 カテゴリ自動背景</option>
+              <option value="current" disabled>🖼️ 現在のワーク画像</option>
+              <option value="photo">🌄 風景写真サンプル</option>
+              <option value="document">📄 白紙ドキュメント</option>
+              <option value="dark">🌃 ダークキャンバス</option>
+              <option value="art">🎨 アートイラスト背景</option>
+            </select>
+          </label>
+          <label class="tpl-ctrl-item tpl-custom-text-wrap">
+            <span class="muted-text">カスタム文字</span>
+            <input id="txtTplPreviewText" class="input-text" type="text" placeholder="空欄時はデフォルト文言..." aria-label="カスタム文字" />
+          </label>
+        </div>
+      </div>
+
+      <div class="tpl-body">
+        <aside id="tplCatList" class="tpl-sidebar" aria-label="模板分类"></aside>
+
+        <section id="tplGridScroll" class="tpl-grid-scroll" aria-label="模板实时渲染列表">
+          <div id="tplGrid" class="tpl-grid"></div>
+          <div id="tplLoadMoreSentinel" class="tpl-sentinel hidden">さらに読み込み中...</div>
+          <div id="tplEmptyHint" class="tpl-empty hidden">該当するテンプレートが見つかりません。別のキーワードをお試しください。</div>
+        </section>
+
+        <aside class="tpl-inspector" aria-label="单图放大实时渲染预览">
+          <div class="tpl-inspector-head">
+            <span id="tplDetailCategory" class="tpl-detail-cat">分类</span>
+            <button id="btnTplFavToggle" class="btn btn-ghost" type="button">☆ お気に入り</button>
+          </div>
+          <div class="tpl-detail-stage">
+            <canvas id="tplDetailCanvas" width="540" height="360"></canvas>
+          </div>
+          <div id="tplDetailTitle" class="tpl-detail-title">模板名称</div>
+          <div id="tplDetailParams" class="tpl-param-pills"></div>
+          <div id="tplDetailTags" class="tpl-tag-pills"></div>
+          <button id="btnTplApply" class="btn btn-primary full-width tpl-apply-btn" type="button">✨ ワークスペースへ適用</button>
+        </aside>
       </div>
     </div>
   </div>

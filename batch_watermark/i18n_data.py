@@ -1362,6 +1362,222 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
         "ja": "DecompressionStream 非対応のため Office 文書が制限されます（PDF・画像は通常どおり動作します）",
         "zh-Hant": "目前瀏覽器缺少 DecompressionStream（Office .docx/.pptx/.xlsx 需要現代核心），PDF 與圖片仍可正常運作",
     },
+    # ---- Template Library (1,312 Templates) ----
+    "📚 模板库 (1300+)": {
+        "en": "📚 Templates (1300+)",
+        "ja": "📚 テンプレート (1300+)",
+        "zh-Hant": "📚 模板庫 (1300+)",
+    },
+    "浏览 1,300+ 分类水印模板库，支持搜索与实时单图预览": {
+        "en": "Browse 1,300+ categorized watermark templates with instant search & live single-image preview",
+        "ja": "1,300種以上のカテゴリ別透かしテンプレートを検索・リアルタイムプレビュー",
+        "zh-Hant": "瀏覽 1,300+ 分類浮水印模板庫，支援搜尋與即時單圖預覽",
+    },
+    "浏览 12 大分类、1,312 种水印模板库，支持实时单图渲染与搜索": {
+        "en": "Browse 1,312 watermark templates across 12 categories with live rendering & search",
+        "ja": "12カテゴリ・1,312種の透かしテンプレートをライブ描画＆検索",
+        "zh-Hant": "瀏覽 12 大分類、1,312 種浮水印模板庫，支援即時單圖渲染與搜尋",
+    },
+    "📚 浏览全部 1,300+ 分类模板库（搜索 + 实时单图预览）": {
+        "en": "📚 Browse 1,300+ Categorized Templates (Search + Live Preview)",
+        "ja": "📚 1,300+ テンプレート一覧を開く（検索・ライブプレビュー）",
+        "zh-Hant": "📚 瀏覽全部 1,300+ 分類模板庫（搜尋 + 即時單圖預覽）",
+    },
+    "📚 浏览 1,300+ 分类模板库（搜索 + 实时单图预览）": {
+        "en": "📚 Browse 1,300+ Templates (Search + Live Preview)",
+        "ja": "📚 1,300+ テンプレート庫（検索 + プレビュー）",
+        "zh-Hant": "📚 瀏覽 1,300+ 分類模板庫（搜尋 + 即時單圖預覽）",
+    },
+    "打开 12 大分类、1,312 种水印模板库，支持关键词搜索与单图实时预览": {
+        "en": "Open 1,312 categorized watermark templates with keyword search & live preview",
+        "ja": "12カテゴリ1,312種類のテンプレート検索・プレビューを開く",
+        "zh-Hant": "開啟 12 大分類、1,312 種浮水印模板庫，支援關鍵字搜尋與單圖即時預覽",
+    },
+    "📚 精选分类水印模板库": {
+        "en": "📚 Curated Watermark Template Library",
+        "ja": "📚 厳選透かしテンプレートライブラリ",
+        "zh-Hant": "📚 精選分類浮水印模板庫",
+    },
+    "精选分类水印模板库": {
+        "en": "Curated Watermark Template Library",
+        "ja": "厳選透かしテンプレートライブラリ",
+        "zh-Hant": "精選分類浮水印模板庫",
+    },
+    "搜索模板关键词（支持多词空格，如：红 合同 / PDF / 摄影 右下 / 赛博 / 印章）": {
+        "en": "Search templates (space-separated keywords, e.g. confidential pdf / photo bottom_right / neon)",
+        "ja": "キーワード検索（スペース区切り可：機密 PDF / 写真 右下 / サイバー）",
+        "zh-Hant": "搜尋模板關鍵字（支援多詞空白，如：紅 合約 / PDF / 攝影 右下 / 賽博 / 印章）",
+    },
+    "清空搜索": {
+        "en": "Clear search",
+        "ja": "検索をクリア",
+        "zh-Hant": "清空搜尋",
+    },
+    "全部": {
+        "en": "All",
+        "ja": "すべて",
+        "zh-Hant": "全部",
+    },
+    "⭐ 收藏": {
+        "en": "⭐ Favorites",
+        "ja": "⭐ お気に入り",
+        "zh-Hant": "⭐ 收藏",
+    },
+    "☆ 收藏": {
+        "en": "☆ Favorite",
+        "ja": "☆ お気に入り",
+        "zh-Hant": "☆ 收藏",
+    },
+    "★ 已收藏": {
+        "en": "★ Favorited",
+        "ja": "★ お気に入り済み",
+        "zh-Hant": "★ 已收藏",
+    },
+    "收藏": {
+        "en": "Favorite",
+        "ja": "お気に入り",
+        "zh-Hant": "收藏",
+    },
+    "已收藏": {
+        "en": "Favorited",
+        "ja": "登録済み",
+        "zh-Hant": "已收藏",
+    },
+    "收藏模板": {
+        "en": "Toggle favorite",
+        "ja": "お気に入り切替",
+        "zh-Hant": "收藏模板",
+    },
+    "已添加到模板收藏": {
+        "en": "Added template to favorites",
+        "ja": "テンプレートをお気に入りに追加しました",
+        "zh-Hant": "已新增至模板收藏",
+    },
+    "已取消收藏": {
+        "en": "Removed from favorites",
+        "ja": "お気に入りから削除しました",
+        "zh-Hant": "已取消收藏",
+    },
+    "全部模板": {
+        "en": "All Templates",
+        "ja": "すべてのテンプレート",
+        "zh-Hant": "全部模板",
+    },
+    "我的收藏": {
+        "en": "My Favorites",
+        "ja": "お気に入り",
+        "zh-Hant": "我的收藏",
+    },
+    "单图预览底图": {
+        "en": "Preview Backdrop",
+        "ja": "プレビュー背景",
+        "zh-Hant": "單圖預覽底圖",
+    },
+    "🎯 自动适配场景底图": {
+        "en": "🎯 Auto-Matched Backdrop",
+        "ja": "🎯 カテゴリ自動背景",
+        "zh-Hant": "🎯 自動適配場景底圖",
+    },
+    "🖼️ 当前工作区图片": {
+        "en": "🖼️ Current Workspace Media",
+        "ja": "🖼️ 現在のワーク画像",
+        "zh-Hant": "🖼️ 目前工作區圖片",
+    },
+    "🌄 风景摄影样图": {
+        "en": "🌄 Scenic Photo Sample",
+        "ja": "🌄 風景写真サンプル",
+        "zh-Hant": "🌄 風景攝影樣圖",
+    },
+    "📄 浅色白纸文档": {
+        "en": "📄 Light Paper Document",
+        "ja": "📄 白紙ドキュメント",
+        "zh-Hant": "📄 淺色白紙文件",
+    },
+    "🌃 深色暗调画布": {
+        "en": "🌃 Dark Studio Canvas",
+        "ja": "🌃 ダークキャンバス",
+        "zh-Hant": "🌃 深色暗調畫布",
+    },
+    "🎨 原创插画底图": {
+        "en": "🎨 Art Illustration Canvas",
+        "ja": "🎨 アートイラスト背景",
+        "zh-Hant": "🎨 原創插畫底圖",
+    },
+    "自定义预览文字": {
+        "en": "Custom Preview Text",
+        "ja": "カスタム文字",
+        "zh-Hant": "自訂預覽文字",
+    },
+    "留空使用模板默认文案...": {
+        "en": "Leave blank for template text...",
+        "ja": "空欄時はデフォルト文言...",
+        "zh-Hant": "留空使用模板預設文案...",
+    },
+    "正在加载更多模板...": {
+        "en": "Loading more templates...",
+        "ja": "さらに読み込み中...",
+        "zh-Hant": "正在載入更多模板...",
+    },
+    "未找到匹配该关键词的水印模板，请尝试更换或缩短搜索词。": {
+        "en": "No matching watermark templates found. Try broader or fewer keywords.",
+        "ja": "該当するテンプレートが見つかりません。別のキーワードをお試しください。",
+        "zh-Hant": "未找到符合該關鍵字的浮水印模板，請嘗試更換或縮短搜尋詞。",
+    },
+    "套用": {
+        "en": "Apply",
+        "ja": "適用",
+        "zh-Hant": "套用",
+    },
+    "✨ 套用到当前工作区": {
+        "en": "✨ Apply to Workspace",
+        "ja": "✨ ワークスペースへ適用",
+        "zh-Hant": "✨ 套用到目前工作區",
+    },
+    "左上角": {
+        "en": "Top Left",
+        "ja": "左上",
+        "zh-Hant": "左上角",
+    },
+    "顶部居中": {
+        "en": "Top Center",
+        "ja": "上中央",
+        "zh-Hant": "頂部居中",
+    },
+    "右上角": {
+        "en": "Top Right",
+        "ja": "右上",
+        "zh-Hant": "右上角",
+    },
+    "左侧居中": {
+        "en": "Middle Left",
+        "ja": "左中央",
+        "zh-Hant": "左側居中",
+    },
+    "正中心": {
+        "en": "Center",
+        "ja": "中央",
+        "zh-Hant": "正中心",
+    },
+    "右侧居中": {
+        "en": "Middle Right",
+        "ja": "右中央",
+        "zh-Hant": "右側居中",
+    },
+    "左下角": {
+        "en": "Bottom Left",
+        "ja": "左下",
+        "zh-Hant": "左下角",
+    },
+    "底部居中": {
+        "en": "Bottom Center",
+        "ja": "下中央",
+        "zh-Hant": "底部居中",
+    },
+    "右下角": {
+        "en": "Bottom Right",
+        "ja": "右下",
+        "zh-Hant": "右下角",
+    },
 }
 
 # Dynamic regex translation rules: (pattern, { "en": repl, "ja": repl, "zh-Hant": repl })
@@ -1453,5 +1669,15 @@ REGEX_TRANSLATIONS: list[tuple[str, dict[str, str]]] = [
         "en": "$1 · $2",
         "ja": "$1 · $2",
         "zh-Hant": "$1 · $2",
+    }),
+    (r"^已套用模板「(.+)」$", {
+        "en": "Applied template '$1'",
+        "ja": "テンプレート「$1」を適用しました",
+        "zh-Hant": "已套用模板「$1」",
+    }),
+    (r"^加载更多模板（还有 (\d+) 款）$", {
+        "en": "Load more templates ($1 remaining)",
+        "ja": "さらに読み込む（残り $1 件）",
+        "zh-Hant": "載入更多模板（還有 $1 款）",
     }),
 ]

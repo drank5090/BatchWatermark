@@ -52,6 +52,7 @@ class ControlPanel(QWidget):
 
     config_changed = Signal(WatermarkConfig)
     export_requested = Signal()
+    template_library_requested = Signal()
 
     def __init__(
         self,
@@ -248,6 +249,14 @@ class ControlPanel(QWidget):
         act_row.addWidget(self._btn_export_preset)
 
         card.body_layout.addLayout(act_row)
+
+        btn_tpl_lib = QPushButton("📚 浏览 1,300+ 分类模板库（搜索 + 实时单图预览）")
+        btn_tpl_lib.setObjectName("TemplateLibBtn")
+        btn_tpl_lib.setToolTip("打开 12 大分类、1,312 种水印模板库，支持关键词搜索与单图实时预览")
+        btn_tpl_lib.setCursor(Qt.CursorShape.PointingHandCursor)
+        btn_tpl_lib.clicked.connect(self.template_library_requested.emit)
+        card.body_layout.addWidget(btn_tpl_lib)
+
         self._body_layout.addWidget(card)
 
     def _build_content_section(self) -> None:

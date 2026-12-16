@@ -4,6 +4,7 @@
 
 import { CompatAndGuideController } from "./compat-and-guide.js";
 import { CreativeModeApp } from "./creative-app.js";
+import { TemplateLibraryController } from "./template-library-ui.js";
 import {
   applyDomTranslations,
   buildLocaleNavigationUrl,
@@ -1739,7 +1740,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const applyAllUiTranslations = (loc) => {
     const shell = document.getElementById("top");
     if (shell) applyDomTranslations(shell, loc);
-    for (const modalId of ["creativeTextModal", "lightboxModal", "exportModal", "onboardingModal", "compatHelpModal"]) {
+    for (const modalId of ["creativeTextModal", "lightboxModal", "exportModal", "onboardingModal", "compatHelpModal", "templateLibModal"]) {
       const el = document.getElementById(modalId);
       if (el) applyDomTranslations(el, loc);
     }
@@ -1771,10 +1772,16 @@ window.addEventListener("DOMContentLoaded", () => {
     switchMode,
     toast: (msg) => workApp._toast(msg),
   });
+  const templateLib = new TemplateLibraryController({
+    workApp,
+    toast: (msg) => workApp._toast(msg),
+    trackEvent: (name, params) => workApp._trackEvent(name, params),
+  });
 
   if (initialLocale !== "zh-CN") {
     applyAllUiTranslations(initialLocale);
     compatAndGuide.refreshTranslations();
+    templateLib.refreshTranslations();
   }
 
   // Language switcher: navigate cleanly to SEO localized URL if no active work,
@@ -1796,6 +1803,7 @@ window.addEventListener("DOMContentLoaded", () => {
       // Lossless in-place re-translation preserving all imported images/videos/layers
       applyAllUiTranslations(nextLoc);
       compatAndGuide.refreshTranslations();
+      templateLib.refreshTranslations();
       creativeApp._renderLibraryList();
       creativeApp._renderFilmstrip();
       creativeApp._refreshInspector();
@@ -1808,12 +1816,14 @@ window.addEventListener("DOMContentLoaded", () => {
   window.__batchWatermarkApp = workApp;
   window.__creativeApp = creativeApp;
   window.__compatAndGuide = compatAndGuide;
+  window.__templateLib = templateLib;
   window.__switchAppMode = switchMode;
   window.__setAppLanguage = (loc) => {
     setLocale(loc, { persist: true });
     if (langSelect) langSelect.value = getLocale();
     applyAllUiTranslations(getLocale());
     compatAndGuide.refreshTranslations();
+    templateLib.refreshTranslations();
     creativeApp._renderLibraryList();
     creativeApp._renderFilmstrip();
     creativeApp._refreshInspector();
